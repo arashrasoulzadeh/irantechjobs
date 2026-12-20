@@ -183,7 +183,7 @@ function completeness(j){
 }
 function render(keep=false){
   if(keep!==true)page=1
-  const q=$('q').value.trim(),terms=JobSearch.words(q),company=$('company').value,city=$('city').value,source=$('source').value
+  const q=$('q').value.trim(),commands=q.split(/\s+/).filter(t=>/^(?:remote|salary:\d+\+?|-\S+)$/i.test(t)),terms=JobSearch.words(q.split(/\s+/).filter(t=>!commands.includes(t)).join(' ')),company=$('company').value,city=$('city').value,source=$('source').value
   $('saved').setAttribute('aria-pressed',only)
   const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
   const tech=$('tech').value,level=$('level').value,floor=$('floor').value
@@ -205,7 +205,18 @@ function render(keep=false){
   const floors=Array.from($('floor').options,o=>o.value).filter(Boolean)
   const {ranked,counts}=JobSearch.facets(jobs,
     {company,companyGroup:j=>topCompanies.has(j.company)?j.company:otherCompany,tech,city,level,floor,source,role:active,pay,remote,saved:only,marks},
-    floors,j=>mySkills.size&&!(j.primary||[]).some(s=>mySkills.has(s))?0:JobSearch.score(index.get(j),terms))
+    floors,j=>{
+      if(mySkills.size&&!(j.primary||[]).some(s=>mySkills.has(s)))return 0
+      for(const command of commands){
+        if(command.toLowerCase()==='remote'&&!j.remote&&j.mode!=='ترکیبی')return 0
+        if(/^salary:/i.test(command)&&!(j.salary?.minToman>=Number(command.slice(7).replace('+',''))*1e6))return 0
+        if(command.startsWith('-')&&JobSearch.score(index.get(j),JobSearch.words(command.slice(1))))return 0
+      }
+      return JobSearch.score(index.get(j),terms)
+    })
+  let commandBar=$('search-commands')
+  if(!commandBar){commandBar=add(document.createDocumentFragment(),'div','','tags');commandBar.id='search-commands';$('results').before(commandBar)}
+  commandBar.replaceChildren();for(const command of commands)add(commandBar,'span',command,'mini-badge')
   showCounts(counts)
   $('sort').options[0].text=terms.length?'مرتبط‌ترین‌ها':'جدیدترین‌ها'
   sync('sort')
