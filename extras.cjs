@@ -53,7 +53,7 @@ function extras({base,jobs,all,head,now,write,esc,link}){
       .replace(/(src|href)="([^"]+\.(?:css|js|svg))(?:\?v=\d+)?"/g,'$1="$2?v='+version+'"')
       .replace('<body','<body data-build="'+version+'"')
       .replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="icon" type="image/svg+xml" sizes="any" href="'+prefix+'logo.svg?v='+version+'"><meta name="theme-color" content="#045451"><meta name="author" content="Arash Rasoulzadeh"><link rel="alternate" type="application/rss+xml" href="'+prefix+'feed.xml"><link rel="alternate" type="application/json" href="'+prefix+'jobs.json">')
-    html=html.replace('</head>',`<script async src="https://www.googletagmanager.com/gtag/js?id=G-D1BLT7J7G5"></script>
+    html=html.replace(/<\/head>|(?=<body\b)/i,match=>`<script async src="https://www.googletagmanager.com/gtag/js?id=G-D1BLT7J7G5"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
@@ -63,8 +63,28 @@ gtag('config','G-D1BLT7J7G5',{page_location:location.origin+location.pathname,al
 <script defer src="https://cdn.jsdelivr.net/gh/arashrasoulzadeh/eye@cdn/eye.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-  if(window.Eye)try{Eye.init({endpoint:'https://eye-api.meetarash.ir',tenant:'998297a30daccf322fbdbd58b849b012',apiKey:'8d3a8ac2418148298ad1a97adca931e7',autoTrack:{copyText:false,search:false}});}catch(e){console.warn('Eye initialization failed');}
+  if(window.Eye)try{Eye.init({endpoint:'https://eye-api.meetarash.ir',tenant:'998297a30daccf322fbdbd58b849b012',apiKey:'8d3a8ac2418148298ad1a97adca931e7',autoTrack:{pageView:true,clicks:true,scrollDepth:true,fieldChanges:true,outboundLinks:true,copyText:false,search:false}});}catch(e){console.warn('Eye initialization failed');}
+  function trackEvent(name,props){
+    gtag('event',name,props);
+    try{window.Eye?.track(name,props);}catch(e){}
+  }
+  let searchTimer;
+  document.addEventListener('input',function(e){
+    if(e.target.id!=='q')return;
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>trackEvent('job_search',{query_length:e.target.value.trim().length,has_query:!!e.target.value.trim()}),700);
+  });
+  function filterChange(e){
+    const el=e.target;
+    if(!['company','tech','city','level','floor','source','pay','remote','sort'].includes(el.id))return;
+    trackEvent('filter_change',{filter:el.id,active:el.type==='checkbox'?el.checked:!!el.value});
+  }
+  document.addEventListener('change',filterChange);
+  if(window.jQuery)window.jQuery(document).on('select2:select select2:unselect select2:clear',filterChange);
   document.addEventListener('click',function(e){
+    const button=e.target.closest?.('button');
+    if(button)trackEvent('button_click',{button_id:button.id||'job_control'});
+
     const a=e.target.closest?.('a[href]');
     if(!a)return;
     const u=new URL(a.href,location.href);
@@ -77,7 +97,7 @@ document.addEventListener('DOMContentLoaded',function(){
     try{window.Eye?.track(name,props);}catch(e){}
   });
 });
-</script></head>`)
+</script>`+match)
     write(path,html)
   }
   return finish
