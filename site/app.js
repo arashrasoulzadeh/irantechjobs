@@ -41,7 +41,7 @@ const index=new Map()
 const otherCompany='__other_companies__'
 let topCompanies=new Set()
 function sync(key){
-  if(jq?.fn.select2)jq($(key)).trigger('change.select2')
+  if(jq?.fn.select2&&jq($(key)).data('select2'))jq($(key)).trigger('change.select2')
 }
 const collator=new Intl.Collator('fa',{numeric:true,sensitivity:'base'})
 function showCounts(counts){
