@@ -90,7 +90,7 @@ const JobSearch=(()=>{
       const relevance=scoreJob(j)
       if(!relevance)continue
       const values={
-        company:[j.company],tech:[...new Set(j.primary||[])],city:[j.location],level:[j.level],
+        company:[selected.companyGroup?selected.companyGroup(j):j.company],tech:[...new Set(j.primary||[])],city:[j.location],level:[j.level],
         floor:floors.filter(v=>j.salary?.minToman>=Number(v)*1e6),source:[j.source],role:[j.type],
         pay:[!!j.salary],remote:[!!j.remote||j.mode==='ترکیبی'],saved:[selected.marks.has(j.url)]
       }
