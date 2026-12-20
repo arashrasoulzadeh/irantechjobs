@@ -244,15 +244,33 @@ function render(keep=false){
     skillPanel=add(document.createDocumentFragment(),'details','','skill-match')
     skillPanel.id='skill-match'
     $('results').before(skillPanel)
-    add(skillPanel,'summary','تطبیق مهارت‌های من')
-    add(skillPanel,'p','مهارت‌ها را انتخاب کنید؛ درصد فقط بر اساس مهارت‌های اصلی استخراج‌شده از آگهی است.')
-    const choices=add(skillPanel,'div','','skill-choices')
-    for(const skill of [...new Set(jobs.flatMap(j=>j.primary||[]))].sort()){
-      const label=add(choices,'label')
-      const input=add(label,'input');input.type='checkbox';input.checked=mySkills.has(skill)
-      label.append(' '+skill)
-      input.onchange=()=>{if(input.checked)mySkills.add(skill);else mySkills.delete(skill);try{localStorage.setItem('itj.skills',JSON.stringify([...mySkills]))}catch{};render(true)}
+    const heading=add(skillPanel,'summary','مهارت‌های من')
+    const body=add(skillPanel,'div','','skill-picker-body')
+    const selected=add(body,'div','','skill-selected')
+    const search=add(body,'input','','skill-search')
+    search.type='search';search.placeholder='جست‌وجوی مهارت…';search.setAttribute('aria-label','جست‌وجوی مهارت');search.autocomplete='off'
+    const choices=add(body,'div','','skill-suggestions')
+    const available=[...new Set(jobs.flatMap(j=>j.primary||[]))].sort()
+    const save=()=>{try{localStorage.setItem('itj.skills',JSON.stringify([...mySkills]))}catch{};refresh();render(true)}
+    function refresh(){
+      heading.textContent='مهارت‌های من'+(mySkills.size?' · '+num(mySkills.size):'')
+      selected.replaceChildren()
+      for(const skill of mySkills){
+        const chip=add(selected,'button',skill+' ×','skill-chip');chip.type='button';chip.setAttribute('aria-label','حذف '+skill)
+        chip.onclick=()=>{mySkills.delete(skill);save();search.focus()}
+      }
+      choices.replaceChildren()
+      const q=search.value.trim().toLowerCase()
+      if(!q)return
+      const matches=available.filter(s=>!mySkills.has(s)&&s.toLowerCase().includes(q)).slice(0,8)
+      for(const skill of matches){
+        const button=add(choices,'button','+ '+skill);button.type='button'
+        button.onclick=()=>{mySkills.add(skill);search.value='';save();search.focus()}
+      }
+      if(!matches.length)add(choices,'small','مهارتی پیدا نشد')
     }
+    search.oninput=refresh
+    refresh()
   }
   const tools=$('job-tools')
   const csv=$('export-jobs'),save=$('save-filter'),restore=$('restore-filter'),compare=$('compare-jobs')
