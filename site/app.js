@@ -125,6 +125,24 @@ function chips(){
   }
 }
 let jobs=[],active='',only=false,marks=new Set()
+const comparison=new Set()
+let applications={}
+try{applications=JSON.parse(localStorage.getItem('itj.applications')||'{}')||{}}catch{}
+function showComparison(){
+  const d=document.createElement('dialog')
+  d.className='job-compare'
+  add(d,'h2','مقایسه فرصت‌های شغلی')
+  const close=add(d,'button','بستن');close.onclick=()=>d.close()
+  for(const j of jobs.filter(j=>comparison.has(j.id))){
+    const box=add(d,'div','','plot')
+    link(box,{url:'jobs/'+j.id+'/'},j.title)
+    add(box,'p',[j.company,j.location,j.level,j.mode].filter(Boolean).join(' · '))
+    add(box,'p',j.salary?.raw||'حقوق اعلام نشده')
+    add(box,'p',(j.skills||[]).join('، '))
+  }
+  if(!comparison.size)add(d,'p','حداکثر چهار آگهی را برای مقایسه انتخاب کنید.')
+  document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()
+}
 try{marks=new Set(JSON.parse(localStorage.getItem('itj.marks')||'[]'))}catch{}
 function add(parent,tag,txt='',cls=''){
   const el=document.createElement(tag)
@@ -208,6 +226,26 @@ function render(keep=false){
     }
     add(summary,'small',disclosed?'بازهٔ مبالغ اعلام‌شده، نه برآورد حقوق بازار؛ سقف‌های نامشخص تخمین زده نشده‌اند.':'مبلغ قابل مقایسه‌ای برای این فیلترها ثبت نشده است.')
   }
+  let tools=$('job-tools')
+  if(!tools){
+    tools=add(document.createDocumentFragment(),'div','','job-tools')
+    tools.id='job-tools'
+    $('results').after(tools)
+  }
+  tools.replaceChildren()
+  const csv=add(tools,'button','خروجی CSV / Excel')
+  csv.onclick=()=>{
+    const cell=v=>'"'+String(v??'').replace(/^[=+@\-]/,"'  $('list').replaceChildren()").replaceAll('"','""')+'"'
+    const content=[['عنوان','شرکت','شهر','حقوق','لینک'],...rows.map(j=>[j.title,j.company,j.location,j.salary?.raw,j.url])].map(r=>r.map(cell).join(',')).join('\r\n')
+    const url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/csv;charset=utf-8'}))
+    const a=document.createElement('a');a.href=url;a.download='iran-tech-jobs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
+  const save=add(tools,'button','ذخیره فیلتر')
+  save.onclick=()=>{try{localStorage.setItem('itj.filter',params.toString());save.textContent='فیلتر ذخیره شد'}catch{save.textContent='ذخیره ناموفق'}}
+  const restore=add(tools,'button','فیلتر ذخیره‌شده')
+  restore.onclick=()=>{try{const p=localStorage.getItem('itj.filter');if(p!==null){const u=new URL(root);u.search=p;location.href=u}else restore.textContent='فیلتری ذخیره نشده'}catch{}}
+  const compare=add(tools,'button','مقایسه ('+num(comparison.size)+')')
+  compare.onclick=()=>showComparison()
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
   const total=Math.ceil(rows.length/pageSize)
@@ -218,7 +256,7 @@ function render(keep=false){
   pager(total,params)
   for(const j of rows.slice((page-1)*pageSize,page*pageSize)){
     const row=add($('list'),'article')
-    row.onclick=e=>{if(!e.target.closest('button,a')&&!getSelection().toString())row.querySelector('.open').click()}
+    row.onclick=e=>{if(!e.target.closest('button,a,select')&&!getSelection().toString())row.querySelector('.open').click()}
     const icon=add(row,'div','','badge '+j.type)
     icon.innerHTML=jobIcon(j.type)
     icon.dir='ltr'
@@ -231,6 +269,16 @@ function render(keep=false){
     const tags=add(info,'div','','tags')
     if(j.salary)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
     for(const skill of (j.primary||[]).slice(0,2))add(tags,'span',skill)
+    const actions=add(info,'div','','job-tools')
+    const compareButton=add(actions,'button',comparison.has(j.id)?'حذف از مقایسه':'مقایسه')
+    compareButton.setAttribute('aria-pressed',comparison.has(j.id))
+    compareButton.onclick=()=>{if(comparison.has(j.id))comparison.delete(j.id);else if(comparison.size<4)comparison.add(j.id);else{showComparison();return}render(true)}
+    const status=add(actions,'select')
+    status.setAttribute('aria-label','وضعیت درخواست '+j.title)
+    for(const [v,t] of [['','وضعیت درخواست'],['applied','رزومه ارسال شد'],['interview','مصاحبه'],['rejected','رد شده'],['offer','پیشنهاد همکاری']])status.add(new Option(t,v))
+    status.value=applications[j.id]||''
+    status.onclick=e=>e.stopPropagation()
+    status.onchange=()=>{if(status.value)applications[j.id]=status.value;else delete applications[j.id];try{localStorage.setItem('itj.applications',JSON.stringify(applications))}catch{}}
     const sourceInfo=add(row,'small',names[j.source])
     add(sourceInfo,'time',j.posted?'انتشار '+date(j.posted):j.estimatedPosted?'انتشار تقریبی '+date(j.estimatedPosted):'مشاهده '+date(j.seen)).dateTime=j.posted||j.estimatedPosted||j.seen
     link(row,detail,'صفحهٔ شغل ←','open')
