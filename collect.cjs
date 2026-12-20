@@ -4,8 +4,8 @@ const terms = ['frontend','backend','devops','product manager','QA','React','ت�
 const category = 'https://jobinja.ir/jobs?filters%5Bjob_categories%5D%5B%5D='+encodeURIComponent('وب،‌ برنامه‌نویسی و نرم‌افزار')
 const sources = {
   jobinja: [/^\/companies\/[^/]+\/jobs\/[\w-]+/, [category, category+'&page=2', ...terms.slice(2,5).map(q=>'https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B%5D='+encodeURIComponent(q))]],
-  irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, ['frontend-developer','backend-developer','devops','product-manager','software-test','front-end-developer','quality-assurance'].map(q=>'https://www.irantalent.com/en/jobs/'+q)],
-  jobvision: [/^\/jobs\/\d+/, terms.map(q=>'https://jobvision.ir/jobs?keyword='+encodeURIComponent(q))],
+  irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, ['frontend-developer','backend-developer','devops','product-manager','quality-assurance'].map(q=>'https://www.irantalent.com/en/jobs/'+q)],
+  jobvision: [/^\/jobs\/\d+/, terms.map(q=>'https://jobvision.ir/jobs#'+encodeURIComponent(q))],
   linkedin: [/^\/jobs\/view\/[^/]*\d+/, terms.slice(0,5).map(q=>'https://www.linkedin.com/jobs/search/?location=Iran&keywords='+encodeURIComponent(q))]
 }
 function role(t) {
@@ -24,7 +24,8 @@ function parse(source,row) {
   const [pattern,urls]=sources[source]
   if(u.protocol!=='https:' || u.hostname.replace(/^www\./,'')!==new URL(urls[0]).hostname.replace(/^www\./,'') || !pattern.test(u.pathname)) return
   const lines=row.lines.filter(x=>!/^ارسال رزومه|^نشان کردن|^حقوق|^امروز|^دیروز|پیش$|^Apply/i.test(x))
-  const title=(row.title||lines[0]||'').replace(/^استخدام\s*/,'').slice(0,120)
+  const slug=source==='jobvision'?decodeURIComponent(u.pathname.split('/')[3]||'').replace(/-/g,' ').replace(/^استخدام /,'').trim():''
+  const title=(slug||row.title||lines[0]||'').replace(/^استخدام\s*/,'').slice(0,120)
   const type=role(title)
   const info=lines.join(' ')
   if(!type || /منقضی|خارج از ایران|ترکیه|امارات|دبی|istanbul|dubai|canada|germany|turkey|united states|ireland/i.test(info)) return
@@ -48,32 +49,50 @@ function extract(pattern) {
       box=parent
       if(box.matches('li,article,.c-jobListView,.base-card')) break
     }
+    const parts=[]
+    if(a.hostname==='jobvision.ir'){
+      const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT)
+      while(walker.nextNode()){
+        const t=walker.currentNode.textContent.trim()
+        if(t&&walker.currentNode.parentElement.getClientRects().length)parts.push(t)
+      }
+    }
     const read=s=>box.querySelector(s)?.innerText.trim().split('\n')[0]
-    return {url:a.href,lines:box.innerText.split('\n').map(l=>l.trim()).filter(Boolean),
+    const needle=decodeURIComponent(a.pathname.split('/')[3]||'').replace(/[^a-z0-9آ-ی]/gi,'').replace(/^استخدام/,'').toLowerCase()
+    const pos=parts.findIndex(t=>needle&&t.toLowerCase().replace(/[^a-z0-9آ-ی]/gi,'').includes(needle))
+    return {url:a.href,parts,lines:box.innerText.split('\n').map(l=>l.trim()).filter(Boolean),
       title:read('.base-search-card__title,.c-jobListView__titleLink,h2,h3,h4,[class*="job-title"]')||a.innerText.trim().split('\n')[0],
-      company:read('.base-search-card__subtitle,[class*="company-name"],.c-jobListView__metaItem:first-child')}
+      company:pos>=0?parts[pos+1]:read('.base-search-card__subtitle,[class*="company-name"],.c-jobListView__metaItem:first-child')}
   })
 }
 async function collect(browser,source,now){
   const [pattern,urls]=sources[source]
   const page=await browser.newPage()
   const jobs=[]
-  let pages=0
+  let pages=0,reason=''
   try {
     await page.route('**/*',r=>['image','media','font'].includes(r.request().resourceType())?r.abort():r.continue())
     for(const url of urls){
       try{
-        const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000})
-        console.log(source,res.status(),(await page.title()).slice(0,90))
-        if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())) break
+        const res=await page.goto(url.split('#')[0],{waitUntil:'domcontentloaded',timeout:20000})
+
+        if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())) {reason=String(res.status());break}
         if(!res.ok()) continue
+        if(source==='jobvision'){
+          const field=page.locator('input[placeholder*="عنوان شغلی"]').first()
+          await field.fill(decodeURIComponent(url.split('#')[1]),{timeout:8000})
+          await page.waitForTimeout(600)
+          await field.press('Enter')
+          await page.waitForTimeout(2400)
+        }
         await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:6000}).catch(()=>{})
         await page.waitForTimeout(1400)
         const rows=await page.evaluate(extract,pattern.source)
-        if(url===urls[0]||(!pages&&rows.length)){
-          console.log(source,'example',JSON.stringify(rows.slice(0,2)).slice(0,650))
-          if(!rows.length)console.log(source,'page',JSON.stringify(await page.evaluate(()=>[document.body.innerText.slice(0,170),[...document.links].slice(12,18).map(a=>a.pathname.slice(0,60))])))
+        if(!rows.length&&/complete the security check|checking your browser/i.test(await page.locator('body').innerText({timeout:3000}))){
+          reason='challenge'
+          break
         }
+        if(source==='jobvision')console.log('jobvision',page.url().split('?')[0].slice(0,100),JSON.stringify(rows[0]?.parts)?.slice(0,180))
         if(rows.length) pages++
         for(const row of rows){
           const job=parse(source,row)
@@ -85,7 +104,7 @@ async function collect(browser,source,now){
   const unique=merge([],jobs,now)
   console.log(source,pages,'pages with links,',unique.length,'matches')
   if(!unique.length) console.log('::warning::No matches from '+source)
-  return {source,jobs:unique,pages}
+  return {source,jobs:unique,pages,reason}
 }
 function merge(previous,fresh,now){
   const map=new Map()
@@ -108,7 +127,8 @@ async function main(){
     try{results=await Promise.all(Object.keys(sources).map(s=>collect(browser,s,now)))}finally{await browser.close()}
   }
   for(const r of results) console.log(r.source,'parsed',JSON.stringify(r.jobs.slice(0,2).map(j=>[j.title,j.company,j.location])))
-  const status=Object.fromEntries(results.map(r=>[r.source,{pages:r.pages,count:r.jobs.length}]))
+  console.log('Roles',JSON.stringify(Object.fromEntries(['front','back','devops','product','qa'].map(t=>[t,results.flatMap(r=>r.jobs).filter(j=>j.type===t).length]))))
+  const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length}]))
   const jobs=merge(previous,results.flatMap(r=>r.jobs),now)
   fs.writeFileSync('site/jobs.json',JSON.stringify({now,status,jobs}))
 }

@@ -24,9 +24,13 @@ jobs:
       - run: npm install --no-save playwright-core@1.56.1
       - run: node --test test.cjs
       - run: node smoke.cjs
-      - name: Read last published snapshot
-        run: curl -fsSL --max-time 20 https://arashrasoulzadeh.github.io/irantechjobs/jobs.json -o previous.json || rm -f previous.json
+      - uses: actions/cache@v4
+        with:
+          path: previous.json
+          key: jobs-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: jobs-v1-
       - run: node collect.cjs
+      - run: cp site/jobs.json previous.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

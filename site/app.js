@@ -2,6 +2,7 @@ const $=id=>document.getElementById(id)
 const labels={front:'فرانت‌اند',back:'بک‌اند',devops:'دواپس',product:'محصول',qa:'تست و QA'}
 const icons={front:'</>',back:'{ }',devops:'∞',product:'◇',qa:'✓'}
 const names={jobinja:'جابینجا',jobvision:'جاب‌ویژن',irantalent:'ایران‌تلنت',linkedin:'لینکدین'}
+const searches={jobinja:'https://jobinja.ir/jobs',jobvision:'https://jobvision.ir/jobs',irantalent:'https://www.irantalent.com/en/jobs',linkedin:'https://www.linkedin.com/jobs/search/?location=Iran'}
 const domains={jobinja:'jobinja.ir',jobvision:'jobvision.ir',irantalent:'irantalent.com',linkedin:'linkedin.com'}
 const num=n=>n.toLocaleString('fa-IR')
 const date=(s,time=false)=>new Date(s).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',month:'long',day:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{})})
@@ -65,7 +66,9 @@ async function start(){
   $('status').textContent='آخرین بررسی '+date(data.now,true)+'  ·  وضعیت منابع'
   for(const [key,name] of Object.entries(names)){
     const s=data.status[key]
-    add($('sources'),'div',name+' — '+(!s?'بررسی نشده':s.count?num(s.count)+' آگهی در این اجرا':s.pages?'بدون تطابق':'دریافت ناموفق'))
+    const line=add($('sources'),'div')
+    link(line,{url:searches[key]},name+' ↖')
+    line.append(' — '+(!s?'بررسی نشده':s.count?num(s.count)+' آگهی در این اجرا':s.reason==='429'?'محدودیت درخواست':s.reason==='challenge'?'نیازمند بررسی امنیتی':s.pages?'بدون تطابق':'دریافت ناموفق'))
     $('source').add(new Option(name,key))
   }
   for(const c of [...new Set(jobs.map(j=>j.location))].sort())$('city').add(new Option(c,c))
