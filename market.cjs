@@ -137,7 +137,9 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  addGraph('skill-trends/',graph('مهارت‌های پرتکرار آرشیو',popular.map(s=>[s,all.filter(j=>(j.primary||[]).includes(s)).length])))
  addGraph('hiring/',graph('شرکت‌های فعال در هفته اخیر',hiring.map(x=>[x.name,x.counts[7]])))
  addGraph('salaries/',graph('پوشش حقوق اعلام‌شده',Object.entries(labels).map(([k,v])=>[v,jobs.filter(j=>j.type===k&&j.salary?.minToman>0).length])))
- for(const [key,rows] of reportGroups)addGraph('reports/'+key+'/',roleGraph(rows))
+ for(const [key,rows] of reportGroups){const path='reports/'+key+'/';addGraph(path,roleGraph(rows));const x=bodies.get(path);page(path,x.title,x.body)}
+ addGraph('health/',graph('آگهی‌های دریافت‌شده در آخرین اجرا',Object.entries(status||{}).map(([k,v])=>[k,Number(v?.count)||0])))
+ for(const path of ['health/']){const x=bodies.get(path);if(x)page(path,x.title,x.body)}
  const mergeGroups=[
  ['compensation/','حقوق و مسیر شغلی',['salaries/','salary-gap/','career/']],
  ['demand/','مهارت و تقاضا',['skill-opportunity/','skill-trends/','roadmap/']],
