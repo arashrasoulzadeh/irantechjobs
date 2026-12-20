@@ -27,8 +27,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: previous.json
-          key: jobs-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: jobs-v1-
+          key: jobs-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: jobs-v2-
       - run: node collect.cjs
       - run: cp site/jobs.json previous.json
       - uses: actions/upload-pages-artifact@v3

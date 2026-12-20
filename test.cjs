@@ -17,3 +17,13 @@ test('retention and deduplication',()=>{
   assert.equal(merge([job],[job],job.seen).length,1)
   assert.equal(merge([job],[],new Date(Date.parse(job.seen)+8*86400000)).length,0)
 })
+test('use Jobvision slug even when a promoted label appears first',()=>{
+  const listing={url:'https://jobvision.ir/jobs/123/استخدام-front-end-developer?row=1',title:'فوری',lines:['فوری','Front-End Developer','تهران ، ونک'],company:'Acme'}
+  const job=parse('jobvision',listing)
+  assert.equal(job.type,'front')
+  assert.equal(job.company,'Acme')
+  assert.ok(!job.url.includes('?'))
+})
+test('remote outside Iran is excluded',()=>{
+  assert.equal(parse('irantalent',{url:'https://www.irantalent.com/en/job/devops/123',lines:['DevOps Engineer','Acme','Melbourne','remote']}),undefined)
+})

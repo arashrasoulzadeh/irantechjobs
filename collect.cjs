@@ -5,19 +5,19 @@ const category = 'https://jobinja.ir/jobs?filters%5Bjob_categories%5D%5B%5D='+en
 const sources = {
   jobinja: [/^\/companies\/[^/]+\/jobs\/[\w-]+/, [category, category+'&page=2', ...terms.slice(2,5).map(q=>'https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B%5D='+encodeURIComponent(q))]],
   irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, ['frontend-developer','backend-developer','devops','product-manager','quality-assurance'].map(q=>'https://www.irantalent.com/en/jobs/'+q)],
-  jobvision: [/^\/jobs\/\d+/, terms.map(q=>'https://jobvision.ir/jobs#'+encodeURIComponent(q))],
+  jobvision: [/^\/jobs\/\d+/, terms.map(q=>'https://jobvision.ir/jobs/keyword/'+encodeURIComponent(q))],
   linkedin: [/^\/jobs\/view\/[^/]*\d+/, terms.slice(0,5).map(q=>'https://www.linkedin.com/jobs/search/?location=Iran&keywords='+encodeURIComponent(q))]
 }
 function role(t) {
   t=t.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s‌_-]/g,'')
-  if(/devops|site reliability|^sre$|دواپس|دواُپس|sitereliability/.test(t)) return 'devops'
+  if(/devops|^sre$|^seniorsre|دواپس|دواُپس|sitereliability/.test(t)) return 'devops'
   if(/softwaretest|testautomation|testengineer|qualityassurance|sdet|^qa|seniorqa|juniorqa|تستنرم|تضمینکیفیتنرم|تستر|کارشناسqa/.test(t)) return 'qa'
   if(/product(manager|owner|designer|lead|analyst|management)|مدیرمحصول|مالکمحصول|طراحمحصول|پروداکت/.test(t)) return 'product'
   if(/reactnative|android|iosdeveloper/.test(t)) return
   if(/frontend|react|vue\.?js|angular|فرانت/.test(t)) return 'front'
   if(/backend|بکاند|laravel|golang|node\.?js|django|\.netdeveloper|phpdeveloper/.test(t)) return 'back'
 }
-const cities='تهران|کرج|اصفهان|مشهد|شیراز|تبریز|یزد|قم|رشت|قزوین|اراک|اهواز|ساری|کیش|کرمانشاه|کرمان|زنجان|همدان|اردبیل|ارومیه|بندرعباس|بوشهر|سنندج|گرگان|زاهدان|سمنان|بجنورد|بیرجند|ایلام|خرم آباد|شهرکرد|یاسوج|کاشان|بابل|البرز|گیلان|مازندران|تهران'.split('|')
+const cities='تهران|کرج|اصفهان|مشهد|شیراز|تبریز|یزد|قم|رشت|قزوین|اراک|اهواز|ساری|کیش|کرمانشاه|کرمان|زنجان|همدان|اردبیل|ارومیه|بندرعباس|بوشهر|سنندج|گرگان|زاهدان|سمنان|بجنورد|بیرجند|ایلام|خرم آباد|شهرکرد|یاسوج|کاشان|بابل|البرز|گیلان|مازندران'.split('|')
 const english='tehran karaj isfahan mashhad shiraz tabriz yazd qom rasht qazvin arak ahvaz sari kish kermanshah kerman zanjan hamedan ardabil urmia bandarabbas bushehr sanandaj gorgan zahedan semnan bojnurd birjand ilam khorramabad shahrekord yasuj kashan babol alborz gilan mazandaran'.split(' ')
 function parse(source,row) {
   const u=new URL(row.url)
@@ -25,15 +25,16 @@ function parse(source,row) {
   if(u.protocol!=='https:' || u.hostname.replace(/^www\./,'')!==new URL(urls[0]).hostname.replace(/^www\./,'') || !pattern.test(u.pathname)) return
   const lines=row.lines.filter(x=>!/^ارسال رزومه|^نشان کردن|^حقوق|^امروز|^دیروز|پیش$|^Apply/i.test(x))
   const slug=source==='jobvision'?decodeURIComponent(u.pathname.split('/')[3]||'').replace(/-/g,' ').replace(/^استخدام /,'').trim():''
-  const title=(slug||row.title||lines[0]||'').replace(/^استخدام\s*/,'').slice(0,120)
+  const title=(row.jobTitle||slug||row.title||lines[0]||'').replace(/^استخدام\s*/,'').slice(0,120)
   const type=role(title)
   const info=lines.join(' ')
-  if(!type || /منقضی|خارج از ایران|ترکیه|امارات|دبی|istanbul|dubai|canada|germany|turkey|united states|ireland/i.test(info)) return
+  if(['product','qa'].includes(type)&&/pharma|OTC product|medical representative|دارو|غذایی|کالای مصرفی|تجهیزات پزشکی|کنترل کیفیت تولید|gmp|food industry/i.test(info)) return
+  if(!type || /منقضی|خارج از ایران|ترکیه|امارات|دبی|melbourne|istanbul|dubai|canada|germany|turkey|united states|ireland/i.test(info)) return
   const index=english.findIndex(c=>new RegExp('\\b'+c+'\\b','i').test(info))
-  const place=cities.find(c=>info.includes(c))||cities[index]
+  const place=cities.find(c=>lines.some(l=>l.trim().startsWith(c)))||cities[index]||cities.find(c=>info.includes(c))
   if(source==='linkedin'&&!/\biran\b/i.test(info)) return
-  if(!place&&!/\biran\b|ایران/i.test(info)&&!(/دورکار|remote/i.test(info)&&source!=='linkedin')) return
-  const company=(row.company||lines.find(x=>!x.includes(title)&&!title.includes(x)&&!x.includes(place||'ایران'))||'').split('|')[0].trim().slice(0,95)
+  if(!place&&!/\biran\b|ایران/i.test(info)&&!(/دورکار|remote/i.test(info)&&source==='jobinja')) return
+  const company=(row.company||(source==='jobvision'?'':lines.find(x=>!x.includes(title)&&!title.includes(x)&&!x.includes(place||'ایران')))||'').split('|')[0].trim().slice(0,95)
   return {source,title,company,location:place||'ایران',remote:/دور\s*کار|\bremote\b/i.test(info),url:u.origin+u.pathname,type}
 }
 // Runs inside the public listing page. Stop climbing at a multi-job container.
@@ -60,7 +61,7 @@ function extract(pattern) {
     const read=s=>box.querySelector(s)?.innerText.trim().split('\n')[0]
     const needle=decodeURIComponent(a.pathname.split('/')[3]||'').replace(/[^a-z0-9آ-ی]/gi,'').replace(/^استخدام/,'').toLowerCase()
     const pos=parts.findIndex(t=>needle&&t.toLowerCase().replace(/[^a-z0-9آ-ی]/gi,'').includes(needle))
-    return {url:a.href,parts,lines:box.innerText.split('\n').map(l=>l.trim()).filter(Boolean),
+    return {url:a.href,jobTitle:parts[pos],lines:box.innerText.split('\n').map(l=>l.trim()).filter(Boolean),
       title:read('.base-search-card__title,.c-jobListView__titleLink,h2,h3,h4,[class*="job-title"]')||a.innerText.trim().split('\n')[0],
       company:pos>=0?parts[pos+1]:read('.base-search-card__subtitle,[class*="company-name"],.c-jobListView__metaItem:first-child')}
   })
@@ -74,17 +75,10 @@ async function collect(browser,source,now){
     await page.route('**/*',r=>['image','media','font'].includes(r.request().resourceType())?r.abort():r.continue())
     for(const url of urls){
       try{
-        const res=await page.goto(url.split('#')[0],{waitUntil:'domcontentloaded',timeout:20000})
+        const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000})
 
         if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())) {reason=String(res.status());break}
         if(!res.ok()) continue
-        if(source==='jobvision'){
-          const field=page.locator('input[placeholder*="عنوان شغلی"]').first()
-          await field.fill(decodeURIComponent(url.split('#')[1]),{timeout:8000})
-          await page.waitForTimeout(600)
-          await field.press('Enter')
-          await page.waitForTimeout(2400)
-        }
         await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:6000}).catch(()=>{})
         await page.waitForTimeout(1400)
         const rows=await page.evaluate(extract,pattern.source)
@@ -92,7 +86,6 @@ async function collect(browser,source,now){
           reason='challenge'
           break
         }
-        if(source==='jobvision')console.log('jobvision',page.url().split('?')[0].slice(0,100),JSON.stringify(rows[0]?.parts)?.slice(0,180))
         if(rows.length) pages++
         for(const row of rows){
           const job=parse(source,row)
@@ -103,7 +96,7 @@ async function collect(browser,source,now){
   }finally{await page.close()}
   const unique=merge([],jobs,now)
   console.log(source,pages,'pages with links,',unique.length,'matches')
-  if(!unique.length) console.log('::warning::No matches from '+source)
+  if(!unique.length) console.log('::warning::No matches from '+source+' ('+(reason||'no matching cards')+')')
   return {source,jobs:unique,pages,reason}
 }
 function merge(previous,fresh,now){
@@ -126,10 +119,10 @@ async function main(){
     const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
     try{results=await Promise.all(Object.keys(sources).map(s=>collect(browser,s,now)))}finally{await browser.close()}
   }
-  for(const r of results) console.log(r.source,'parsed',JSON.stringify(r.jobs.slice(0,2).map(j=>[j.title,j.company,j.location])))
   console.log('Roles',JSON.stringify(Object.fromEntries(['front','back','devops','product','qa'].map(t=>[t,results.flatMap(r=>r.jobs).filter(j=>j.type===t).length]))))
   const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length}]))
   const jobs=merge(previous,results.flatMap(r=>r.jobs),now)
+  console.log('Published listings',jobs.length)
   fs.writeFileSync('site/jobs.json',JSON.stringify({now,status,jobs}))
 }
 module.exports={role,parse,merge,extract,sources}
