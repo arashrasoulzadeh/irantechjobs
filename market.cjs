@@ -70,6 +70,23 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const radarTable=rows=>'<div class="plot" style="overflow:auto"><table><thead><tr><th>عنوان</th><th>۷ روز اخیر</th><th>۷ روز قبل</th><th>تغییر</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+fa(x.current)+'</td><td>'+fa(x.previous)+'</td><td>'+ (x.previous?((x.current>=x.previous?'+':'')+fa(Math.round((x.current-x.previous)*100/x.previous))+'٪'):x.current?'جدید':'—')+'</td></tr>').join('')+'</tbody></table></div>'
  page('radar/','رادار بازار کار','<p>مقایسه اولین مشاهده آگهی‌ها در دو بازه هفت روزه؛ تغییر پوشش منابع می‌تواند بر آمار اثر بگذارد.</p><h2>حوزه‌ها</h2>'+radarTable(radar(j=>[labels[j.type]]))+'<h2>تکنولوژی‌ها</h2>'+radarTable(radar(j=>j.primary||[])))
  page('roadmap/','اولویت یادگیری مهارت‌ها','<p>بر اساس فراوانی مهارت‌های اصلی در آگهی‌های فعال؛ نه ترتیب آموزشی یا پیش‌نیاز یادگیری.</p><div class="plots">'+Object.entries(labels).map(([key,title])=>{const rows=jobs.filter(j=>j.type===key),skills=[...group(rows,j=>j.primary||[])].sort((a,b)=>b[1].length-a[1].length).slice(0,12);return '<section class="plot"><h2>'+esc(title)+'</h2><p>'+fa(rows.length)+' آگهی فعال</p>'+skills.map(([name,items])=>'<div class="roadmap-skill"><span>'+esc(name)+'</span><b>'+fa(Math.round(items.length*100/rows.length))+'٪</b><progress max="100" value="'+Math.round(items.length*100/rows.length)+'"></progress></div>').join('')+'</section>'}).join('')+'</div>')
- page('market/','مرجع بازار کار فناوری','<div class="plots">'+[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها'],['feeds','RSS'],['health','سلامت منابع'],['weekly','گزارش هفتگی'],['charts','نمودارها'],['salaries','تحلیل حقوق'],['skill-trends','ترند تکنولوژی‌ها'],['duplicates','آگهی‌های احتمالاً تکراری'],['radar','رادار بازار'],['roadmap','اولویت یادگیری']].map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
+ const career=Object.entries(labels).map(([key,name])=>{
+   const rows=jobs.filter(j=>j.type===key),n=rows.length
+   const paid=rows.filter(j=>j.salary?.period==='monthly'&&Number.isFinite(j.salary.minToman)&&j.salary.minToman>0)
+   const pct=k=>n?fa(Math.round(k*100/n))+'٪':'—'
+   const current=recent.filter(j=>j.type===key).length,previous=prior.filter(j=>j.type===key).length
+   return [name,fa(n),paid.length>=3?money(median(paid.map(j=>j.salary.minToman)))+' ('+fa(paid.length)+' نمونه)':'—',pct(rows.filter(j=>j.remote||j.mode==='ترکیبی').length),pct(rows.filter(j=>/junior|جونیور|مبتدی/i.test(j.level||'')).length),previous?fa(Math.round((current-previous)*100/previous))+'٪':'—',fa(new Set(rows.map(j=>j.company).filter(Boolean)).size)]
+ })
+ page('career/','مقایسه مسیرهای شغلی','<p>مقایسه حوزه‌ها بر اساس آگهی‌های فعال؛ حقوق: میانه کف ماهانه به میلیون تومان با حداقل سه نمونه. سهم‌ها از کل آگهی‌ها محاسبه شده‌اند.</p><div class="plot" style="overflow:auto"><table><thead><tr>'+['حوزه','فرصت فعال','حقوق','دورکاری یا ترکیبی','جونیور','تغییر هفتگی','شرکت‌ها'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+career.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>')
+ const companyHistory=group(all,j=>[j.company]),activeCompanies=group(jobs,j=>[j.company])
+ const end=Date.parse(now),weekMs=7*86400000
+ const hiring=[...companyHistory].map(([name,rows])=>{
+   const counts=Array(8).fill(0)
+   for(const j of rows){const age=end-Date.parse(j.first);if(age>=0&&age<8*weekMs)counts[7-Math.floor(age/weekMs)]++}
+   const active=activeCompanies.get(name)||[],roles=[...group(active,j=>[labels[j.type]])].sort((a,b)=>b[1].length-a[1].length)
+   return {name,counts,active:active.length,role:roles[0]?.[0]||'—'}
+ }).filter(x=>x.counts.some(Boolean)||x.active).sort((a,b)=>b.counts[7]-a.counts[7]||b.active-a.active)
+ page('hiring/','تقویم استخدام شرکت‌ها','<p>هشت بازه هفت روزه تا آخرین جمع‌آوری؛ تعداد اولین مشاهده آگهی‌ها، نه تعداد استخدام واقعی. از راست قدیمی به جدید.</p><div class="plots">'+hiring.slice(0,60).map(x=>'<section class="plot"><h2>'+ (x.active?'<a href="../companies/'+slug(x.name)+'/">'+esc(x.name)+'</a>':esc(x.name))+'</h2><p>'+fa(x.active)+' فعال · '+esc(x.role)+'</p><div class="hiring-bars">'+x.counts.map((n,i)=>'<div><span>'+fa(n)+'</span><i style="height:'+Math.round(n*64/Math.max(1,...x.counts))+'px"></i><small>'+fa(i+1)+'</small></div>').join('')+'</div></section>').join('')+'</div>')
+ page('market/','مرجع بازار کار فناوری','<div class="plots">'+[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها'],['feeds','RSS'],['health','سلامت منابع'],['weekly','گزارش هفتگی'],['charts','نمودارها'],['salaries','تحلیل حقوق'],['skill-trends','ترند تکنولوژی‌ها'],['duplicates','آگهی‌های احتمالاً تکراری'],['radar','رادار بازار'],['roadmap','اولویت یادگیری'],['career','مقایسه مسیر شغلی'],['hiring','تقویم استخدام']].map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
  return paths
 }
