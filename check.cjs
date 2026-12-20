@@ -69,17 +69,30 @@ async function check(){
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
     await p.setViewportSize({width:375,height:812})
+    const activeJobs=data.jobs.filter(j=>Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now()))
+    const totals=new Map()
+    for(const j of activeJobs)if(j.company)totals.set(j.company,(totals.get(j.company)||0)+1)
+    const collator=new Intl.Collator('fa',{numeric:true,sensitivity:'base'})
+    const top=new Set([...totals].sort((a,b)=>b[1]-a[1]||collator.compare(a[0],b[0])).slice(0,15).map(([name])=>name))
+    const group=j=>top.has(j.company)?j.company:'__other_companies__'
     const verifyCounts=async company=>{
       const groups=await p.evaluate(()=>Array.from(document.querySelectorAll('.pickers select'),el=>({
-        key:el.id,options:Array.from(el.options).slice(1).map(o=>[o.value,Number(o.dataset.count)])
+        key:el.id,options:Array.from(el.options).slice(1).map(o=>[o.value,Number(o.dataset.count),o.hidden,o.disabled,o.selected])
       })))
       for(const {key,options} of groups){
-        const eligible=data.jobs.filter(j=>!company||key==='company'||j.company===company)
+        const eligible=activeJobs.filter(j=>!company||key==='company'||group(j)===company)
+        if(key==='company'){
+          assert.ok(options.length<=16)
+          assert.deepEqual(new Set(options.filter(o=>o[0]!=='__other_companies__').map(o=>o[0])),top)
+          if(options.some(o=>o[0]==='__other_companies__'))assert.equal(options.at(-1)[0],'__other_companies__')
+        }
         let prev=Infinity
-        for(const [value,n] of options){
-          assert.ok(n<=prev,key+' descending order')
-          prev=n
+        for(const [value,n,hidden,disabled,selected] of options){
+          if(key!=='company'||value!=='__other_companies__'){assert.ok(n<=prev,key+' descending order');prev=n}
+          assert.equal(hidden,!selected&&n===0,key+' visibility')
+          assert.equal(disabled,hidden,key+' disabled')
           const expected=eligible.filter(j=>{
+            if(key==='company')return group(j)===value
             if(key==='floor')return j.salary?.minToman>=Number(value)*1000000
             if(key==='tech')return j.primary?.includes(value)
             return j[key==='city'?'location':key]===value
@@ -90,7 +103,7 @@ async function check(){
     }
     await verifyCounts()
     for(const key of ['tech','level','floor','source','city']){
-      if(await p.locator('#'+key+' option').count()<2)continue
+      if(await p.locator('#'+key+' option:not([disabled])').count()<2)continue
       await p.click('#select2-'+key+'-container')
       await p.waitForSelector('.select2-results__option .choice span')
       await p.keyboard.press('Escape')
@@ -101,10 +114,10 @@ async function check(){
     assert.ok(selected)
     await verifyCounts(selected)
     assert.equal(new URL(p.url()).searchParams.get('company'),selected)
-    assert.equal(await p.locator('article').count(),Math.min(20,data.jobs.filter(j=>j.company===selected).length))
+    assert.equal(await p.locator('article').count(),Math.min(20,activeJobs.filter(j=>group(j)===selected).length))
     await p.click('#reset')
     assert.equal(await p.inputValue('#company'),'')
-    const paid=data.jobs.filter(j=>j.salary)
+    const paid=activeJobs.filter(j=>j.salary)
     if(paid.length){
       await p.check('#pay')
       assert.equal(await p.locator('article').count(),Math.min(20,paid.length))
