@@ -126,6 +126,8 @@ function chips(){
 }
 let jobs=[],active='',only=false,marks=new Set()
 const comparison=new Set()
+let mySkills=new Set()
+try{mySkills=new Set(JSON.parse(localStorage.getItem('itj.skills')||'[]'))}catch{}
 let applications={}
 try{applications=JSON.parse(localStorage.getItem('itj.applications')||'{}')||{}}catch{}
 function showComparison(){
@@ -234,6 +236,21 @@ function render(keep=false){
     add(detail,'summary','درباره این بازه')
     add(detail,'small','فقط مبالغ اعلام‌شده در نتایج فعلی؛ نه برآورد حقوق بازار. سقف‌های نامشخص تخمین زده نشده‌اند.'+(groups.has('نامشخص')?' دوره پرداخت برخی آگهی‌ها مشخص نیست.':''))
   }
+  let skillPanel=$('skill-match')
+  if(!skillPanel){
+    skillPanel=add(document.createDocumentFragment(),'details','','skill-match')
+    skillPanel.id='skill-match'
+    $('results').before(skillPanel)
+    add(skillPanel,'summary','تطبیق مهارت‌های من')
+    add(skillPanel,'p','مهارت‌ها را انتخاب کنید؛ درصد فقط بر اساس مهارت‌های اصلی استخراج‌شده از آگهی است.')
+    const choices=add(skillPanel,'div','','skill-choices')
+    for(const skill of [...new Set(jobs.flatMap(j=>j.primary||[]))].sort()){
+      const label=add(choices,'label')
+      const input=add(label,'input');input.type='checkbox';input.checked=mySkills.has(skill)
+      label.append(' '+skill)
+      input.onchange=()=>{if(input.checked)mySkills.add(skill);else mySkills.delete(skill);try{localStorage.setItem('itj.skills',JSON.stringify([...mySkills]))}catch{};render(true)}
+    }
+  }
   const tools=$('job-tools')
   const csv=$('export-jobs'),save=$('save-filter'),restore=$('restore-filter'),compare=$('compare-jobs')
   tools.hidden=false
@@ -274,6 +291,20 @@ function render(keep=false){
     const tags=add(info,'div','','tags')
     if(j.salary)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
     for(const skill of (j.primary||[]).slice(0,2))add(tags,'span',skill)
+    const required=[...new Set(j.primary||[])]
+    if(mySkills.size&&required.length){
+      const matched=required.filter(s=>mySkills.has(s)),missing=required.filter(s=>!mySkills.has(s))
+      const fit=add(info,'div','','skill-fit')
+      add(fit,'b',num(Math.round(matched.length*100/required.length))+'٪ تطابق مهارت')
+      if(missing.length)add(fit,'small','مهارت‌های دیگر: '+missing.join('، '))
+    }
+    const changes=add(info,'div','','job-changes')
+    const age=Date.now()-Date.parse(j.first)
+    if(age>=0&&age<86400000)add(changes,'span','تازه مشاهده شده')
+    if(Number(j.revision)>1)add(changes,'span','دارای سابقه تغییر')
+    const remaining=Date.parse(j.expires)-Date.now()
+    if(remaining>0&&remaining<=3*86400000)add(changes,'span','نزدیک انقضا')
+    if(!changes.children.length)changes.remove()
     const actions=add(info,'div','','job-tools')
     const compareButton=add(actions,'button',comparison.has(j.id)?'حذف از مقایسه':'مقایسه')
     compareButton.setAttribute('aria-pressed',comparison.has(j.id))
