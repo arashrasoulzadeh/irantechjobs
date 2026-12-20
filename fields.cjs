@@ -66,6 +66,7 @@ async function enrich(browser,jobs,prior,now){
         if(/checking your browser|complete the security check/i.test(d.text))break
         if(!d.structured&&!d.text.includes(j.title))continue
         if(d.structured)structured++
+        if(d.posted)j.postedField='datePosted'
         if(count%25===0)console.log(j.source,"detail progress",count,"of",pending.length)
         j.detailsAt=now
         for(const k of ['summary','posted','expires','employment','requirements'])if(d[k])j[k]=d[k]

@@ -24,6 +24,7 @@ const groups={
   product:['Figma','Jira','Scrum','SQL']
 }
 const aliases={
+  'NestJS':'nest\\.?js','Nuxt':'nuxt(?:\\.?js)?',
   'React Native':'react[ -]?native|ریکت نیتیو','React':'react(?![ -]?native)(?:\\.?js)?|ری[‌ ]?اکت|ریکت(?! نیتیو)',
   'Vue':'vue(?:\\.?js)?|ویو جی اس','Next.js':'next\\.?js|نکست جی اس','Node.js':'node\\.?js|نود جی اس',
   'Golang':'golang|گو[ ‌]?لنگ|go(?=\\s+(?:developer|engineer|programmer|language))|go(?=\\s*[,/)])',

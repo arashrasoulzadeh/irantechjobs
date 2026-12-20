@@ -3,14 +3,14 @@ const fs = require('node:fs')
 const {chromium} = require('playwright-core')
 const {labels,role,rank}=require('./taxonomy.cjs')
 const {createStore,active}=require('./markdown.cjs')
-const more=['Android','iOS','Flutter','React Native','Mobile Developer','Tech Lead','Technical Lead','Data Engineer','Data Analyst','Data Scientist','Full Stack','Machine Learning','AI Engineer']
-const terms = ['frontend','backend','devops','product manager','QA','React','تست نرم افزار','مدیر محصول',...more]
+const more=['Tech Lead','Data Engineer','Full Stack','Machine Learning','Android','AI Engineer','Data Analyst','iOS','Technical Lead','Data Scientist','Flutter','React Native','Mobile Developer']
+const terms = [...more.slice(0,5),'frontend','backend','devops','product manager','QA',...more.slice(5),'React','تست نرم افزار','مدیر محصول']
 const category = 'https://jobinja.ir/jobs?filters%5Bjob_categories%5D%5B%5D='+encodeURIComponent('وب،‌ برنامه‌نویسی و نرم‌افزار')
 const sources = {
-  jobinja: [/^\/companies\/[^/]+\/jobs\/[\w-]+/, [category, category+'&page=2', ...[...terms.slice(2,5),...more].map(q=>'https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B%5D='+encodeURIComponent(q))]],
-  irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, ['frontend-developer','backend-developer','devops','product-manager','quality-assurance',...more.map(q=>q.toLowerCase().replaceAll(' ','-'))].map(q=>'https://www.irantalent.com/en/jobs/'+q)],
+  jobinja: [/^\/companies\/[^/]+\/jobs\/[\w-]+/, [category, category+'&page=2', ...terms.map(q=>'https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B%5D='+encodeURIComponent(q))]],
+  irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, terms.slice(0,-3).map(q=>({frontend:'frontend-developer',backend:'backend-developer',QA:'quality-assurance'}[q]||q.toLowerCase().replaceAll(' ','-'))).map(q=>'https://www.irantalent.com/en/jobs/'+q)],
   jobvision: [/^\/jobs\/\d+/, terms.map(q=>'https://jobvision.ir/jobs/keyword/'+encodeURIComponent(q))],
-  linkedin: [/^\/jobs\/view\/[^/]*\d+/, [...terms.slice(0,5),...more].map(q=>'https://www.linkedin.com/jobs/search/?location=Iran&keywords='+encodeURIComponent(q))]
+  linkedin: [/^\/jobs\/view\/[^/]*\d+/, terms.map(q=>'https://www.linkedin.com/jobs/search/?location=Iran&keywords='+encodeURIComponent(q))]
 }
 const cities='تهران|کرج|اصفهان|مشهد|شیراز|تبریز|یزد|قم|رشت|قزوین|اراک|اهواز|ساری|کیش|کرمانشاه|کرمان|زنجان|همدان|اردبیل|ارومیه|بندرعباس|بوشهر|سنندج|گرگان|زاهدان|سمنان|بجنورد|بیرجند|ایلام|خرم آباد|شهرکرد|یاسوج|کاشان|بابل|البرز|گیلان|مازندران'.split('|')
 const english='tehran karaj isfahan mashhad shiraz tabriz yazd qom rasht qazvin arak ahvaz sari kish kermanshah kerman zanjan hamedan ardabil urmia bandarabbas bushehr sanandaj gorgan zahedan semnan bojnurd birjand ilam khorramabad shahrekord yasuj kashan babol alborz gilan mazandaran'.split(' ')
@@ -65,7 +65,8 @@ async function collect(browser,source,now){
   const [pattern,urls]=sources[source]
   const page=await browser.newPage()
   const jobs=[]
-  let pages=0,reason=''
+  const found=require('./meta.cjs').publicDates(page,new URL(urls[0]).hostname.replace(/^www\./,''))
+  let pages=0,reason='',errors=0
   try {
     await page.route('**/*',r=>['image','media','font'].includes(r.request().resourceType())?r.abort():r.continue())
     for(const url of urls){
@@ -73,6 +74,7 @@ async function collect(browser,source,now){
         const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000})
 
         if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())) {reason=String(res.status());break}
+        errors=0
         if(!res.ok()) continue
         await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:6000}).catch(()=>{})
         await page.waitForTimeout(1400)
@@ -86,10 +88,15 @@ async function collect(browser,source,now){
           const job=parse(source,row)
           if(job) jobs.push({...job,seen:now})
         }
-      }catch(e){console.warn(source,e.message.split('\n')[0]); if(!pages) break}
+      }catch(e){console.warn(source,e.message.split('\n')[0]); if(++errors>=3){reason='timeout';break}}
     }
   }finally{await page.close()}
   const unique=merge([],jobs,now)
+  for(const j of unique){
+    const stamp=found.get(id(j).slice(source.length+1))
+    if(stamp)Object.assign(j,stamp)
+  }
+  console.log(source,'listing dates',unique.filter(j=>j.posted).length)
   console.log(source,pages,'pages with links,',unique.length,'matches')
   if(!unique.length) console.log('::warning::No matches from '+source+' ('+(reason||'no matching cards')+')')
   return {source,jobs:unique,pages,reason}
@@ -125,7 +132,7 @@ async function main(){
     const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
     try{results=await Promise.all(Object.keys(sources).map(async s=>{
       const r=await collect(browser,s,now)
-      if(!r.reason && ['jobvision','irantalent'].includes(s))await enrich(browser,r.jobs,prior,now)
+      if((!r.reason||r.reason==='timeout') && ['jobvision','irantalent'].includes(s))await enrich(browser,r.jobs,prior,now)
       return r
     }))}finally{await browser.close()}
   }
@@ -134,10 +141,14 @@ async function main(){
   const fresh=results.flatMap(r=>r.jobs)
   for(const j of fresh){
     const key=id(j),old=prior.get(key)
+    if(old?.posted&&(old.postedField==='datePosted'||old.detailsAt&&!old.postedField)&&j.postedField!=='datePosted'){
+      j.posted=old.posted
+      j.postedField=old.postedField
+    }
     if(old?.detailsAt&&!j.detailsAt){
       j.skills=old.skills
       j.primary=old.primary
-      if(old.title!==j.title)Object.assign(j,rank(j.title,old.summary,j.type,old.skills))
+      if(old.title!==j.title||/nest[.]js/i.test(j.title))Object.assign(j,rank(j.title,old.summary,j.type,old.skills))
     }
     prior.set(key,{...old,...j,first:old?.first||old?.seen||j.seen})
   }

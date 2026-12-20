@@ -87,3 +87,10 @@ test('append-only Markdown, observation changes, date, pay, and rollbacks',()=>{
     assert.throws(()=>store.save({jobs:[],now:job.seen,status:{}}))
   }finally{fs.rmSync(tmp,{recursive:true})}
 })
+test('card publication date takes precedence; unrelated timestamps ignored',()=>{
+  const found=new Map()
+  require('./meta.cjs').dates({list:[{id:2,title:'React',datePosted:'2026-09-10',createdAt:'2026-09-09'},{id:3,updatedAt:'2026-06-11'}]},found)
+  assert.equal(found.get('2').posted,'2026-09-10')
+  assert.equal(found.size,1)
+  assert.equal(require('./taxonomy.cjs').rank('Senior Nest.Js Backend Developer','Node.js').primary[0],'NestJS')
+})
