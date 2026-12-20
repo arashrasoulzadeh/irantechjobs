@@ -53,6 +53,31 @@ function extras({base,jobs,all,head,now,write,esc,link}){
       .replace(/(src|href)="([^"]+\.(?:css|js|svg))(?:\?v=\d+)?"/g,'$1="$2?v='+version+'"')
       .replace('<body','<body data-build="'+version+'"')
       .replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="icon" type="image/svg+xml" sizes="any" href="'+prefix+'logo.svg?v='+version+'"><meta name="theme-color" content="#045451"><meta name="author" content="Arash Rasoulzadeh"><link rel="alternate" type="application/rss+xml" href="'+prefix+'feed.xml"><link rel="alternate" type="application/json" href="'+prefix+'jobs.json">')
+    html=html.replace('</head>',`<script async src="https://www.googletagmanager.com/gtag/js?id=G-D1BLT7J7G5"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-D1BLT7J7G5',{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
+<script defer src="https://cdn.jsdelivr.net/gh/arashrasoulzadeh/eye@cdn/eye.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.Eye)try{Eye.init({endpoint:'https://eye-api.meetarash.ir',tenant:'998297a30daccf322fbdbd58b849b012',apiKey:'8d3a8ac2418148298ad1a97adca931e7',autoTrack:{copyText:false,search:false}});}catch(e){console.warn('Eye initialization failed');}
+  document.addEventListener('click',function(e){
+    const a=e.target.closest?.('a[href]');
+    if(!a)return;
+    const u=new URL(a.href,location.href);
+    const job=u.pathname.match(/\\/jobs\\/([^/]+)\\/$/);
+    const apply=u.searchParams.get('utm_campaign')==='apply';
+    if(!apply&&!(u.origin===location.origin&&job))return;
+    const name=apply?'application_click':'job_click';
+    const props=apply?{destination_host:u.hostname}:{job_id:job[1]};
+    gtag('event',name,props);
+    try{window.Eye?.track(name,props);}catch(e){}
+  });
+});
+</script></head>`)
     write(path,html)
   }
   return finish
