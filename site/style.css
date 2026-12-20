@@ -347,3 +347,5 @@ body>main>.panel{padding:12px}
 #list .job-card-v2>.open{grid-column:3;grid-row:2;font-size:0;justify-self:end}
 .market-page .plots{grid-template-columns:minmax(0,1fr)}
 }
+
+body>header>nav{grid-template-columns: minmax(0,220px) minmax(0,1fr) 120px}body>header>nav>.main-nav{grid-column:2;justify-content:center}.job-tag{display:inline-block;background:#f2f5f8;color:#315b5c;border:1px solid #dce5e5;padding:4px 9px;border-radius:7px;font-size:13px}.job-tag:hover,.job-fact:hover{text-decoration:underline;text-underline-offset:3px}.job-fact{color:inherit}@media(max-width:720px){body>header>nav{grid-template-columns:minmax(0,1fr) auto}body>header>nav>.main-nav{grid-column:1/-1;justify-content:space-between}}
