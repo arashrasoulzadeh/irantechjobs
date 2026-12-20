@@ -48,15 +48,13 @@ function showCounts(counts){
   for(const key of pickerKeys){
     const el=$(key),value=el.value
     const options=Array.from(el.options).slice(1)
-    if(key==='company'){
-      for(const o of options){o.hidden=o.value!==value&&!(counts[key].get(o.value)>0);o.disabled=o.hidden}
-    }
+    for(const o of options){o.hidden=o.value!==value&&!(counts[key].get(o.value)>0);o.disabled=o.hidden}
     for(const o of options){
       const count=counts[key].get(o.value)||0
       o.dataset.count=count
       if(!jq?.fn.select2){
         o.dataset.label??=o.text
-        o.text=o.dataset.label+' ('+num(count)+')'
+        o.text=o.dataset.label+(count?' ('+num(count)+')':'')
       }
     }
     options.sort((a,b)=>(key==='company'?Number(a.value===otherCompany)-Number(b.value===otherCompany):0)||b.dataset.count-a.dataset.count||collator.compare(a.dataset.label||a.text,b.dataset.label||b.text))
@@ -70,17 +68,19 @@ function showCounts(counts){
   const buttons=Array.from(roles.children)
   for(const b of buttons){
     b.setAttribute('aria-pressed',b.value===active)
-    b.querySelector('.qty').textContent=num(counts.role.get(b.value)||0)
+    const count=counts.role.get(b.value)||0
+    b.hidden=!!b.value&&!count&&b.value!==active
+    b.querySelector('.qty').textContent=count?num(count):''
   }
   const numbers=counts.role
   const rest=buttons.slice(1).sort((a,b)=>(numbers.get(b.value)||0)-(numbers.get(a.value)||0)||collator.compare(labels[a.value],labels[b.value]))
   if(rest.some((b,i)=>buttons[i+1]!==b))roles.append(...rest)
   for(const key of ['pay','remote']){
     const count=counts[key].get(true)||0
-    $(key).labels[0].querySelector('.qty').textContent=num(count)
+    $(key).labels[0].querySelector('.qty').textContent=count?num(count):''
     $(key).labels[0].style.order=-count
   }
-  $('total').textContent=num(counts.saved.get(true)||0)
+  $('total').textContent=counts.saved.get(true)?num(counts.saved.get(true)):''
 }
 function enhance(){
   if(!jq?.fn.select2)return
@@ -92,7 +92,7 @@ function enhance(){
       matcher:(p,item)=>!p.term||JobSearch.matches(item.text,p.term)?item:null,
       templateResult:item=>{
         if(item.element?.hidden)return null
-        if(!item.id||!item.element?.dataset.count)return item.text
+        if(!item.id||!Number(item.element?.dataset.count))return item.text
         const line=add(document.createDocumentFragment(),'div','','choice')
         add(line,'bdi',item.text)
         add(line,'span',num(Number(item.element.dataset.count)))
