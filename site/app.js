@@ -199,6 +199,7 @@ function render(keep=false){
   if(!summary){
     summary=add(document.createDocumentFragment(),'aside','','salary-insight')
     summary.id='salary-summary'
+    summary.style.cssText='box-sizing:border-box;padding:12px 14px;margin:12px 0 16px;border:1px solid #d5e8e3;border-inline-start:3px solid #218d79;border-radius:12px;background:#f4faf8;color:#234b45;line-height:1.6'
     summary.setAttribute('aria-live','polite')
     $('results').before(summary)
   }
@@ -217,16 +218,19 @@ function render(keep=false){
   summary.hidden=!active||!disclosed
   if(!summary.hidden){
     const heading=add(summary,'div','','salary-insight-head')
+    heading.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:4px'
     add(heading,'strong','حقوق · '+labels[active])
     add(heading,'span',num(disclosed)+' از '+num(rows.length)+' آگهی','salary-coverage')
     const fmt=v=>(v/1e6).toLocaleString('fa-IR',{maximumFractionDigits:2})
     for(const [period,group] of groups){
       const values=group.flat(),lo=Math.min(...values),hi=Math.max(...values)
       const line=add(summary,'div','','salary-insight-line')
-      add(line,'b',fmt(lo)+(lo===hi?'':' تا '+fmt(hi)))
+      line.style.cssText='display:flex;align-items:baseline;gap:8px;flex-wrap:wrap'
+      add(line,'b',fmt(lo)+(lo===hi?'':' تا '+fmt(hi))).style.cssText='font-size:21px;font-weight:800;color:#08776b'
       add(line,'span','میلیون تومان'+(period==='نامشخص'?'':' · '+period)+(groups.size>1?' · '+num(group.length)+' آگهی':''))
     }
     const detail=add(summary,'details','','salary-insight-detail')
+    detail.style.cssText='font-size:11px;color:#536e68;margin-top:4px'
     add(detail,'summary','درباره این بازه')
     add(detail,'small','فقط مبالغ اعلام‌شده در نتایج فعلی؛ نه برآورد حقوق بازار. سقف‌های نامشخص تخمین زده نشده‌اند.'+(groups.has('نامشخص')?' دوره پرداخت برخی آگهی‌ها مشخص نیست.':''))
   }
