@@ -104,6 +104,19 @@ const JobSearch=(()=>{
     }
     return {ranked,counts}
   }
-  return {index,score,words,matches,normalize,facets}
+  function intent(q){
+    let rest=String(q).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[\u200c\u200d]/g,' ')
+    const rules=[],labels=[]
+    rest=rest.replace(/(زیر|کمتر از|حداکثر|بالای|بالاتر از|بیشتر از|حداقل|تا)\s*(\d+(?:[.٫]\d+)?)\s*(?:میلیون\s*)?(?:تومان|تومن|تومن|تومانی)?/g,(_,op,n)=>{
+      const upper=/زیر|کمتر|حداکثر|^تا$/.test(op),strict=/زیر|کمتر|بیشتر|بالا/.test(op),amount=Number(n.replace('٫','.'))*1e6
+      rules.push(j=>{const s=j.salary;if(!s||/hour|daily|year|ساعت|روزانه|سالانه/i.test(s.period||''))return false;const v=upper?(s.maxToman??(s.minToman===s.maxToman?s.minToman:null)):s.minToman;return Number.isFinite(v)&&v>0&&(upper?(strict?v<amount:v<=amount):(strict?v>amount:v>=amount))})
+      labels.push(op+' '+n+' میلیون تومان');return ' '
+    })
+    for(const [re,label,fn] of [[/بدون\s+(?:سابقه|تجربه)/g,'بدون سابقه',j=>/بدون سابقه|بدون تجربه/.test([j.requirements,j.summary].join(' '))],[/حقوق\s+(?:مشخص|اعلام شده)/g,'حقوق مشخص',j=>!!j.salary?.raw],[/دور\s*کاری|ریموت/g,'دورکاری',j=>!!j.remote||/دورکاری/.test(j.mode||'')],[/حضوری/g,'حضوری',j=>/حضوری/.test(j.mode||'')&&!j.remote],[/ترکیبی|هیبرید/g,'ترکیبی',j=>/ترکیبی|hybrid/i.test(j.mode||'')]]){
+      rest=rest.replace(re,()=>{rules.push(fn);labels.push(label);return ' '})
+    }
+    return {rest:rest.trim(),labels,test:j=>rules.every(fn=>fn(j))}
+  }
+  return {index,score,words,matches,normalize,facets,intent}
 })()
 if(typeof module!=='undefined')module.exports=JobSearch
