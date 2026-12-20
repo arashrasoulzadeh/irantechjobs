@@ -25,7 +25,7 @@ function charts({jobs,trends,labels,esc,base,head,now}){
   const title='نمودارهای بازار کار فناوری ایران'
   const meta=head(title,'تغییر تعداد آگهی‌ها، شهرها، مهارت‌ها و بازه‌های حقوق در ایران تک جابز',base+'charts/',{'@type':'WebPage',name:title,dateModified:now})
   return `<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${meta}<link rel="stylesheet" href="../style.css?v=3"></head>
-<body><header><nav><strong><i dir="ltr">&lt;/&gt;</i> ایران تک جابز</strong><a href="../">همهٔ آگهی‌ها ←</a></nav></header>
+<body><header><nav><a class="brand" href="../" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="../logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a href="../">همهٔ آگهی‌ها ←</a></nav></header>
 <main class="dash"><h1>نمودارهای بازار کار</h1><p>آگهی‌های ایران تک جابز در ${time(now)} به وقت تهران</p>
 <div class="stats">${kpis.map(([n,k])=>'<div><b>'+fa(n)+'</b>'+k+'</div>').join('')}</div>
 <div class="plot trend"><div class="bar"><h2>تغییر تعداد آگهی‌ها</h2><select id="metric" aria-label="شاخص نمودار"><option value="active">کل فهرست</option><option value="observed">مشاهده در هر اجرا</option><option value="newJobs">تازه پیدا شده</option><option value="paid">با حقوق در هر اجرا</option></select></div>

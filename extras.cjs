@@ -33,7 +33,7 @@ function extras({base,jobs,all,head,now,write,esc,link}){
   const schema={'@type':'Dataset',name:'Iran Tech Jobs',inLanguage:['fa','en'],description:'Public technology job listings in Iran with source links, dates and disclosed salaries.',dateModified:now,url:base+'data/',creator:{'@type':'Person',name:'Arash Rasoulzadeh',url:'https://meetarash.ir/'},distribution:files.map(([path,name,format])=>({'@type':'DataDownload',name,contentUrl:base+path,encodingFormat:format==='CSV'?'text/csv':'application/json'}))}
   const config=JSON.stringify({mcpServers:{irantechjobs:{command:'node',args:['/absolute/path/to/mcp.mjs']}}},null,2)
   finish('data/index.html',`<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head('دانلود داده و سرور MCP | ایران تک جابز','دریافت آگهی‌های فناوری ایران، آرشیو و آمار در قالب JSON و CSV و اتصال به دستیارهای هوش مصنوعی.',base+'data/',schema)}<link rel="stylesheet" href="../style.css"></head><body>
-<header><nav><strong><i dir="ltr">&lt;/&gt;</i> ایران تک جابز</strong><a class="chartlink" href="../charts/">نمودارها</a><a href="../">آگهی‌ها ←</a></nav></header>
+<header><nav><a class="brand" href="../" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="../logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a class="chartlink" href="../charts/">نمودارها</a><a href="../">آگهی‌ها ←</a></nav></header>
 <main class="dash downloads"><h1>دانلود داده‌ها</h1><p>آخرین بررسی ${new Date(now).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})} به وقت تهران</p>
 <div class="plots">${files.map(([path,name,fmt,hint])=>'<a class="plot" download href="../'+path+'?v='+version+'"><bdi>'+fmt+' ↓</bdi><h2>'+name+'</h2><p>'+hint+'</p></a>').join('')}</div>
 <p>مقدار خالی یعنی اطلاعات در دسترس نیست. دورهٔ حقوق را پیش از مقایسه بررسی کنید. تاریخ تقریبی در estimatedPosted از تاریخ منبع در posted جداست.</p>
@@ -50,9 +50,9 @@ function extras({base,jobs,all,head,now,write,esc,link}){
     const footer=`<footer class="foot"><div>ساختهٔ <a href="https://meetarash.ir/">آرش رسول‌زاده</a></div><div><a href="${prefix}data/">دانلود داده و MCP</a><a href="${prefix}charts/">نمودارها</a><a href="${repo}">گیت‌هاب پروژه ↗</a><a href="https://takhfifbazaar.ir/">تخفیف بازار ↗</a></div></footer>`
     html=html.replace(/<footer[\s\S]*?<\/footer>/g,'').replace('</body>',footer+'<script src="'+prefix+'fresh.js"></script></body>')
       .replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"/g,(_,attrs,url)=>'<a '+attrs+'href="'+esc(track(url.replaceAll('&amp;','&'),url.startsWith(repo)?'github':url==='https://meetarash.ir/'||url==='https://takhfifbazaar.ir/'?'footer':'apply'))+'"')
-      .replace(/(src|href)="([^"]+\.(?:css|js))(?:\?v=\d+)?"/g,'$1="$2?v='+version+'"')
+      .replace(/(src|href)="([^"]+\.(?:css|js|svg))(?:\?v=\d+)?"/g,'$1="$2?v='+version+'"')
       .replace('<body','<body data-build="'+version+'"')
-      .replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="author" content="Arash Rasoulzadeh"><link rel="alternate" type="application/rss+xml" href="'+prefix+'feed.xml"><link rel="alternate" type="application/json" href="'+prefix+'jobs.json">')
+      .replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="icon" type="image/svg+xml" sizes="any" href="'+prefix+'logo.svg?v='+version+'"><meta name="theme-color" content="#045451"><meta name="author" content="Arash Rasoulzadeh"><link rel="alternate" type="application/rss+xml" href="'+prefix+'feed.xml"><link rel="alternate" type="application/json" href="'+prefix+'jobs.json">')
     write(path,html)
   }
   return finish

@@ -16,6 +16,14 @@ async function check(){
   assert.ok(home.includes('app.js?v='+require('./dist/version.json').version))
   const download=fs.readFileSync('dist/data/index.html','utf8')
   assert.ok(download.includes('utm_campaign=github')&&download.includes('آرش رسول‌زاده'))
+  for(const file of fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('index.html'))){
+    const src=fs.readFileSync('dist/'+file,'utf8')
+    const root='https://test.invalid/irantechjobs/'
+    const resolve=href=>new URL(href,root+file).href.split('?')[0]
+    assert.equal(resolve(src.match(/class="brand" href="([^"]+)"/)[1]),root)
+    assert.equal(resolve(src.match(/<img src="([^"]+logo.svg[^"]*|logo.svg[^"]*)"/)[1]),root+'logo.svg')
+    assert.equal(resolve(src.match(/rel="icon"[^>]+href="([^"]+)"/)[1]),root+'logo.svg')
+  }
   const ids=new Set()
   for(const j of history.jobs){
     assert.ok(!ids.has(j.id))
@@ -73,6 +81,7 @@ async function check(){
       await p.setViewportSize({width,height:820})
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
+    assert.ok(await p.locator('.brand img').evaluate(img=>img.complete&&img.naturalWidth>0))
     await p.click('.chartlink')
     await p.waitForSelector('#series button')
     await p.selectOption('#metric','newJobs')
@@ -84,6 +93,11 @@ async function check(){
     await p.locator('a.meter').first().click()
     await p.waitForSelector('#roles button[aria-pressed=true]')
     assert.equal(await p.locator('#roles button[aria-pressed=true]').getAttribute('value'),new URL(p.url()).searchParams.get('role'))
+    await p.click('.brand img')
+    await p.waitForURL('https://test.invalid/')
+    await p.goto('https://test.invalid/data/')
+    await p.click('.brand strong')
+    await p.waitForURL('https://test.invalid/')
   }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})

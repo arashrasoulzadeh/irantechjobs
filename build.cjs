@@ -35,6 +35,8 @@ for(let n=1;n<=pages;n++){
   const pager=adjacent.map(([i,rel,label])=>'<a rel="'+rel+'" href="'+(prefix+pagePath(i)||'./')+'">'+label+'</a>').join('')
   const index=fs.readFileSync('site/index.html','utf8')
     .replace(/(src|href)="(style.css|icons.js|app.js|charts\/)/g,'$1="'+prefix+'$2')
+    .replace('class="brand" href="./"', 'class="brand" href="'+(prefix||'./')+'"')
+    .replace('src="./logo.svg"', 'src="'+prefix+'logo.svg"')
     .replace('<body>', '<body data-page="'+n+'" data-period="'+period+'" data-offset="'+offset+'">')
   const home=head('استخدام در فناوری ایران | ایران تک جابز'+(n>1?' · صفحهٔ '+n.toLocaleString('fa-IR'):''),'آگهی‌های موبایل، فرانت‌اند، بک‌اند، فول‌استک، تک‌لید، داده، هوش مصنوعی، دواپس، محصول و تست با اطلاعات حقوق و لینک درخواست.',base+path,{'@type':'CollectionPage',inLanguage:'fa',dateModified:now,mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:rows.map((j,i)=>({'@type':'ListItem',position:i+1,name:j.title,url:base+link(j)}))}})
   finish(path+'index.html',index.replace(/<title>.*?<\/title>/,()=>home).replace('در حال دریافت آگهی‌ها…',()=>list).replace('زمان بررسی',date(now)).replace('صفحه‌بندی"></nav>','صفحه‌بندی">'+pager+'</nav>'))

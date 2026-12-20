@@ -7,7 +7,10 @@ nav,main{width:min(1060px,93%);margin:auto}
 nav,.bar,article,strong,button,.filters,label,#roles,footer,.meta{display:flex;align-items:center;gap:12px}
 nav,.bar,footer{justify-content:space-between}
 nav{height:76px}strong{font-size:20px;gap:9px}
-i{font:bold 18px monospace;background:#087d71;color:white;padding:9px 5px;border-radius:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;min-height:44px;border-radius:10px;color:#093b40}
+.brand strong{font-weight:800}
+.brand img{display:block;flex:none}
+.brand:focus-visible{outline:3px solid #08776b;outline-offset:4px}
 button,input,select{font:inherit;color:inherit;border:0}
 button,select,summary{cursor:pointer}
 button{border:1px solid #dfe6ea;padding:9px 15px;border-radius:11px;font-size:14px;gap:7px}
@@ -42,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .mark{padding:9px;color:#647380}
 footer{padding:24px 0 40px}footer a{direction:ltr}
 @media(max-width:720px){
-nav{height:64px}strong{font-size:16px}i{font-size:14px}button{font-size:13px;padding:8px}
+nav{height:64px}strong{font-size:16px}.brand{gap:6px}.brand img{width:32px;height:32px}button{font-size:13px;padding:8px}
 section{margin:16px 0 82px;padding:23px 15px 80px;border-radius:16px}
 .art{width:44%;opacity:.6}
 h1{font-size:21px}summary{font-size:12px}
@@ -114,7 +117,7 @@ section{margin-bottom:0;padding-bottom:60px}
 #list article .open{white-space:nowrap}
 .bar{margin:18px 0 12px;flex-wrap:wrap}
 @media(max-width:720px){
-nav{gap:7px}nav strong{font-size:14px;gap:5px}nav i{font-size:11px;padding:7px 3px}
+nav{gap:7px}nav strong{font-size:14px;gap:5px}
 nav button,.chartlink{font-size:12px;gap:3px}nav svg{width:16px}
 .panel{margin:-32px 4px 18px;padding:12px}
 .searchline label{padding:4px 7px;gap:3px}
