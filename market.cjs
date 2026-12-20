@@ -33,6 +33,33 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const recent=all.filter(j=>Date.parse(j.first)>=since&&Date.parse(j.first)<=Date.parse(now))
  const top=[...group(recent,j=>j.primary||[])].sort((a,b)=>b[1].length-a[1].length).slice(0,15)
  page('weekly/','گزارش هفت روز اخیر','<div class="plot"><h2>'+fa(recent.length)+' آگهی تازه مشاهده‌شده</h2><p>تا '+esc(now)+'</p></div><div class="plot"><h2>مهارت‌های پرتکرار</h2>'+top.map(([k,v])=>'<p>'+esc(k)+' · '+fa(v.length)+'</p>').join('')+'</div>')
- page('market/','مرجع بازار کار فناوری','<div class="plots">'+[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها'],['feeds','RSS'],['health','سلامت منابع'],['weekly','گزارش هفتگی'],['charts','نمودارها']].map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
+ const median=values=>{const a=values.slice().sort((x,y)=>x-y),i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2}
+ const salaryRows=[]
+ for(const [dimension,fn] of [['حوزه',j=>labels[j.type]],['سطح',j=>j.level],['شهر',j=>j.location]]){
+   const groups=group(jobs,j=>j.salary?.period&&Number.isFinite(j.salary.minToman)&&j.salary.minToman>0&&fn(j)?[JSON.stringify([fn(j),j.salary.period])]:[])
+   for(const [key,rows] of groups){
+     const [name,period]=JSON.parse(key)
+     const values=rows.map(j=>j.salary.minToman)
+     salaryRows.push({dimension,name,period,n:values.length,min:Math.min(...values),median:median(values),max:Math.max(...values)})
+   }
+ }
+ const money=n=>(n/1e6).toLocaleString('fa-IR',{maximumFractionDigits:2})
+ write('salary-stats.json',JSON.stringify({now,metric:'disclosed salary lower bounds',groups:salaryRows}))
+ page('salaries/','تحلیل حقوق','<p>میانه و بازهٔ کف حقوق اعلام‌شده، به میلیون تومان. دوره‌های پرداخت جدا هستند؛ گروه‌های کمتر از سه آگهی نمایش داده نمی‌شوند.</p>'+['حوزه','سطح','شهر'].map(d=>'<div class="plot"><h2>'+d+'</h2><div style="overflow-x:auto"><table><thead><tr><th>گروه</th><th>دوره</th><th>تعداد</th><th>کمینه</th><th>میانه</th><th>بیشینه</th></tr></thead><tbody>'+salaryRows.filter(x=>x.dimension===d&&x.n>=3).sort((a,b)=>b.n-a.n).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.period)+'</td><td>'+fa(x.n)+'</td><td>'+money(x.min)+'</td><td>'+money(x.median)+'</td><td>'+money(x.max)+'</td></tr>').join('')+'</tbody></table></div></div>').join(''))
+ const weeks=new Map()
+ for(const j of all){
+   const t=Date.parse(j.first)
+   if(!Number.isFinite(t)||t>Date.parse(now))continue
+   const day=new Date(t);day.setUTCHours(0,0,0,0);day.setUTCDate(day.getUTCDate()-((day.getUTCDay()+6)%7))
+   const week=day.toISOString().slice(0,10)
+   if(!weeks.has(week))weeks.set(week,new Map())
+   const counts=weeks.get(week)
+   for(const s of new Set(j.primary||[]))counts.set(s,(counts.get(s)||0)+1)
+ }
+ const series=[...weeks].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12)
+ const popular=[...group(all,j=>j.primary||[])].sort((a,b)=>b[1].length-a[1].length).slice(0,12).map(x=>x[0])
+ write('skill-trends.json',JSON.stringify({now,weeks:series.map(([week,counts])=>({week,skills:Object.fromEntries(counts)}))}))
+ page('skill-trends/','ترند تاریخی تکنولوژی‌ها','<p>تعداد آگهی‌های اولین‌بار مشاهده‌شده در هر هفته؛ بر اساس آخرین نسخهٔ مهارت‌های آرشیو. هفتهٔ جاری ممکن است ناقص باشد.</p><div class="plot" style="overflow-x:auto"><table><thead><tr><th>مهارت</th>'+series.map(([w])=>'<th dir="ltr">'+w+'</th>').join('')+'</tr></thead><tbody>'+popular.map(s=>'<tr><th>'+esc(s)+'</th>'+series.map(([,m])=>'<td>'+fa(m.get(s)||0)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>')
+ page('market/','مرجع بازار کار فناوری','<div class="plots">'+[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها'],['feeds','RSS'],['health','سلامت منابع'],['weekly','گزارش هفتگی'],['charts','نمودارها'],['salaries','تحلیل حقوق'],['skill-trends','ترند تکنولوژی‌ها']].map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
  return paths
 }
