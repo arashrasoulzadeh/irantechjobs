@@ -257,7 +257,7 @@ async function start(){
   for(const j of jobs)if(j.company)companyCounts.set(j.company,(companyCounts.get(j.company)||0)+1)
   topCompanies=new Set([...companyCounts].sort((a,b)=>b[1]-a[1]||collator.compare(a[0],b[0])).slice(0,15).map(([name])=>name))
   for(const company of topCompanies)$('company').add(new Option(company,company))
-  if(jobs.some(j=>!topCompanies.has(j.company)))$('company').add(new Option('دیگر',otherCompany))
+  if(jobs.some(j=>!topCompanies.has(j.company)))$('company').add(new Option('سایر',otherCompany))
   $('updated').textContent=date(data.now,true)
   $('updated').dateTime=data.now
   for(const [key,name] of Object.entries(names)){
