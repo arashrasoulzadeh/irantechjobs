@@ -1,0 +1,43 @@
+name: Iran Tech Jobs
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: iran-tech-jobs
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.56.1
+      - run: node --test test.cjs
+      - name: Read last published snapshot
+        run: curl -fsSL --max-time 20 https://arashrasoulzadeh.github.io/irantechjobs/jobs.json -o previous.json || rm -f previous.json
+      - run: node collect.cjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

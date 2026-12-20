@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ایران تک جابز | فرصت‌های شغلی فناوری</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><nav><strong><i dir="ltr">&lt;/&gt;</i> ایران تک جابز</strong>
+<button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z"/></svg>نشان‌شده‌ها <span id="total"></span></button></nav></header>
+<main>
+<section>
+<svg class="art" viewBox="0 0 520 230" aria-hidden="true">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#75cebc" opacity=".38"/></pattern></defs>
+<path fill="url(#grid)" d="M0 0H520V230H0Z"/>
+<circle cx="209" cy="118" r="71" fill="#ffbf70"/>
+<path fill="#438983" d="M0 132L58 91 100 118 186 70 242 119 286 99 410 170 0 211Z"/>
+<path fill="#a2d9c8" d="M130 101L186 70 223 102 192 88 177 97 180 85Z"/>
+<path fill="#256563" d="M0 116L68 149 126 116 168 132 218 112 293 147 338 130 487 211H0Z"/>
+<g fill="#093b40"><path d="M0 138H22V172H39V155H62V182H84V148H104V163H125V140H146V180H175V152H191V168H218V184H235V160H251V170H265V137H281V178H312V155H335V186H356V172H375V196H420V230H0Z"/>
+<path d="M98 183L108 96 94 77H130L116 96 124 183ZM96 74L104 64H120L128 74ZM109 65L112 10 115 65Z"/></g>
+<path stroke="#ffc37e" stroke-width="3" stroke-dasharray="4 5" d="M5 150H20M5 157H20M128 150H143M128 156H143M316 164H332M98 81H126"/>
+<path stroke="#acf0dc" stroke-width="2" fill="none" d="M270 50q7 0 11 6q3-6 10-6m-43-15q5 0 8 4q3-4 8-4"/>
+</svg>
+<div class="intro"><h1>فرصت‌های شغلی <em>تک در ایران</em></h1>
+<details><summary id="status">وضعیت منابع</summary><div id="sources"></div></details></div>
+<div class="filters">
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="جست‌وجوی عنوان شغلی یا شرکت" aria-label="جست‌وجو"></label>
+<select id="city" aria-label="شهر"><option value="">همه شهرها</option></select>
+<select id="source" aria-label="منبع"><option value="">همه منابع</option></select>
+</div></section>
+<div id="roles"></div>
+<div class="bar"><b id="count" aria-live="polite"></b><button id="reset">پاک کردن فیلترها</button></div>
+<div id="list">در حال دریافت آگهی‌ها…</div>
+<footer>تاریخ‌ها زمان مشاهدهٔ آگهی هستند. فعال بودن فرصت را در سایت اصلی بررسی کنید. <a href="https://github.com/arashrasoulzadeh/irantechjobs">GitHub ↗</a></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
