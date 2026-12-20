@@ -21,10 +21,13 @@ function validate(j){
   const u=new URL(j.url)
   if(u.protocol!=='https:'||u.hostname.replace(/^www\./,'')!==hosts[j.source]||id(j)!==j.id||!Object.hasOwn(labels,j.type))throw Error('Invalid job '+j.id)
 }
+function publication(j){
+  return j.posted?.slice(0,10)||(j.estimatedPosted?'حدود '+j.estimatedPosted:'نامشخص')
+}
 function describe(j){
   const safe=s=>String(s||'').replace(/[<>\[\]#\n]/g,' ')
   const lines=['# '+safe(j.title),'',safe(j.company)+' · '+safe(j.location)+' · '+labels[j.type],'',
-    '- انتشار در منبع: '+(j.posted||'نامشخص'),'- نخستین مشاهده: '+j.first,
+    '- انتشار در منبع: '+publication(j),'- نخستین مشاهده: '+j.first,
     '- نسخه: '+j.revision+' · '+j.revised,
     '- تغییرات: '+j.changes.join('، '),
     '- حقوق: '+safe(j.salary?.raw||'اعلام نشده'),
@@ -63,6 +66,11 @@ function createStore(root='jobs',out='snapshot/jobs'){
       const {age,seen,detailsAt,revision,revised,changes,...raw}=input
       const type=role(input.title)||input.type
       const core=JSON.parse(JSON.stringify({...raw,id:key,type,first:old?.first||input.first||seen,posted:input.posted||old?.posted||null}))
+      if(core.posted)delete core.estimatedPosted
+      else{
+        const estimated=old?.estimatedPosted||require('./meta.cjs').estimate(age,seen)
+        if(estimated)core.estimatedPosted=estimated
+      }
       if(!core.primary)Object.assign(core,rank(core.title,core.summary,type,core.skills))
       validate(core)
       const keys=new Set([...Object.keys(core),...Object.keys(old||{})])
@@ -79,8 +87,8 @@ function createStore(root='jobs',out='snapshot/jobs'){
     put('state.md',encode({now,status,entries,trends},'# وضعیت مشاهده و آمار اجراها'))
     const state=load()
     for(const site of Object.keys(hosts)){
-      const rows=state.jobs.filter(j=>j.source===site).sort((a,b)=>(b.posted||'').localeCompare(a.posted||''))
-      put(site+'/README.md','# '+site+' · '+rows.length+'\n\n| انتشار | آگهی | نسخه |\n|---|---|---|\n'+rows.map(j=>'| '+(j.posted?.slice(0,10)||'نامشخص')+' | ['+j.title.replace(/[|\[\]<>\n]/g,' ')+'](./'+j.id+'/'+name(j.revision)+') | [ '+j.revision+' ](./'+j.id+'/) |').join('\n')+'\n')
+      const rows=state.jobs.filter(j=>j.source===site).sort((a,b)=>(b.posted||b.estimatedPosted||'').localeCompare(a.posted||a.estimatedPosted||''))
+      put(site+'/README.md','# '+site+' · '+rows.length+'\n\n| انتشار | آگهی | نسخه |\n|---|---|---|\n'+rows.map(j=>'| '+publication(j)+' | ['+j.title.replace(/[|\[\]<>\n]/g,' ')+'](./'+j.id+'/'+name(j.revision)+') | [ '+j.revision+' ](./'+j.id+'/) |').join('\n')+'\n')
     }
     return state
   }

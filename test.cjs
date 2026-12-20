@@ -68,7 +68,7 @@ test('append-only Markdown, observation changes, date, pay, and rollbacks',()=>{
   const tmp=fs.mkdtempSync('./md-test-')
   try{
     const store=require('./markdown.cjs').createStore(tmp+'/jobs',tmp+'/delta')
-    const job={...require('./seed.json')[0],type:'front'}
+    const job={...require('./seed.json')[0],type:'front',age:'امروز'}
     const save=()=>store.save({jobs:[job],now:job.seen,status:{}}).jobs[0]
     const first=save()
     assert.equal(first.posted,null)
@@ -93,4 +93,11 @@ test('card publication date takes precedence; unrelated timestamps ignored',()=>
   assert.equal(found.get('2').posted,'2026-09-10')
   assert.equal(found.size,1)
   assert.equal(require('./taxonomy.cjs').rank('Senior Nest.Js Backend Developer','Node.js').primary[0],'NestJS')
+})
+test('source age is only a calendar estimate in Tehran',()=>{
+  const {estimate}=require('./meta.cjs')
+  const seen='2026-12-20T21:30:00Z'
+  assert.equal(estimate('امروز',seen),'2026-12-21')
+  assert.equal(estimate('۱۵ روز پیش',seen),'2026-12-06')
+  assert.equal(estimate('About a month ago',seen),null)
 })

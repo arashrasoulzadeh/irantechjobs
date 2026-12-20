@@ -64,7 +64,7 @@ function render(){
     if(j.salary)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
     for(const skill of (j.primary||[]).slice(0,2))add(tags,'span',skill)
     const sourceInfo=add(row,'small',names[j.source])
-    add(sourceInfo,'time',j.posted?'انتشار '+date(j.posted):'مشاهده '+date(j.seen)).dateTime=j.posted||j.seen
+    add(sourceInfo,'time',j.posted?'انتشار '+date(j.posted):j.estimatedPosted?'انتشار تقریبی '+date(j.estimatedPosted):'مشاهده '+date(j.seen)).dateTime=j.posted||j.estimatedPosted||j.seen
     link(row,detail,'صفحهٔ شغل ←','open')
     const b=add(row,'button','','mark')
     b.append($('saved').firstElementChild.cloneNode(true))

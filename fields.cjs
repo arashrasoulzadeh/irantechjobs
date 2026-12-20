@@ -51,19 +51,19 @@ async function enrich(browser,jobs,prior,now){
   const deadline=Date.now()+14*60000
   const pending=jobs.filter(j=>!prior.get(id(j))?.detailsAt||Date.parse(now)-Date.parse(prior.get(id(j)).detailsAt)>3*86400000)
   pending.sort((a,b)=>(prior.get(id(a))?.detailsAt||'').localeCompare(prior.get(id(b))?.detailsAt||''))
-  let count=0,structured=0,errors=0
+  let count=0,structured=0,errors=0,blocked=''
   try{
     await page.route('**/*',r=>['font','image','media'].includes(r.request().resourceType())?r.abort():r.continue())
     for(const j of pending){
       if(Date.now()>deadline)break
       try{
         const res=await page.goto(j.url,{waitUntil:'domcontentloaded',timeout:8500})
-        if([401,403,429,999].includes(res.status()))break
+        if([401,403,429,999].includes(res.status())){blocked=String(res.status());break}
         if(!res.ok()||new URL(page.url()).origin!==new URL(j.url).origin)continue
         await page.waitForFunction(()=>[...document.querySelectorAll('script[type="application/ld+json"]')].some(s=>s.textContent.includes('JobPosting')),null,{timeout:2200}).catch(()=>{})
         await page.waitForTimeout(400)
         const d=await page.evaluate(detail)
-        if(/checking your browser|complete the security check/i.test(d.text))break
+        if(/checking your browser|complete the security check/i.test(d.text)){blocked='challenge';break}
         if(!d.structured&&!d.text.includes(j.title))continue
         if(d.structured)structured++
         if(d.posted)j.postedField='datePosted'
@@ -86,5 +86,6 @@ async function enrich(browser,jobs,prior,now){
     }
   }finally{await page.close()}
   if(jobs.length)console.log(jobs[0].source,'details',count,'structured',structured)
+  return blocked
 }
 module.exports={fields,id,salary,enrich,detail}

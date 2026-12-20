@@ -131,6 +131,15 @@ async function main(){
   if(!process.argv.includes('--offline')){
     const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
     try{results=await Promise.all(Object.keys(sources).map(async s=>{
+      if(['jobvision','irantalent'].includes(s)){
+        // Fill missing dates from the previous collection without renewing the listing's seen time.
+        const backlog=active(previous,now).filter(j=>j.source===s&&!j.posted&&!j.detailsAt)
+        backlog.sort((a,b)=>Number(!!a.age)-Number(!!b.age)||a.id.localeCompare(b.id))
+        if(backlog.length){
+          const blocked=await enrich(browser,backlog.slice(0,12),prior,now)
+          if(blocked)return {source:s,pages:0,jobs:[],reason:blocked}
+        }
+      }
       const r=await collect(browser,s,now)
       if((!r.reason||r.reason==='timeout') && ['jobvision','irantalent'].includes(s))await enrich(browser,r.jobs,prior,now)
       return r

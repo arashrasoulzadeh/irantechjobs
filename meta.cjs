@@ -26,3 +26,14 @@ function publicDates(page,host){
   return found
 }
 module.exports={dates,publicDates}
+
+// A calendar-day estimate is stored separately and never used as datePosted.
+function estimate(age,seen){
+  if(!age||!seen)return null
+  const s=age.trim().replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15))
+  const days=/^(امروز|today)$/i.test(s)?0:/^(دیروز|yesterday)$/i.test(s)?1:Number(s.match(/^(\d+) (?:روز پیش|days? ago)$/i)?.[1])
+  if(!Number.isInteger(days)||days>730)return null
+  const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date(seen))
+  return new Date(Date.parse(local)-days*86400000).toISOString().slice(0,10)
+}
+module.exports.estimate=estimate
