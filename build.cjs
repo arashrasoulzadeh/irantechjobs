@@ -5,7 +5,7 @@ if(!now)throw Error('Missing jobs/state.md')
 const jobs=visible(all,now)
 fs.mkdirSync('snapshot',{recursive:true})
 fs.writeFileSync('snapshot/archive.json',JSON.stringify({now,status,jobs:all},null,1))
-const base=(process.env.SITE_URL||'https://arashrasoulzadeh.github.io/irantechjobs').replace(/\/+$/,'')+'/'
+const base=(process.env.SITE_URL||'https://meetarash.ir/irantechjobs').replace(/^http:/,'https:').replace(/\/+$/,'')+'/'
 const {labels}=require('./taxonomy.cjs')
 const names={jobinja:'جابینجا',jobvision:'جاب‌ویژن',irantalent:'ایران‌تلنت',linkedin:'لینکدین'}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -18,24 +18,41 @@ function head(title,description,url,schema){
 }
 fs.cpSync('site','dist',{recursive:true,filter:file=>file!=='site/jobs.json'})
 write('jobs.json',JSON.stringify({now,status,jobs}))
-const list=jobs.map(j=>'<article><div class="info"><a href="'+link(j)+'">'+esc(j.title)+'</a><div class="meta">'+esc([j.company,j.location,j.salary?.raw,j.mode].filter(Boolean).join(' · '))+'</div></div></article>').join('')
+const {extras,icon}=require('./extras.cjs')
+const finish=extras({base,jobs,all,head,now,write,esc,link})
+const pageSize=20
+const pages=Math.max(1,Math.ceil(jobs.length/pageSize))
+const pagePath=n=>n===1?'':'page/'+n+'/'
 const cron=fs.readFileSync('.github/workflows/jobs.yml','utf8').match(/- cron: ['"]([^'"]+)/)[1]
 const {period,offset}=require('./schedule.cjs')(cron)
-const index=fs.readFileSync('site/index.html','utf8').replace('<body>', '<body data-period="'+period+'" data-offset="'+offset+'">')
-const home=head('استخدام در فناوری ایران | ایران تک جابز','آگهی‌های موبایل، فرانت‌اند، بک‌اند، فول‌استک، تک‌لید، داده، هوش مصنوعی، دواپس، محصول و تست با اطلاعات حقوق و لینک درخواست.',base,{'@type':'CollectionPage',inLanguage:'fa',dateModified:now,mainEntity:{'@type':'ItemList',numberOfItems:jobs.length,itemListElement:jobs.map((j,i)=>({'@type':'ListItem',position:i+1,name:j.title,url:base+link(j)}))}})
-write('index.html',index.replace(/<title>.*?<\/title>/,()=>home).replace('در حال دریافت آگهی‌ها…',()=>list).replace('زمان بررسی',date(now)))
+for(let n=1;n<=pages;n++){
+  const path=pagePath(n)
+  const prefix=n===1?'':'../../'
+  fs.mkdirSync('dist/'+path,{recursive:true})
+  const rows=jobs.slice((n-1)*pageSize,n*pageSize)
+  const list=rows.map(j=>'<article><div class="badge '+j.type+'">'+icon(j.type)+'</div><div class="info"><a href="'+prefix+link(j)+'">'+esc(j.title)+'</a><div class="meta">'+esc([j.company,j.location,j.salary?.raw,j.mode,...j.primary].filter(Boolean).join(' · '))+'</div></div></article>').join('')
+  const adjacent=[[n-1,'prev','قبلی'],[n+1,'next','بعدی']].filter(([i])=>i>0&&i<=pages)
+  const pager=adjacent.map(([i,rel,label])=>'<a rel="'+rel+'" href="'+(prefix+pagePath(i)||'./')+'">'+label+'</a>').join('')
+  const index=fs.readFileSync('site/index.html','utf8')
+    .replace(/(src|href)="(style.css|icons.js|app.js|charts\/)/g,'$1="'+prefix+'$2')
+    .replace('<body>', '<body data-page="'+n+'" data-period="'+period+'" data-offset="'+offset+'">')
+  const home=head('استخدام در فناوری ایران | ایران تک جابز'+(n>1?' · صفحهٔ '+n.toLocaleString('fa-IR'):''),'آگهی‌های موبایل، فرانت‌اند، بک‌اند، فول‌استک، تک‌لید، داده، هوش مصنوعی، دواپس، محصول و تست با اطلاعات حقوق و لینک درخواست.',base+path,{'@type':'CollectionPage',inLanguage:'fa',dateModified:now,mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:rows.map((j,i)=>({'@type':'ListItem',position:i+1,name:j.title,url:base+link(j)}))}})
+  finish(path+'index.html',index.replace(/<title>.*?<\/title>/,()=>home).replace('در حال دریافت آگهی‌ها…',()=>list).replace('زمان بررسی',date(now)).replace('صفحه‌بندی"></nav>','صفحه‌بندی">'+pager+'</nav>'))
+}
 for(const j of all){
   const current=active.has(j.id)
   const title=[j.title,j.company,j.location].filter(Boolean).join(' | ')
   const desc=[title,labels[j.type],j.salary?.raw,j.mode,j.level,j.skills?.join('، '),names[j.source]].filter(Boolean).join(' · ')
-  const schema={'@type':'WebPage',name:title,inLanguage:'fa',url:base+link(j),dateModified:j.seen,description:desc,isBasedOn:j.url,about:{'@type':'Occupation',name:j.title,skills:j.skills,occupationLocation:{'@type':'Country',name:'Iran'}}}
+  const schema={'@type':'WebPage',name:title,inLanguage:'fa',url:base+link(j),dateModified:j.seen,description:desc,encoding:{'@type':'MediaObject',encodingFormat:'text/markdown',contentUrl:base+link(j)+'job.md'},isBasedOn:j.url,about:{'@type':'Occupation',name:j.title,skills:j.skills,occupationLocation:{'@type':'Country',name:'Iran'}}}
   const fields=[['حوزه',labels[j.type]],['فناوری اصلی',j.primary.join('، ')],['محل کار',[j.location,j.district!==j.location&&j.district].filter(Boolean).join('، ')],['حقوق اعلامی',j.salary?.raw||'اعلام نشده'],['شیوهٔ کار',j.mode],['همکاری',j.contract||({'full time':'تمام‌وقت','part time':'پاره‌وقت','intern':'کارآموزی','contractor':'قراردادی'}[j.employment?.toLowerCase().replace(/[-_]/g,' ')]||j.employment)],['سطح شغلی',j.level],['صنعت',j.industry],['تحصیلات',j.education],['مزایای ذکرشده',j.benefits?.join('، ')],['سابقهٔ مورد نیاز',j.requirements],['انتشار در منبع',j.posted?date(j.posted):j.estimatedPosted?'حدود '+date(j.estimatedPosted):'نامشخص'],['مهلت درج‌شده',j.expires?date(j.expires):null],['اولین مشاهده',date(j.first)],['آخرین مشاهده',date(j.seen)],['منبع',names[j.source]]]
   const detail=fields.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd dir="auto">'+esc(v)+'</dd></div>').join('')
   const related=jobs.filter(k=>k.type===j.type&&k.id!==j.id).slice(0,3).map(k=>'<a href="../../'+link(k)+'">'+esc(k.title)+' · '+esc(k.company)+'</a>').join('')
   fs.mkdirSync('dist/'+link(j),{recursive:true})
-  write(link(j)+'index.html',require('./job.cjs')({j,esc,labels,names,detail,head,base,link,schema,title,desc,current,related}))
+  const md='jobs/'+j.source+'/'+j.id+'/r'+String(j.revision).padStart(5,'0')+'.md'
+  fs.copyFileSync(md,'dist/'+link(j)+'job.md')
+  finish(link(j)+'index.html',require('./job.cjs')({j,esc,labels,names,detail,head,base,link,schema,title,desc,current,related}))
 }
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[{path:'',seen:now},{path:'charts/',seen:now},...jobs.map(j=>({path:link(j),seen:j.seen}))].map(j=>'<url><loc>'+esc(base+j.path)+'</loc><lastmod>'+j.seen+'</lastmod></url>').join('')+'</urlset>')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...Array.from({length:pages},(_,i)=>({path:pagePath(i+1),seen:now})),{path:'data/',seen:now},{path:'charts/',seen:now},...jobs.map(j=>({path:link(j),seen:j.seen}))].map(j=>'<url><loc>'+esc(base+j.path)+'</loc><lastmod>'+j.seen+'</lastmod></url>').join('')+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
 write('llms.txt','# Iran Tech Jobs\n\n> Public technology vacancies in Iran. Listings expire from the active feed after seven days without observation. Check the original source for availability.\n\n- [Jobs JSON]('+base+'jobs.json): first and seen are observation times, posted is the source date when known. Salary bounds are tomans, period is nullable. Detail URLs follow jobs/{id}/.\n- [Time series]('+base+'trends.json)\n- [Archive](https://github.com/arashrasoulzadeh/irantechjobs/tree/history)\n- [Sitemap]('+base+'sitemap.xml)\n')
 write('trends.json',JSON.stringify(trends))
@@ -43,4 +60,4 @@ fs.writeFileSync('snapshot/trends.json',JSON.stringify(trends,null,1))
 console.log('Built',all.length,'job pages at',base)
 
 fs.mkdirSync('dist/charts',{recursive:true})
-write('charts/index.html',require('./charts.cjs')({jobs,trends,labels,esc,base,head,now}))
+finish('charts/index.html',require('./charts.cjs')({jobs,trends,labels,esc,base,head,now}))

@@ -6,6 +6,14 @@ async function check(){
   const history=require('./snapshot/archive.json')
   const map=fs.readFileSync('dist/sitemap.xml','utf8')
   const home=fs.readFileSync('dist/index.html','utf8')
+  const pages=Math.max(1,Math.ceil(data.jobs.length/20))
+  const html=[home,...Array.from({length:pages-1},(_,i)=>fs.readFileSync('dist/page/'+(i+2)+'/index.html','utf8'))].join('')
+  assert.ok(html.includes('utm_source=irantechjobs'))
+  assert.ok(html.includes('takhfifbazaar.ir/'))
+  assert.ok(html.includes('تخفیف بازار'))
+  assert.ok(fs.readFileSync('dist/data/index.html','utf8').includes('mcp.mjs'))
+  assert.ok(fs.statSync('dist/jobs.csv').size>100)
+  assert.ok(home.includes('app.js?v='+require('./dist/version.json').version))
   const ids=new Set()
   for(const j of history.jobs){
     assert.ok(!ids.has(j.id))
@@ -13,13 +21,15 @@ async function check(){
     const page=fs.readFileSync('dist/jobs/'+j.id+'/index.html','utf8')
     const schema=JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1])
     assert.equal(schema.isBasedOn,j.url)
+    assert.ok(fs.existsSync('dist/jobs/'+j.id+'/job.md'))
+    assert.ok(page.includes('utm_campaign=apply'))
     assert.ok(schema.url.endsWith('/jobs/'+j.id+'/'))
     if(!page.includes('noindex')){
       assert.ok(map.includes(schema.url))
-      assert.ok(home.includes('jobs/'+j.id+'/'))
+      assert.ok(html.includes('jobs/'+j.id+'/'))
     }
   }
-  assert.equal((map.match(/<loc>/g)||[]).length,data.jobs.length+2)
+  assert.equal((map.match(/<loc>/g)||[]).length,data.jobs.length+pages+2)
   if(!process.argv.includes('--browser')||!data.jobs.length)return
   const browser=await chromium.launch({channel:'chrome'})
   try{
@@ -32,17 +42,26 @@ async function check(){
     })
     await p.goto('https://test.invalid/')
     await p.waitForSelector('.mark')
+    if(pages>1){
+      await p.click('#pager [rel=next]')
+      await p.waitForSelector('.mark')
+      assert.equal(new URL(p.url()).pathname,'/page/2/')
+      assert.ok(await p.locator('#list .badge svg').count())
+      await p.click('#pager [rel=prev]')
+      await p.waitForSelector('.mark')
+    }
     await p.click('#toggle')
     await p.waitForSelector('#pay')
     const paid=data.jobs.filter(j=>j.salary)
     if(paid.length){
       await p.check('#pay')
-      assert.equal(await p.locator('article').count(),paid.length)
+      assert.equal(await p.locator('article').count(),Math.min(20,paid.length))
       await p.selectOption('#sort','salary')
       await p.waitForSelector('.pay')
     }
     await p.locator('.open').first().click()
     await p.waitForSelector('.apply')
+    assert.equal(await p.getAttribute('.md','href'),'job.md')
     await p.click('#bookmark')
     assert.equal(await p.getAttribute('#bookmark','aria-pressed'),'true')
     await p.reload()

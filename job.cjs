@@ -6,11 +6,11 @@ module.exports=function job({j,esc,labels,names,detail,head,base,link,schema,tit
   const intro=[j.company?'شرکت '+j.company:'کارفرما','برای موقعیت «'+j.title+'» در '+j.location+' نیرو می‌پذیرد.'].join(' ')
   const skills=(j.skills||[]).filter(k=>!j.primary.includes(k))
   return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${head(title,desc,base+link(j),schema)}${current?'':'<meta name="robots" content="noindex">'}<link rel="stylesheet" href="../../style.css?v=4"></head>
+${head(title,desc,base+link(j),schema)}${current?'':'<meta name="robots" content="noindex">'}<link rel="alternate" type="text/markdown" href="job.md"><link rel="stylesheet" href="../../style.css?v=4"></head>
 <body><header><nav><strong><i dir="ltr">&lt;/&gt;</i> ایران تک جابز</strong><a class="chartlink" href="../../charts/">نمودارها</a><a href="../../">آگهی‌ها ←</a></nav></header>
 <main><div class="crumb"><a href="../../" id="back">بازگشت به نتایج</a> / <a href="../../?role=${j.type}">${labels[j.type]}</a> / ${names[j.source]}</div>
-<div class="jobhead"><small>${labels[j.type]} · ${names[j.source]}</small><h1 dir="auto">${esc(j.title)}</h1><p>${facts.map(t=>'<bdi>'+esc(t)+'</bdi>').join('  ·  ')}</p>
-<div class="jobactions"><a target="_blank" rel="noopener" href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/${j.source}/${j.id}">تاریخچه · نسخهٔ ${j.revision.toLocaleString('fa-IR')} ↗</a><button id="bookmark" data-url="${esc(j.url)}">نشان کردن</button><button id="share">کپی لینک</button></div></div>
+<div class="jobhead"><div class="badge ${j.type}">${require('./site/icons.js')(j.type)}</div><small>${labels[j.type]} · ${names[j.source]}</small><h1 dir="auto">${esc(j.title)}</h1><p>${facts.map(t=>'<bdi>'+esc(t)+'</bdi>').join('  ·  ')}</p>
+<div class="jobactions"><a target="_blank" rel="noopener" href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/${j.source}/${j.id}">تاریخچه · نسخهٔ ${j.revision.toLocaleString('fa-IR')} ↗</a><button id="bookmark" data-url="${esc(j.url)}">نشان کردن</button><a class="md" href="job.md" download="${j.id}.md">Markdown ↓</a><button id="share">کپی لینک</button></div></div>
 <div class="single"><article>
 ${!current?'<p role="status">این آگهی در آرشیو است و ممکن است دیگر فعال نباشد.</p>':''}
 ${block('دربارهٔ موقعیت',j.summary?'<p dir="auto">'+esc(j.summary)+'…</p>':current?'<p>'+esc(intro)+'</p>':'')}

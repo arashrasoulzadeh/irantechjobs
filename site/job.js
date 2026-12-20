@@ -1,7 +1,7 @@
 const back=document.querySelector('#back')
 if(document.referrer){
   const prev=new URL(document.referrer)
-  if(prev.origin===location.origin&&prev.pathname===new URL(back.href).pathname){
+  if(prev.origin===location.origin&&(prev.pathname===new URL(back.href).pathname||/^page\/\d+\/$/.test(prev.pathname.slice(new URL(back.href).pathname.length))&&prev.pathname.startsWith(new URL(back.href).pathname))){
     back.href=prev.href
     back.onclick=e=>{if(history.length>1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();history.back()}}
   }

@@ -1,6 +1,34 @@
 const $=id=>document.getElementById(id)
 const labels={mobile:'کلاینت موبایل',lead:'تک‌لید',data:'دیتا',full:'فول‌استک',ai:'هوش مصنوعی',front:'فرانت‌اند',back:'بک‌اند',devops:'دواپس',product:'محصول',qa:'تست و QA'}
-const icons={mobile:'▯',lead:'TL',data:'DB',full:'FS',ai:'AI',front:'</>',back:'{ }',devops:'∞',product:'◇',qa:'✓'}
+const root=new URL('.',document.currentScript.src)
+const fixedBase=document.createElement('base')
+fixedBase.href=location.origin+location.pathname
+document.head.prepend(fixedBase)
+const pageSize=20
+let page=Number(document.body.dataset.page)||1
+const pageURL=(n,params)=>new URL((n>1?'page/'+n+'/':'./')+(params.size?'?'+params:''),root)
+function pager(total,params){
+  const nav=$('pager')
+  nav.replaceChildren()
+  nav.hidden=total<=1
+  if(nav.hidden)return
+  function item(n,label,rel){
+    const a=add(nav,'a',label)
+    a.href=pageURL(n,params)
+    if(rel)a.rel=rel
+    if(n===page)a.setAttribute('aria-current','page')
+    a.setAttribute('aria-label','صفحهٔ '+num(n))
+    if(n!==page)a.href+='#results'
+  }
+  if(page>1)item(page-1,'قبلی','prev')
+  let last=0
+  for(const n of [...new Set([1,page-1,page,page+1,total])].filter(n=>n>0&&n<=total).sort((a,b)=>a-b)){
+    if(last&&n>last+1)add(nav,'span','…')
+    item(n,num(n))
+    last=n
+  }
+  if(page<total)item(page+1,'بعدی','next')
+}
 const names={jobinja:'جابینجا',jobvision:'جاب‌ویژن',irantalent:'ایران‌تلنت',linkedin:'لینکدین'}
 const searches={jobinja:'https://jobinja.ir/jobs',jobvision:'https://jobvision.ir/jobs',irantalent:'https://www.irantalent.com/en/jobs',linkedin:'https://www.linkedin.com/jobs/search/?location=Iran'}
 const domains={jobinja:'jobinja.ir',jobvision:'jobvision.ir',irantalent:'irantalent.com',linkedin:'linkedin.com'}
@@ -18,12 +46,19 @@ function add(parent,tag,txt='',cls=''){
 }
 function link(parent,j,text,cls){
   const a=add(parent,'a',text,cls)
-  a.href=j.url
+  const destination=new URL(j.url,root)
+  if(destination.origin!==root.origin){
+    destination.searchParams.set('utm_source','irantechjobs')
+    destination.searchParams.set('utm_medium','referral')
+    destination.searchParams.set('utm_campaign','sources')
+  }
+  a.href=destination
   if(!j.url.startsWith('jobs/'))a.target='_blank'
   a.rel='noopener noreferrer'
   a.dir='auto'
 }
-function render(){
+function render(keep=false){
+  if(keep!==true)page=1
   const q=norm($('q').value),city=$('city').value,source=$('source').value
   $('saved').setAttribute('aria-pressed',only)
   $('total').textContent=num(jobs.filter(j=>marks.has(j.url)).length)
@@ -40,7 +75,7 @@ function render(){
   }
   if(active)params.set('role',active)
   if(only)params.set('saved','1')
-  history.replaceState(null,'',location.pathname+(params.size?'?'+params:''))
+
 
   $('reset').style.display=$('reset').hidden?'none':'flex'
   for(const btn of $('roles').children)btn.setAttribute('aria-pressed',btn.value===active)
@@ -49,10 +84,17 @@ function render(){
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
-  for(const j of rows){
+  const total=Math.ceil(rows.length/pageSize)
+  page=Math.max(1,Math.min(page,total||1))
+  const url=pageURL(page,params)
+  if(location.hash==='#results')url.hash='results'
+  if(location.pathname!==url.pathname||location.search!==url.search)history.replaceState(null,'',url)
+  pager(total,params)
+  for(const j of rows.slice((page-1)*pageSize,page*pageSize)){
     const row=add($('list'),'article')
     row.onclick=e=>{if(!e.target.closest('button,a')&&!getSelection().toString())row.querySelector('.open').click()}
-    const icon=add(row,'div',icons[j.type],'badge '+j.type)
+    const icon=add(row,'div','','badge '+j.type)
+    icon.innerHTML=jobIcon(j.type)
     icon.dir='ltr'
     icon.setAttribute('aria-hidden','true')
     const info=add(row,'div','','info')
@@ -74,12 +116,12 @@ function render(){
       if(marks.has(j.url))marks.delete(j.url)
       else marks.add(j.url)
       try{localStorage.setItem('itj.marks',JSON.stringify([...marks]))}catch{}
-      render()
+      render(true)
     }
   }
 }
 async function start(){
-  const data=await (await fetch('./jobs.json',{cache:'no-cache'})).json()
+  const data=await (await fetch(new URL('jobs.json?v='+(document.body.dataset.build||Date.now()),root),{cache:'no-store'})).json()
   jobs=data.jobs.filter(j=>{
     const u=new URL(j.url)
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000
@@ -120,7 +162,8 @@ async function start(){
   $('saved').onclick=()=>{only=!only;render()}
   $('pay').onchange=$('remote').onchange=$('sort').onchange=$('q').oninput=$('source').onchange=$('city').onchange=render
   $('reset').onclick=()=>{$('pay').checked=$('remote').checked=false;$('sort').value='recent';active=$('tech').value=$('level').value=$('floor').value=$('city').value=$('source').value=$('q').value='';only=false;render()}
-  render()
+  render(true)
+  if(location.hash==='#results')$('results').scrollIntoView()
 }
 function countdown(){
   if(document.body.dataset.period==='0'){$('timer').textContent='طبق برنامهٔ گیت‌هاب';return}
@@ -136,6 +179,6 @@ start().catch(e=>{console.error(e);if(!$('list').children.length)$('list').textC
 window.addEventListener('pageshow',e=>{
   if(e.persisted){
     try{marks=new Set(JSON.parse(localStorage.getItem('itj.marks')||'[]'))}catch{}
-    render()
+    render(true)
   }
 })

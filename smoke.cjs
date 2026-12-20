@@ -12,7 +12,7 @@ async function test(){
       const u=new URL(r.request().url())
       if(u.origin!=='https://test.invalid')return r.abort()
       if(u.pathname==='/jobs.json')return r.fulfill({json:{jobs,status:{},now:new Date().toISOString()}})
-      return r.fulfill({path:'site'+u.pathname})
+      return r.fulfill({path:'site'+(u.pathname==='/'?'/index.html':u.pathname)})
     })
     await p.goto('https://test.invalid/index.html')
     await p.waitForSelector('article')
