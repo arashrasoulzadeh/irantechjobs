@@ -334,7 +334,7 @@ function render(keep=false){
     const meta=add(info,'div','','meta')
     for(const t of [j.company,j.location])if(t)add(meta,'span',t)
     const tags=add(info,'div','','tags')
-    if(j.salary)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
+    if(j.salary?.raw)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
     for(const t of [j.mode,j.level,labels[j.type]])if(t)add(tags,'span',t,'mini-badge context-badge')
     for(const skill of (j.primary||[]).slice(0,3))add(tags,'span',skill,'mini-badge tech-badge')
     const required=[...new Set(j.primary||[])]
@@ -352,10 +352,10 @@ function render(keep=false){
     if(remaining>0&&remaining<=3*86400000)add(changes,'span','نزدیک انقضا')
     if(!changes.children.length)changes.remove()
     const quality=add(info,'details','','job-quality')
-    add(quality,'summary','اطلاعات '+num(completeness(j))+'/۶')
+    add(quality,'summary','جزئیات و مدیریت آگهی')
     for(const [ok,label] of [[j.salary?.raw,'حقوق'],[j.posted,'تاریخ انتشار'],[j.primary?.length,'مهارت‌ها'],[j.level,'سطح شغلی'],[j.mode,'شیوه همکاری'],[j.expires,'مهلت درخواست']])add(quality,'span',(ok?'✓ ':'— ')+label)
     quality.onclick=e=>e.stopPropagation()
-    const actions=add(info,'div','','job-tools')
+    const actions=add(quality,'div','','job-tools')
     const compareButton=add(actions,'button',comparison.has(j.id)?'✓ مقایسه':'+ مقایسه')
     compareButton.setAttribute('aria-pressed',comparison.has(j.id))
     compareButton.onclick=()=>{if(comparison.has(j.id))comparison.delete(j.id);else if(comparison.size<4)comparison.add(j.id);else{showComparison();return}render(true)}
@@ -387,6 +387,9 @@ async function start(){
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
   })
   for(const job of jobs)index.set(job,JobSearch.index(job))
+  const overview=add(document.createDocumentFragment(),'div','','market-kpis home-kpis')
+  for(const [label,value] of [['فرصت فعال',jobs.length],['شرکت فعال',new Set(jobs.map(j=>j.company).filter(Boolean)).size],['حقوق اعلام‌شده',jobs.filter(j=>j.salary?.raw).length],['دورکاری یا ترکیبی',jobs.filter(j=>j.remote||j.mode==='ترکیبی').length]]){const item=add(overview,'div');add(item,'b',num(value));add(item,'span',label)}
+  document.querySelector('.panel').before(overview)
   const companyCounts=new Map()
   for(const j of jobs)if(j.company)companyCounts.set(j.company,(companyCounts.get(j.company)||0)+1)
   topCompanies=new Set([...companyCounts].sort((a,b)=>b[1]-a[1]||collator.compare(a[0],b[0])).slice(0,15).map(([name])=>name))
@@ -425,7 +428,7 @@ async function start(){
     chips()
     $('toggle').setAttribute('aria-expanded',show)
   }
-  expand(innerWidth>720)
+  expand(false)
   // Render native controls first; enhance after the initial paint.
   $('toggle').onclick=()=>expand($('refine').hidden)
   for(const key of [...pickerKeys,'sort'])$(key).onchange=render
