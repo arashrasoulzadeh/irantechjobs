@@ -382,7 +382,9 @@ function render(keep=false){
   }
 }
 async function start(){
-  const data=await (await fetch(new URL('jobs.json?v='+(document.body.dataset.build||Date.now()),root),{cache:'default'})).json()
+  const response=await fetch(new URL('jobs.json?v='+(document.body.dataset.build||'current'),root),{cache:'default'})
+  if(!response.ok)throw new Error('Jobs HTTP '+response.status)
+  const data=await response.json()
   jobs=data.jobs.filter(j=>{
     const u=new URL(j.url)
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
