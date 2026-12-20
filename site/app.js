@@ -38,6 +38,8 @@ const pickerKeys=['company','tech','city','level','floor','source']
 const filters=['q',...pickerKeys,'sort','pay','remote']
 const jq=window.jQuery
 const index=new Map()
+const otherCompany='__other_companies__'
+let topCompanies=new Set()
 function sync(key){
   if(jq?.fn.select2)jq($(key)).trigger('change.select2')
 }
@@ -46,6 +48,9 @@ function showCounts(counts){
   for(const key of pickerKeys){
     const el=$(key),value=el.value
     const options=Array.from(el.options).slice(1)
+    if(key==='company'){
+      for(const o of options){o.hidden=o.value!==value&&!(counts[key].get(o.value)>0);o.disabled=o.hidden}
+    }
     for(const o of options){
       const count=counts[key].get(o.value)||0
       o.dataset.count=count
@@ -54,7 +59,7 @@ function showCounts(counts){
         o.text=o.dataset.label+' ('+num(count)+')'
       }
     }
-    options.sort((a,b)=>b.dataset.count-a.dataset.count||collator.compare(a.dataset.label||a.text,b.dataset.label||b.text))
+    options.sort((a,b)=>(key==='company'?Number(a.value===otherCompany)-Number(b.value===otherCompany):0)||b.dataset.count-a.dataset.count||collator.compare(a.dataset.label||a.text,b.dataset.label||b.text))
     if(options.some((o,i)=>el.options[i+1]!==o)){
       el.append(...options)
       el.value=value
@@ -86,6 +91,7 @@ function enhance(){
       language:{noResults:()=> 'نتیجه‌ای پیدا نشد',removeAllItems:()=> 'حذف انتخاب',search:()=> 'جست‌وجو'},
       matcher:(p,item)=>!p.term||JobSearch.matches(item.text,p.term)?item:null,
       templateResult:item=>{
+        if(item.element?.hidden)return null
         if(!item.id||!item.element?.dataset.count)return item.text
         const line=add(document.createDocumentFragment(),'div','','choice')
         add(line,'bdi',item.text)
@@ -163,7 +169,7 @@ function render(keep=false){
   $('reset').style.display=$('reset').hidden?'none':'flex'
   const floors=Array.from($('floor').options,o=>o.value).filter(Boolean)
   const {ranked,counts}=JobSearch.facets(jobs,
-    {company,tech,city,level,floor,source,role:active,pay,remote,saved:only,marks},
+    {company,companyGroup:j=>topCompanies.has(j.company)?j.company:otherCompany,tech,city,level,floor,source,role:active,pay,remote,saved:only,marks},
     floors,j=>JobSearch.score(index.get(j),terms))
   showCounts(counts)
   $('sort').options[0].text=terms.length?'مرتبط‌ترین‌ها':'جدیدترین‌ها'
@@ -247,7 +253,11 @@ async function start(){
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
   })
   for(const job of jobs)index.set(job,JobSearch.index(job))
-  for(const company of new Set(jobs.map(j=>j.company).filter(Boolean)))$('company').add(new Option(company,company))
+  const companyCounts=new Map()
+  for(const j of jobs)if(j.company)companyCounts.set(j.company,(companyCounts.get(j.company)||0)+1)
+  topCompanies=new Set([...companyCounts].sort((a,b)=>b[1]-a[1]||collator.compare(a[0],b[0])).slice(0,15).map(([name])=>name))
+  for(const company of topCompanies)$('company').add(new Option(company,company))
+  if(jobs.some(j=>!topCompanies.has(j.company)))$('company').add(new Option('دیگر',otherCompany))
   $('updated').textContent=date(data.now,true)
   $('updated').dateTime=data.now
   for(const [key,name] of Object.entries(names)){
@@ -271,6 +281,7 @@ async function start(){
     const el=$(key)
     if(!params.has(key))continue
     if(el.type==='checkbox')el.checked=params.get(key)==='1'
+    else if(key==='company'&&companyCounts.has(params.get(key))&&!topCompanies.has(params.get(key)))el.value=otherCompany
     else if(key==='q'||[...el.options].some(o=>o.value===params.get(key)))el.value=params.get(key)
   }
   active=Object.hasOwn(labels,params.get('role'))?params.get('role'):''
