@@ -1,0 +1,4 @@
+node_modules/
+previous.json
+site/jobs.json
+.DS_Store
