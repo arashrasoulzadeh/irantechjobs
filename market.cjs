@@ -121,8 +121,19 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  fs.mkdirSync('dist/reports',{recursive:true})
  write('reports/index.json',JSON.stringify({generatedAt:now,reports:reportLinks},null,2))
  page('reports/','آرشیو گزارش‌های بازار کار','<div class="plots">'+reportLinks.map(x=>'<a class="plot" href="../'+x.path+'"><h2>'+esc(x.title)+'</h2><p>'+fa(x.count)+' آگهی'+(x.partial?' · ناقص':'')+'</p></a>').join('')+'</div>')
- const analysisLinks=[['skill-opportunity','ترکیب مهارت‌ها'],['lifetime','مدت مشاهده آگهی'],['salary-gap','شکاف حقوقی'],['reports','گزارش‌های هفتگی و ماهانه'],['radar','رادار بازار'],['salaries','تحلیل حقوق'],['skill-trends','ترند مهارت‌ها'],['career','مسیر شغلی'],['hiring','تقویم استخدام'],['roadmap','اولویت یادگیری'],['charts','نمودارها'],['weekly','هفت روز اخیر']]
- page('analysis/','تحلیل بازار کار','<p><a href="../analysis.json">داده ساختاریافته JSON</a> · <a href="../reports/index.json">فهرست گزارش‌ها</a></p><div class="plots">'+analysisLinks.map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
- page('market/','مرجع بازار کار فناوری','<div class="plots">'+[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها'],['feeds','RSS'],['health','سلامت منابع'],['weekly','گزارش هفتگی'],['charts','نمودارها'],['salaries','تحلیل حقوق'],['skill-trends','ترند تکنولوژی‌ها'],['duplicates','آگهی‌های احتمالاً تکراری'],['radar','رادار بازار'],['roadmap','اولویت یادگیری'],['career','مقایسه مسیر شغلی'],['hiring','تقویم استخدام'],['analysis','تحلیل بازار کار'],['reports','آرشیو گزارش‌ها']].map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
+ const sectionsUI=[
+ ['حقوق و مسیر شغلی',[['salaries','تحلیل حقوق'],['salary-gap','شکاف حقوقی'],['career','مقایسه مسیر شغلی']]],
+ ['مهارت و تقاضا',[['skill-opportunity','ترکیب مهارت‌ها'],['skill-trends','ترند مهارت‌ها'],['roadmap','اولویت یادگیری']]],
+ ['روند بازار',[['radar','رادار بازار'],['hiring','تقویم استخدام'],['lifetime','مدت مشاهده'],['charts','نمودارها']]],
+ ['گزارش‌ها و داده',[['reports','آرشیو گزارش‌ها'],['weekly','هفت روز اخیر'],['data','دانلود داده']]]
+ ]
+ const navGroup=(title,items)=>'<div class="plot market-group"><h2>'+esc(title)+'</h2>'+items.map(([k,v])=>'<a href="../'+k+'/">'+esc(v)+' <span aria-hidden="true">←</span></a>').join('')+'</div>'
+ page('analysis/','تحلیل بازار کار','<div class="plots">'+sectionsUI.map(([title,items])=>navGroup(title,items)).join('')+'</div><p><a href="../analysis.json">JSON تحلیل‌ها</a> · <a href="../reports/index.json">فهرست گزارش‌ها</a></p>')
+ page('market/','بازار کار فناوری','<div class="plots">'+[
+ ['تحلیل و گزارش',[['analysis','تحلیل بازار کار'],['reports','گزارش‌های هفتگی و ماهانه']]],
+ ['جست‌وجو در بازار',[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها']]],
+ ['داده و منابع',[['data','دانلود داده'],['feeds','RSS'],['health','سلامت منابع'],['duplicates','آگهی‌های احتمالاً تکراری']]]
+ ].map(([title,items])=>navGroup(title,items)).join('')+'</div>')
+ write('analysis.md','# Iran Tech Jobs — Analytics\\n\\n'+sectionsUI.map(([title,items])=>'## '+title+'\\n'+items.map(([k,v])=>'- ['+v+']('+base+k+'/)').join('\\n')).join('\\n\\n')+'\\n\\n- [Structured data]('+base+'analysis.json)\\n- [Report index]('+base+'reports/index.json)\\n')
  return paths
 }
