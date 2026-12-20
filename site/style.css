@@ -281,3 +281,6 @@ nav button,.chartlink{font-size:12px;gap:3px}nav svg{width:16px}
 #salary-summary p{font-size:.85rem;margin:2px 0;line-height:1.55}
 #salary-summary small{display:block;font-size:.75rem;margin-top:4px}
 #salary-summary[hidden]{display:none}
+
+#roles button[hidden]{display:none!important}
+.qty:empty,#total:empty{display:none}
