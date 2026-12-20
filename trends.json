@@ -34,5 +34,41 @@
    "product": 53,
    "qa": 41
   }
+ },
+ {
+  "now": "2026-12-20T09:24:38.425Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 5,
+    "count": 38
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 8,
+    "count": 168
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 214,
+  "observed": 205,
+  "newJobs": 0,
+  "paid": 39,
+  "roles": {
+   "front": 47,
+   "back": 34,
+   "devops": 31,
+   "product": 53,
+   "qa": 40
+  }
  }
 ]
