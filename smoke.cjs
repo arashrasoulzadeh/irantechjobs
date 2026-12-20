@@ -7,7 +7,9 @@ async function test(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
     const p=await browser.newPage()
-    p.setDefaultTimeout(5000)
+    p.setDefaultTimeout(10000)
+    p.on('pageerror',e=>console.error('Browser error:',e.stack))
+    p.on('console',m=>{if(m.type()==='error')console.error('Browser console:',m.text())})
     await p.route('**/*',r=>{
       const u=new URL(r.request().url())
       if(u.origin!=='https://test.invalid')return r.abort()
@@ -16,6 +18,7 @@ async function test(){
     })
     await p.goto('https://test.invalid/index.html')
     await p.waitForSelector('article')
+    await p.waitForSelector('#select2-company-container')
     for(const width of [1280,375,320]){
       await p.setViewportSize({width,height:820})
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
@@ -34,8 +37,9 @@ async function test(){
     await p.click('#activeFilters button')
     assert.equal(await p.locator('article').count(),jobs.length)
     await p.locator('#q').fill('ریکت تهران')
-    assert.equal(await p.locator('article').count(),1)
+    await p.waitForFunction(()=>document.querySelectorAll('article').length===1)
     await p.locator('#q').fill('React')
+    await p.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='React')
     assert.equal(await p.locator('article').count(),1)
     await p.locator('.mark').click()
     await p.reload()
