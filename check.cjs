@@ -39,11 +39,15 @@ async function check(){
       assert.ok(html.includes('jobs/'+j.id+'/'))
     }
   }
-  assert.equal((map.match(/<loc>/g)||[]).length,data.jobs.length+pages+2)
+  const locations=[...map.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
+  assert.equal(new Set(locations).size,locations.length)
+  const directories=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('index.html')&&!f.startsWith('jobs/')&&!f.startsWith('page/')&&f!=='index.html')
+  assert.equal(locations.length,data.jobs.length+pages+directories.length)
+  for(const file of directories)assert.ok(locations.some(u=>u.endsWith('/'+file.replace(/index\.html$/,''))),file+' sitemap entry')
   if(!process.argv.includes('--browser')||!data.jobs.length)return
   const browser=await chromium.launch({channel:'chrome'})
   try{
-    const p=await browser.newPage({viewport:{width:375,height:812}})
+    const p=await browser.newPage({viewport:{width:375,height:812},serviceWorkers:'block'})
     p.setDefaultTimeout(6000)
     await p.route('**/*',r=>{
       const u=new URL(r.request().url())
@@ -61,6 +65,7 @@ async function check(){
       await p.click('#pager [rel=prev]')
       await p.waitForSelector('.mark')
     }
+    await p.waitForSelector('#select2-sort-container')
     await p.click('#toggle')
     await p.waitForSelector('#pay')
     assert.equal(await p.locator('.pickers .select2').count(),6)
