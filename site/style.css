@@ -261,3 +261,16 @@ nav button,.chartlink{font-size:12px;gap:3px}nav svg{width:16px}
   .ordering select,.ordering .select2-container{width:136px!important}
   #reset{font-size:12px;order:3;flex-basis:100%}
 }
+.qty{display:inline-grid;place-items:center;min-width:22px;padding:1px 5px;border-radius:8px;background:#dfe9eb;color:#375863;font-size:12px;font-weight:500;line-height:1.55}
+#roles button{gap:6px;padding:7px 10px}
+#roles button[aria-pressed=true] .qty{background:#ffffff30;color:#fff}
+.checks label{gap:6px}
+.choice bdi{min-width:0}
+.select2-selection__rendered .choice bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.select2-selection__rendered .choice span{flex:none}
+@media(min-width:981px){
+  #roles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  #roles button{justify-content:space-between}
+  #roles button:first-child{grid-row:span 2;flex-direction:column;border-radius:15px;justify-content:center}
+  #roles button:first-child .qty{font-size:17px;font-weight:700}
+}

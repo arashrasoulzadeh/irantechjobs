@@ -115,3 +115,27 @@ test('multi-field Persian and English search, typos and role synonyms',()=>{
   const title=search.index({title:'React Developer'})
   assert.ok(search.score(title,['react'])>search.score(entry,['react']))
 })
+test('counts ignore their own selection and include the other filters, search and bookmarks',()=>{
+  const rows=[
+    {company:'A',location:'Tehran',primary:['React','TypeScript'],salary:{minToman:75000000},remote:true,type:'front',url:'a'},
+    {company:'B',location:'Tehran',primary:['React'],mode:'ترکیبی',type:'front',url:'b'},
+    {company:'A',location:'Karaj',primary:['Go'],type:'back',url:'c'},
+    {company:'A',location:'Tehran',primary:['Go'],type:'back',url:'d'}
+  ]
+  const run=s=>search.facets(rows,{marks:new Set(['a']),...s},['30','50','70','100'],j=>j.url==='d'?0:1)
+  const {counts,ranked}=run({company:'A',city:'Tehran'})
+  assert.equal(ranked.length,1)
+  assert.equal(counts.company.get('B'),1)
+  assert.equal(counts.city.get('Karaj'),1)
+  assert.equal(counts.role.get(''),1)
+  assert.equal(counts.tech.get('TypeScript'),1)
+  assert.equal(counts.floor.get('70'),1)
+  assert.equal(counts.floor.has('100'),false)
+  assert.equal(counts.pay.get(true),1)
+  assert.equal(run({pay:true}).counts.saved.get(true),1)
+  assert.equal(run({role:'back'}).counts.role.get('front'),2)
+  assert.equal(run({}).counts.remote.get(true),2)
+  assert.equal(run({floor:'100'}).counts.floor.get('30'),1)
+  assert.equal(run({saved:true}).counts.company.has('B'),false)
+  assert.equal(run({tech:'Go'}).ranked.length,1)
+})

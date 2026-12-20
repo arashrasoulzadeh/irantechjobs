@@ -81,6 +81,29 @@ const JobSearch=(()=>{
     return total||1
   }
   const matches=(value,q)=>!!score([field(value,1)],words(q))
-  return {index,score,words,matches,normalize}
+  // Count each option against the other filters, before pagination.
+  function facets(jobs,selected,floors,scoreJob){
+    const keys=['company','tech','city','level','floor','source','role','pay','remote','saved']
+    const counts=Object.fromEntries(keys.map(k=>[k,new Map()]))
+    const ranked=[]
+    for(const j of jobs){
+      const relevance=scoreJob(j)
+      if(!relevance)continue
+      const values={
+        company:[j.company],tech:[...new Set(j.primary||[])],city:[j.location],level:[j.level],
+        floor:floors.filter(v=>j.salary?.minToman>=Number(v)*1e6),source:[j.source],role:[j.type],
+        pay:[!!j.salary],remote:[!!j.remote||j.mode==='ترکیبی'],saved:[selected.marks.has(j.url)]
+      }
+      const missed=keys.filter(k=>selected[k]&&!values[k].includes(selected[k]))
+      if(missed.length>1)continue
+      if(!missed.length)ranked.push({j,score:relevance})
+      for(const key of missed.length?missed:keys){
+        const map=counts[key]
+        for(const v of ['',...values[key].filter(Boolean)])map.set(v,(map.get(v)||0)+1)
+      }
+    }
+    return {ranked,counts}
+  }
+  return {index,score,words,matches,normalize,facets}
 })()
 if(typeof module!=='undefined')module.exports=JobSearch

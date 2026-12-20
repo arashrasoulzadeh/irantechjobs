@@ -69,10 +69,37 @@ async function check(){
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
     await p.setViewportSize({width:375,height:812})
+    const verifyCounts=async company=>{
+      const groups=await p.evaluate(()=>Array.from(document.querySelectorAll('.pickers select'),el=>({
+        key:el.id,options:Array.from(el.options).slice(1).map(o=>[o.value,Number(o.dataset.count)])
+      })))
+      for(const {key,options} of groups){
+        const eligible=data.jobs.filter(j=>!company||key==='company'||j.company===company)
+        let prev=Infinity
+        for(const [value,n] of options){
+          assert.ok(n<=prev,key+' descending order')
+          prev=n
+          const expected=eligible.filter(j=>{
+            if(key==='floor')return j.salary?.minToman>=Number(value)*1000000
+            if(key==='tech')return j.primary?.includes(value)
+            return j[key==='city'?'location':key]===value
+          }).length
+          assert.equal(n,expected,key+' '+value)
+        }
+      }
+    }
+    await verifyCounts()
+    for(const key of ['tech','level','floor','source','city']){
+      if(await p.locator('#'+key+' option').count()<2)continue
+      await p.click('#select2-'+key+'-container')
+      await p.waitForSelector('.select2-results__option .choice span')
+      await p.keyboard.press('Escape')
+    }
     await p.click('#select2-company-container')
     await p.locator('.select2-results__option .choice').first().click()
     const selected=await p.inputValue('#company')
     assert.ok(selected)
+    await verifyCounts(selected)
     assert.equal(new URL(p.url()).searchParams.get('company'),selected)
     assert.equal(await p.locator('article').count(),Math.min(20,data.jobs.filter(j=>j.company===selected).length))
     await p.click('#reset')

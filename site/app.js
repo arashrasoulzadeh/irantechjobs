@@ -41,6 +41,42 @@ const index=new Map()
 function sync(key){
   if(jq?.fn.select2)jq($(key)).trigger('change.select2')
 }
+const collator=new Intl.Collator('fa',{numeric:true,sensitivity:'base'})
+function showCounts(counts){
+  for(const key of pickerKeys){
+    const el=$(key),value=el.value
+    const options=Array.from(el.options).slice(1)
+    for(const o of options){
+      const count=counts[key].get(o.value)||0
+      o.dataset.count=count
+      if(!jq?.fn.select2){
+        o.dataset.label??=o.text
+        o.text=o.dataset.label+' ('+num(count)+')'
+      }
+    }
+    options.sort((a,b)=>b.dataset.count-a.dataset.count||collator.compare(a.dataset.label||a.text,b.dataset.label||b.text))
+    if(options.some((o,i)=>el.options[i+1]!==o)){
+      el.append(...options)
+      el.value=value
+    }
+    sync(key)
+  }
+  const roles=$('roles')
+  const buttons=Array.from(roles.children)
+  for(const b of buttons){
+    b.setAttribute('aria-pressed',b.value===active)
+    b.querySelector('.qty').textContent=num(counts.role.get(b.value)||0)
+  }
+  const numbers=counts.role
+  const rest=buttons.slice(1).sort((a,b)=>(numbers.get(b.value)||0)-(numbers.get(a.value)||0)||collator.compare(labels[a.value],labels[b.value]))
+  if(rest.some((b,i)=>buttons[i+1]!==b))roles.append(...rest)
+  for(const key of ['pay','remote']){
+    const count=counts[key].get(true)||0
+    $(key).labels[0].querySelector('.qty').textContent=num(count)
+    $(key).labels[0].style.order=-count
+  }
+  $('total').textContent=num(counts.saved.get(true)||0)
+}
 function enhance(){
   if(!jq?.fn.select2)return
   for(const key of [...pickerKeys,'sort']){
@@ -57,7 +93,7 @@ function enhance(){
         return jq(line)
       }
     }
-    if(key!=='sort')Object.assign(config,{placeholder:el.options[0].text,allowClear:true})
+    if(key!=='sort')Object.assign(config,{placeholder:el.options[0].text,allowClear:true,templateSelection:config.templateResult})
     jq(el).select2(config).on('change',()=>render()).on('select2:open',()=>{
       const input=document.querySelector('.select2-container--open .select2-search__field')
       if(input){
@@ -76,7 +112,7 @@ function chips(){
   for(const k of [...pickerKeys,'pay','remote']){
     const el=$(k),check=el.type==='checkbox'
     if(check?!el.checked:!el.value)continue
-    const value=check?el.labels[0].textContent:el.selectedOptions[0].text
+    const value=check?el.labels[0].querySelector('.caption').textContent:el.selectedOptions[0].text
     const chip=add(target,'button',value+' ×')
     chip.setAttribute('aria-label','حذف '+value)
     chip.onclick=()=>{if(check)el.checked=false;else el.value='';sync(k);render()}
@@ -108,9 +144,8 @@ function render(keep=false){
   if(keep!==true)page=1
   const q=$('q').value.trim(),terms=JobSearch.words(q),company=$('company').value,city=$('city').value,source=$('source').value
   $('saved').setAttribute('aria-pressed',only)
-  $('total').textContent=num(jobs.filter(j=>marks.has(j.url)).length)
   const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
-  const tech=$('tech').value,level=$('level').value,floor=Number($('floor').value)
+  const tech=$('tech').value,level=$('level').value,floor=$('floor').value
   chips()
   const enabled=[company,tech,pay,remote,city,source,level,floor].filter(Boolean).length
   $('applied').textContent=enabled?num(enabled):''
@@ -126,15 +161,11 @@ function render(keep=false){
 
 
   $('reset').style.display=$('reset').hidden?'none':'flex'
-  for(const btn of $('roles').children)btn.setAttribute('aria-pressed',btn.value===active)
-  const ranked=[]
-  for(const j of jobs){
-    if(company&&company!==j.company||tech&&!j.primary?.includes(tech)||level&&level!==j.level)continue
-    if(floor&&!(j.salary?.minToman>=floor*1e6)||pay&&!j.salary||remote&&!j.remote&&j.mode!=='ترکیبی')continue
-    if(active&&active!==j.type||city&&city!==j.location||source&&source!==j.source||only&&!marks.has(j.url))continue
-    const score=JobSearch.score(index.get(j),terms)
-    if(score)ranked.push({j,score})
-  }
+  const floors=Array.from($('floor').options,o=>o.value).filter(Boolean)
+  const {ranked,counts}=JobSearch.facets(jobs,
+    {company,tech,city,level,floor,source,role:active,pay,remote,saved:only,marks},
+    floors,j=>JobSearch.score(index.get(j),terms))
+  showCounts(counts)
   $('sort').options[0].text=terms.length?'مرتبط‌ترین‌ها':'جدیدترین‌ها'
   sync('sort')
   ranked.sort((a,b)=>(sort==='salary'?(b.j.salary?.minToman||0)-(a.j.salary?.minToman||0):0)||b.score-a.score)
@@ -182,18 +213,10 @@ async function start(){
   const data=await (await fetch(new URL('jobs.json?v='+(document.body.dataset.build||Date.now()),root),{cache:'no-store'})).json()
   jobs=data.jobs.filter(j=>{
     const u=new URL(j.url)
-    return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000
+    return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
   })
-  const companies=new Map()
-  for(const job of jobs){
-    index.set(job,JobSearch.index(job))
-    if(job.company)companies.set(job.company,(companies.get(job.company)||0)+1)
-  }
-  for(const [company,count] of [...companies].sort(([a],[b])=>a.localeCompare(b,'fa'))){
-    const option=new Option(company,company)
-    option.dataset.count=count
-    $('company').add(option)
-  }
+  for(const job of jobs)index.set(job,JobSearch.index(job))
+  for(const company of new Set(jobs.map(j=>j.company).filter(Boolean)))$('company').add(new Option(company,company))
   $('updated').textContent=date(data.now,true)
   $('updated').dateTime=data.now
   for(const [key,name] of Object.entries(names)){
@@ -206,6 +229,7 @@ async function start(){
   for(const c of [...new Set(jobs.map(j=>j.location))].sort())$('city').add(new Option(c,c))
   for(const [key,title] of Object.entries({'':'همه فرصت‌ها',...labels})){
     const b=add($('roles'),'button',title)
+    add(b,'span','','qty')
     b.value=key
     b.onclick=()=>{active=key;render()}
   }
