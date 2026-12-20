@@ -4,7 +4,7 @@
 <title>ایران تک جابز | فرصت‌های شغلی فناوری</title>
 <link rel="stylesheet" href="vendor/select2.min.css">
 <link rel="stylesheet" href="style.css?v=4">
-<body>
+<body class="is-loading">
 <header><nav><a class="brand" href="./" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="./logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a>
 <a class="chartlink" href="charts/"><svg viewBox="0 0 24 24"><path d="M4 20V9M11 20V3M18 20v-7"/></svg>نمودارها</a>
 <button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z"/></svg>نشان‌ها <span id="total"></span></button></nav></header>
@@ -26,11 +26,12 @@
 <div class="timing"><span>آخرین به‌روزرسانی <time id="updated">زمان بررسی</time></span><span title="برنامهٔ اجرای گیت‌هاب به وقت تهران، زمان انتشار ممکن است کمی دیرتر باشد">تا اجرای بعدی <b id="timer" dir="ltr">--:--:--</b></span></div>
 <details><summary id="status">وضعیت منابع</summary><div id="sources"></div></details></div>
 </section>
+<div id="home-overview" class="market-kpis home-kpis" aria-busy="true"><div><b class="skeleton skeleton-number"> </b><span>فرصت فعال</span></div><div><b class="skeleton skeleton-number"> </b><span>شرکت فعال</span></div><div><b class="skeleton skeleton-number"> </b><span>حقوق اعلام‌شده</span></div><div><b class="skeleton skeleton-number"> </b><span>دورکاری یا ترکیبی</span></div></div>
 <div class="panel">
 <div class="searchline"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="عنوان، شرکت، شهر یا مهارت…" maxlength="120" autocomplete="off" aria-label="جست‌وجوی شغل"></label>
-<button id="toggle" aria-expanded="true" aria-controls="refine"><svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>فیلترها <span id="applied"></span></button></div>
-<div id="roles" aria-label="حوزهٔ شغلی"></div>
-<div id="refine">
+<button id="toggle" aria-expanded="false" aria-controls="refine"><svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>فیلترها <span id="applied"></span></button></div>
+<div id="roles" aria-label="حوزهٔ شغلی" aria-busy="true"><span class="skeleton skeleton-role"></span><span class="skeleton skeleton-role"></span><span class="skeleton skeleton-role"></span><span class="skeleton skeleton-role"></span><span class="skeleton skeleton-role"></span><span class="skeleton skeleton-role"></span><span class="skeleton skeleton-role"></span><span class="skeleton skeleton-role"></span></div>
+<div id="refine" hidden>
 <div class="pickers">
 <div><label for="company">شرکت</label><select id="company"><option value="">همهٔ شرکت‌ها</option></select></div>
 <div><label for="tech">فناوری اصلی</label><select id="tech"><option value="">همهٔ فناوری‌ها</option></select></div>
@@ -45,7 +46,7 @@
 </div>
 <div class="bar" id="results"><b id="count" aria-live="polite"></b><button id="reset" hidden>پاک کردن همه</button><div class="ordering"><label for="sort">مرتب‌سازی</label><select id="sort"><option value="recent">جدیدترین‌ها</option><option value="salary">بیشترین کف حقوق</option><option value="quality">کامل‌ترین اطلاعات</option></select></div></div>
 <div id="job-tools" class="results-tools" hidden><button id="export-jobs" type="button">دانلود CSV ↓</button><button id="save-filter" type="button">ذخیره فیلتر</button><button id="restore-filter" type="button" hidden>بازیابی فیلتر</button><button id="compare-jobs" type="button" hidden></button><span id="tool-status" role="status"></span></div>
-<div id="list">در حال دریافت آگهی‌ها…</div>
+<div id="list" aria-busy="true"><span class="loading-label" role="status">در حال دریافت آگهی‌ها…</span><div class="skeleton-job" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-meta"></span><span class="skeleton skeleton-tags"></span></div><span class="skeleton skeleton-action"></span></div><div class="skeleton-job" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-meta"></span><span class="skeleton skeleton-tags"></span></div><span class="skeleton skeleton-action"></span></div><div class="skeleton-job" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-meta"></span><span class="skeleton skeleton-tags"></span></div><span class="skeleton skeleton-action"></span></div><div class="skeleton-job" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-meta"></span><span class="skeleton skeleton-tags"></span></div><span class="skeleton skeleton-action"></span></div><div class="skeleton-job" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-meta"></span><span class="skeleton skeleton-tags"></span></div><span class="skeleton skeleton-action"></span></div><div class="skeleton-job" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div><span class="skeleton skeleton-title"></span><span class="skeleton skeleton-meta"></span><span class="skeleton skeleton-tags"></span></div><span class="skeleton skeleton-action"></span></div></div>
 <nav id="pager" aria-label="صفحه‌بندی"></nav>
 <footer><a href="trends.json">داده‌های آماری</a>زمان‌ها به وقت تهران است. فعال بودن فرصت را در سایت اصلی بررسی کنید. <a href="https://github.com/arashrasoulzadeh/irantechjobs">GitHub ↗</a></footer>
 </main>
