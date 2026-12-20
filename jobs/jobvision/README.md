@@ -1,4 +1,4 @@
-# jobvision · 190
+# jobvision · 342
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
@@ -192,3 +192,155 @@
 | نامشخص | [برنامه‌نویس Flutter (Android و iOS)](./jobvision-1596685/r00001.md) | [ 1 ](./jobvision-1596685/) |
 | نامشخص | [Senior Flutter Developer](./jobvision-1624910/r00001.md) | [ 1 ](./jobvision-1624910/) |
 | نامشخص | [برنامه نویس Back-End](./jobvision-1640782/r00001.md) | [ 1 ](./jobvision-1640782/) |
+| نامشخص | [Tech Lead (Software Engineer)](./jobvision-1463162/r00001.md) | [ 1 ](./jobvision-1463162/) |
+| نامشخص | [راهبر فنی توسعه نرم‌افزار (Software Tech Lead)](./jobvision-1622077/r00001.md) | [ 1 ](./jobvision-1622077/) |
+| نامشخص | [راهبر فنی فول‌استک (Full-Stack Tech Lead)](./jobvision-1637175/r00001.md) | [ 1 ](./jobvision-1637175/) |
+| نامشخص | [توسعه‌دهنده ارشد Go (Tech Lead)](./jobvision-1598676/r00001.md) | [ 1 ](./jobvision-1598676/) |
+| نامشخص | [توسعه‌دهنده ارشد بک‌اند (Backend Tech Lead - Node.js / NestJS)](./jobvision-1619199/r00001.md) | [ 1 ](./jobvision-1619199/) |
+| نامشخص | [مهندس توسعه نرم‌افزار با هوش مصنوعی (AI-Assisted Software Engineer)](./jobvision-1626709/r00001.md) | [ 1 ](./jobvision-1626709/) |
+| نامشخص | [Senior Back-End Developer (.Net)](./jobvision-1611144/r00001.md) | [ 1 ](./jobvision-1611144/) |
+| نامشخص | [سرپرست فنی و طراح محصول نرم‌افزاری](./jobvision-1612403/r00001.md) | [ 1 ](./jobvision-1612403/) |
+| نامشخص | [توسعه‌دهنده دات‌نت (.NET Developer)](./jobvision-1611399/r00001.md) | [ 1 ](./jobvision-1611399/) |
+| نامشخص | [توسعه‌دهنده ارشد Flutter (Mobile Tech Lead)](./jobvision-1657096/r00001.md) | [ 1 ](./jobvision-1657096/) |
+| نامشخص | [توسعه‌دهنده بک‌اند (Node.js / NestJS)](./jobvision-1630660/r00001.md) | [ 1 ](./jobvision-1630660/) |
+| نامشخص | [Senior Frontend Developer](./jobvision-1629347/r00001.md) | [ 1 ](./jobvision-1629347/) |
+| نامشخص | [Product Manager](./jobvision-1583791/r00001.md) | [ 1 ](./jobvision-1583791/) |
+| نامشخص | [Data Engineer](./jobvision-1487848/r00001.md) | [ 1 ](./jobvision-1487848/) |
+| نامشخص | [Data Engineer](./jobvision-1589116/r00001.md) | [ 1 ](./jobvision-1589116/) |
+| نامشخص | [Data Engineer](./jobvision-1593763/r00001.md) | [ 1 ](./jobvision-1593763/) |
+| نامشخص | [Data Engineer](./jobvision-1576931/r00001.md) | [ 1 ](./jobvision-1576931/) |
+| نامشخص | [Data Engineer](./jobvision-1606042/r00001.md) | [ 1 ](./jobvision-1606042/) |
+| نامشخص | [Data Engineer](./jobvision-1659698/r00001.md) | [ 1 ](./jobvision-1659698/) |
+| نامشخص | [Senior Data Engineer](./jobvision-1633637/r00001.md) | [ 1 ](./jobvision-1633637/) |
+| نامشخص | [متخصص مهندسی داده (Data Engineer Expert)](./jobvision-1660175/r00001.md) | [ 1 ](./jobvision-1660175/) |
+| نامشخص | [مهندس داده (Data Engineer)](./jobvision-1614182/r00001.md) | [ 1 ](./jobvision-1614182/) |
+| نامشخص | [Data Engineer](./jobvision-1615168/r00001.md) | [ 1 ](./jobvision-1615168/) |
+| نامشخص | [مهندس داده (Data Engineer)](./jobvision-1643958/r00001.md) | [ 1 ](./jobvision-1643958/) |
+| نامشخص | [Senior Data Engineer](./jobvision-1663507/r00001.md) | [ 1 ](./jobvision-1663507/) |
+| نامشخص | [Data Engineer](./jobvision-1642783/r00001.md) | [ 1 ](./jobvision-1642783/) |
+| نامشخص | [Data Engineer (Data Infrastructure)](./jobvision-1592411/r00001.md) | [ 1 ](./jobvision-1592411/) |
+| نامشخص | [Data Engineer](./jobvision-1626790/r00001.md) | [ 1 ](./jobvision-1626790/) |
+| نامشخص | [مهندس داده و زیرساخت هوش تجاری (MSBI و DWH)](./jobvision-1602853/r00001.md) | [ 1 ](./jobvision-1602853/) |
+| نامشخص | [Senior Data Engineer](./jobvision-1654329/r00001.md) | [ 1 ](./jobvision-1654329/) |
+| نامشخص | [Data Engineer](./jobvision-1656902/r00001.md) | [ 1 ](./jobvision-1656902/) |
+| نامشخص | [Junior Data Engineer](./jobvision-1576932/r00001.md) | [ 1 ](./jobvision-1576932/) |
+| نامشخص | [Senior Data Engineer](./jobvision-1552538/r00001.md) | [ 1 ](./jobvision-1552538/) |
+| نامشخص | [مهندس داده (Data Engineer)](./jobvision-1645076/r00001.md) | [ 1 ](./jobvision-1645076/) |
+| نامشخص | [Senior Data Analyst](./jobvision-1640464/r00001.md) | [ 1 ](./jobvision-1640464/) |
+| نامشخص | [مهندس داده (هوش تجاری)](./jobvision-1429006/r00001.md) | [ 1 ](./jobvision-1429006/) |
+| نامشخص | [Senior Data Engineer](./jobvision-1654784/r00001.md) | [ 1 ](./jobvision-1654784/) |
+| نامشخص | [Senior Data Engineer](./jobvision-1593718/r00001.md) | [ 1 ](./jobvision-1593718/) |
+| نامشخص | [کارشناس ارشد BI (هوش تجاری)](./jobvision-1587232/r00001.md) | [ 1 ](./jobvision-1587232/) |
+| نامشخص | [کارشناس تحلیل داده (BI)](./jobvision-1583900/r00001.md) | [ 1 ](./jobvision-1583900/) |
+| نامشخص | [Full-Stack Developer](./jobvision-1633724/r00001.md) | [ 1 ](./jobvision-1633724/) |
+| نامشخص | [توسعه‌دهنده نرم‌افزار (Full Stack)](./jobvision-1600524/r00001.md) | [ 1 ](./jobvision-1600524/) |
+| نامشخص | [Full-Stack Developer](./jobvision-1635005/r00001.md) | [ 1 ](./jobvision-1635005/) |
+| نامشخص | [Senior Full Stack Developer](./jobvision-1639376/r00001.md) | [ 1 ](./jobvision-1639376/) |
+| نامشخص | [کارشناس توسعه نرم‌افزار (Full Stack Developer)](./jobvision-1549976/r00001.md) | [ 1 ](./jobvision-1549976/) |
+| نامشخص | [برنامه نویس Full-Stack](./jobvision-1596890/r00001.md) | [ 1 ](./jobvision-1596890/) |
+| نامشخص | [توسعه دهنده فول استک (Full Stack Developer)](./jobvision-1658165/r00001.md) | [ 1 ](./jobvision-1658165/) |
+| نامشخص | [توسعه‌دهنده Full-stack](./jobvision-1612138/r00001.md) | [ 1 ](./jobvision-1612138/) |
+| نامشخص | [Senior Full-Stack Developer](./jobvision-1592340/r00001.md) | [ 1 ](./jobvision-1592340/) |
+| نامشخص | [Senior Full Stack Engineer](./jobvision-1623871/r00001.md) | [ 1 ](./jobvision-1623871/) |
+| نامشخص | [برنامه نویس Full-Stack](./jobvision-1645617/r00001.md) | [ 1 ](./jobvision-1645617/) |
+| نامشخص | [Senior Fullstack Developer](./jobvision-1658323/r00001.md) | [ 1 ](./jobvision-1658323/) |
+| نامشخص | [Full-Stack Application Engineer](./jobvision-1616346/r00001.md) | [ 1 ](./jobvision-1616346/) |
+| نامشخص | [کارشناس برنامه‌نویس Full-Stack](./jobvision-1623485/r00001.md) | [ 1 ](./jobvision-1623485/) |
+| نامشخص | [توسعه‌دهنده فول‌استک (Full-Stack Web Developer - معماری ماژولار)](./jobvision-1654098/r00001.md) | [ 1 ](./jobvision-1654098/) |
+| نامشخص | [برنامه‌نویس Full Stack](./jobvision-1587222/r00001.md) | [ 1 ](./jobvision-1587222/) |
+| نامشخص | [مهندس نرم‌افزار Full-Stack (Mid-Level)](./jobvision-1589093/r00001.md) | [ 1 ](./jobvision-1589093/) |
+| نامشخص | [برنامه‌نویس ارشد Full-Stack](./jobvision-1627858/r00001.md) | [ 1 ](./jobvision-1627858/) |
+| نامشخص | [Full-Stack Developer (NestJS / Next.js / React)](./jobvision-1632202/r00001.md) | [ 1 ](./jobvision-1632202/) |
+| نامشخص | [Full-Stack Software Engineer](./jobvision-1592837/r00001.md) | [ 1 ](./jobvision-1592837/) |
+| نامشخص | [Senior Full-Stack Developer](./jobvision-1655847/r00001.md) | [ 1 ](./jobvision-1655847/) |
+| نامشخص | [برنامه نویس Full-Stack](./jobvision-1632891/r00001.md) | [ 1 ](./jobvision-1632891/) |
+| نامشخص | [Full-Stack Developer](./jobvision-1645682/r00001.md) | [ 1 ](./jobvision-1645682/) |
+| نامشخص | [توسعه‌دهنده ارشد فول‌استک (Senior Full-Stack Engineer - Headless Commerce)](./jobvision-1594170/r00001.md) | [ 1 ](./jobvision-1594170/) |
+| نامشخص | [Senior Full-Stack Software Engineer](./jobvision-1594261/r00001.md) | [ 1 ](./jobvision-1594261/) |
+| نامشخص | [برنامه نویس Full-Stack](./jobvision-1631466/r00001.md) | [ 1 ](./jobvision-1631466/) |
+| نامشخص | [برنامه نویس Full-Stack](./jobvision-1599067/r00001.md) | [ 1 ](./jobvision-1599067/) |
+| نامشخص | [Full-Stack Product Engineer](./jobvision-1494749/r00001.md) | [ 1 ](./jobvision-1494749/) |
+| نامشخص | [Senior Data Scientist (AI)](./jobvision-1658353/r00001.md) | [ 1 ](./jobvision-1658353/) |
+| نامشخص | [Machine Learning Specialist](./jobvision-1638596/r00001.md) | [ 1 ](./jobvision-1638596/) |
+| نامشخص | [Senior Machine Learning Engineer (AI Engineer)](./jobvision-1645823/r00001.md) | [ 1 ](./jobvision-1645823/) |
+| نامشخص | [متخصص هوش مصنوعی (AI Engineer)](./jobvision-1658379/r00001.md) | [ 1 ](./jobvision-1658379/) |
+| نامشخص | [کارشناس هوش مصنوعی و علم داده](./jobvision-1666860/r00001.md) | [ 1 ](./jobvision-1666860/) |
+| نامشخص | [Senior Data Scientist](./jobvision-1608362/r00001.md) | [ 1 ](./jobvision-1608362/) |
+| نامشخص | [AI & Data Science Team Lead](./jobvision-1596975/r00001.md) | [ 1 ](./jobvision-1596975/) |
+| نامشخص | [Credit Risk Data Scientist](./jobvision-1657257/r00001.md) | [ 1 ](./jobvision-1657257/) |
+| نامشخص | [Data Scientist Senior Expert](./jobvision-1597393/r00001.md) | [ 1 ](./jobvision-1597393/) |
+| نامشخص | [Senior Data Scientist](./jobvision-1499604/r00001.md) | [ 1 ](./jobvision-1499604/) |
+| نامشخص | [Senior Computer Vision & Video Analytics Engineer](./jobvision-1612852/r00001.md) | [ 1 ](./jobvision-1612852/) |
+| نامشخص | [Machine Learning Engineer (Inference)](./jobvision-1597285/r00001.md) | [ 1 ](./jobvision-1597285/) |
+| نامشخص | [کارشناس هوش مصنوعی](./jobvision-1645952/r00001.md) | [ 1 ](./jobvision-1645952/) |
+| نامشخص | [کارشناس هوش مصنوعی](./jobvision-1638392/r00001.md) | [ 1 ](./jobvision-1638392/) |
+| نامشخص | [Data Scientist](./jobvision-1625810/r00001.md) | [ 1 ](./jobvision-1625810/) |
+| نامشخص | [Senior Data Scientist](./jobvision-1627746/r00001.md) | [ 1 ](./jobvision-1627746/) |
+| نامشخص | [Data Scientist](./jobvision-1604251/r00001.md) | [ 1 ](./jobvision-1604251/) |
+| نامشخص | [Senior AI Computer Vision](./jobvision-1494642/r00001.md) | [ 1 ](./jobvision-1494642/) |
+| نامشخص | [Machine Learning / Computer Vision Engineer](./jobvision-1642777/r00001.md) | [ 1 ](./jobvision-1642777/) |
+| نامشخص | [Machine Learning Engineer](./jobvision-1635862/r00001.md) | [ 1 ](./jobvision-1635862/) |
+| نامشخص | [متخصص هوش مصنوعی](./jobvision-1617240/r00001.md) | [ 1 ](./jobvision-1617240/) |
+| نامشخص | [Data & AI Engineer](./jobvision-1633527/r00001.md) | [ 1 ](./jobvision-1633527/) |
+| نامشخص | [AI Engineer](./jobvision-1623127/r00001.md) | [ 1 ](./jobvision-1623127/) |
+| نامشخص | [Senior Data Scientist (Blockchain)](./jobvision-1580555/r00001.md) | [ 1 ](./jobvision-1580555/) |
+| نامشخص | [کارشناس هوش مصنوعی](./jobvision-1613944/r00001.md) | [ 1 ](./jobvision-1613944/) |
+| نامشخص | [کارشناس مهندسی داده و هوش مصنوعی (Data & AI Engineer)](./jobvision-1660811/r00001.md) | [ 1 ](./jobvision-1660811/) |
+| نامشخص | [Senior AI Engineer](./jobvision-1618039/r00001.md) | [ 1 ](./jobvision-1618039/) |
+| نامشخص | [Senior Data Scientist](./jobvision-1661506/r00001.md) | [ 1 ](./jobvision-1661506/) |
+| نامشخص | [AI Engineer](./jobvision-1634777/r00001.md) | [ 1 ](./jobvision-1634777/) |
+| نامشخص | [Senior AI Engineer](./jobvision-1557022/r00001.md) | [ 1 ](./jobvision-1557022/) |
+| نامشخص | [مهندس هوش مصنوعی پردازش گفتار AI Engineer (Speech)](./jobvision-1614085/r00001.md) | [ 1 ](./jobvision-1614085/) |
+| نامشخص | [Generative AI & Computer Vision Engineer](./jobvision-1637708/r00001.md) | [ 1 ](./jobvision-1637708/) |
+| نامشخص | [Senior AI Engineer](./jobvision-1657555/r00001.md) | [ 1 ](./jobvision-1657555/) |
+| نامشخص | [AI/ML Engineer](./jobvision-1608922/r00001.md) | [ 1 ](./jobvision-1608922/) |
+| نامشخص | [Senior AI Engineer](./jobvision-1585783/r00001.md) | [ 1 ](./jobvision-1585783/) |
+| نامشخص | [AI Engineer](./jobvision-1630495/r00001.md) | [ 1 ](./jobvision-1630495/) |
+| نامشخص | [مهندس هوش مصنوعی (AI Engineer) - آقا](./jobvision-1619186/r00001.md) | [ 1 ](./jobvision-1619186/) |
+| نامشخص | [کارشناس هوش مصنوعی (AI Engineer)](./jobvision-1600532/r00001.md) | [ 1 ](./jobvision-1600532/) |
+| نامشخص | [Mid-Level AI Engineer (Python / LLM / RAG / AI Agents)](./jobvision-1596389/r00001.md) | [ 1 ](./jobvision-1596389/) |
+| نامشخص | [مهندس هوش مصنوعی عامل‌محور (Mid-Level AI Agent Engineer)](./jobvision-1589259/r00001.md) | [ 1 ](./jobvision-1589259/) |
+| نامشخص | [برنامه‌نویس هوش مصنوعی (AI Engineer)](./jobvision-1552774/r00001.md) | [ 1 ](./jobvision-1552774/) |
+| نامشخص | [مهندس هوش مصنوعی (AI Engineer – LLM & Speech)](./jobvision-1664388/r00001.md) | [ 1 ](./jobvision-1664388/) |
+| نامشخص | [کارشناس زیرساخت هوش مصنوعی (AI Infrastructure)](./jobvision-1656615/r00001.md) | [ 1 ](./jobvision-1656615/) |
+| نامشخص | [Data Analyst - Commercial](./jobvision-1655490/r00001.md) | [ 1 ](./jobvision-1655490/) |
+| نامشخص | [(Senior Business Data Analyst (Shoraka](./jobvision-1650086/r00001.md) | [ 1 ](./jobvision-1650086/) |
+| نامشخص | [Operations Data Analyst](./jobvision-1591206/r00001.md) | [ 1 ](./jobvision-1591206/) |
+| نامشخص | [Data Analyst](./jobvision-1647777/r00001.md) | [ 1 ](./jobvision-1647777/) |
+| نامشخص | [Data Analyst](./jobvision-1530150/r00001.md) | [ 1 ](./jobvision-1530150/) |
+| نامشخص | [Data Analyst](./jobvision-1656853/r00001.md) | [ 1 ](./jobvision-1656853/) |
+| نامشخص | [Data Analyst](./jobvision-1475358/r00001.md) | [ 1 ](./jobvision-1475358/) |
+| نامشخص | [تحلیلگر داده تعامل سفیران (Engagement Data Analyst)](./jobvision-1593909/r00001.md) | [ 1 ](./jobvision-1593909/) |
+| نامشخص | [Business Data Analyst](./jobvision-1595125/r00001.md) | [ 1 ](./jobvision-1595125/) |
+| نامشخص | [کارشناس تحلیل داده، کسب و کار و هوش تجاری (Data Analyst / Business Analyst)](./jobvision-1580855/r00001.md) | [ 1 ](./jobvision-1580855/) |
+| نامشخص | [Data Analyst](./jobvision-1651685/r00001.md) | [ 1 ](./jobvision-1651685/) |
+| نامشخص | [Business Data Analyst](./jobvision-1579084/r00001.md) | [ 1 ](./jobvision-1579084/) |
+| نامشخص | [Operations Data Analyst](./jobvision-1628789/r00001.md) | [ 1 ](./jobvision-1628789/) |
+| نامشخص | [کارشناس تحلیل داده](./jobvision-1621901/r00001.md) | [ 1 ](./jobvision-1621901/) |
+| نامشخص | [Business Data Analyst](./jobvision-1590346/r00001.md) | [ 1 ](./jobvision-1590346/) |
+| نامشخص | [تحلیلگر داده‌های کسب‌وکار (Business Data Analyst)](./jobvision-1604499/r00001.md) | [ 1 ](./jobvision-1604499/) |
+| نامشخص | [Growth Game Data Analyst](./jobvision-1534872/r00001.md) | [ 1 ](./jobvision-1534872/) |
+| نامشخص | [Business Data Analyst](./jobvision-1580406/r00001.md) | [ 1 ](./jobvision-1580406/) |
+| نامشخص | [iOS Computer Vision Engineer (Sports Video Analysis)](./jobvision-1596789/r00001.md) | [ 1 ](./jobvision-1596789/) |
+| نامشخص | [توسعه‌دهنده ارشد Flutter - آقا](./jobvision-1624828/r00001.md) | [ 1 ](./jobvision-1624828/) |
+| نامشخص | [توسعه‌دهنده Flutter](./jobvision-1662736/r00001.md) | [ 1 ](./jobvision-1662736/) |
+| نامشخص | [Product Designer](./jobvision-1578236/r00001.md) | [ 1 ](./jobvision-1578236/) |
+| نامشخص | [Senior Product Designer](./jobvision-1667583/r00001.md) | [ 1 ](./jobvision-1667583/) |
+| نامشخص | [Product Designer](./jobvision-1597993/r00001.md) | [ 1 ](./jobvision-1597993/) |
+| نامشخص | [برنامه نویس Front-End](./jobvision-1641292/r00001.md) | [ 1 ](./jobvision-1641292/) |
+| نامشخص | [Technical Lead](./jobvision-1609758/r00001.md) | [ 1 ](./jobvision-1609758/) |
+| نامشخص | [سرپرست فنی (Technical Team Lead)](./jobvision-1648252/r00001.md) | [ 1 ](./jobvision-1648252/) |
+| نامشخص | [Technical Lead](./jobvision-1640594/r00001.md) | [ 1 ](./jobvision-1640594/) |
+| نامشخص | [سرپرست فنی تیم (Technical Team Lead)](./jobvision-1658080/r00001.md) | [ 1 ](./jobvision-1658080/) |
+| نامشخص | [Technical Lead](./jobvision-1617772/r00001.md) | [ 1 ](./jobvision-1617772/) |
+| نامشخص | [Technical Lead (UTM)](./jobvision-1595943/r00001.md) | [ 1 ](./jobvision-1595943/) |
+| نامشخص | [Technical Lead](./jobvision-1657585/r00001.md) | [ 1 ](./jobvision-1657585/) |
+| نامشخص | [راهبر فنی ارشد (Senior Technical Lead)](./jobvision-1650833/r00001.md) | [ 1 ](./jobvision-1650833/) |
+| نامشخص | [راهبر فنی پروژه‌های نرم‌افزاری (Technical Lead .NET)](./jobvision-1620358/r00001.md) | [ 1 ](./jobvision-1620358/) |
+| نامشخص | [Technical Lead / Software Architect (Python)](./jobvision-1641267/r00001.md) | [ 1 ](./jobvision-1641267/) |
+| نامشخص | [رهبر فنی مهندسی نرم‌افزار (Senior Software Engineering Lead)](./jobvision-1634768/r00001.md) | [ 1 ](./jobvision-1634768/) |
+| نامشخص | [Junior Full-Stack Developer (AI-Assisted)](./jobvision-1581300/r00001.md) | [ 1 ](./jobvision-1581300/) |
+| نامشخص | [DevOps Team Lead](./jobvision-1648457/r00001.md) | [ 1 ](./jobvision-1648457/) |
+| نامشخص | [Senior Laravel Backend Engineer - آقا](./jobvision-1577623/r00001.md) | [ 1 ](./jobvision-1577623/) |
+| نامشخص | [Full Stack Team Lead](./jobvision-1633493/r00001.md) | [ 1 ](./jobvision-1633493/) |
+| نامشخص | [Software Quality Assurance Engineer](./jobvision-1634892/r00001.md) | [ 1 ](./jobvision-1634892/) |

@@ -1,4 +1,4 @@
-# irantalent · 38
+# irantalent · 47
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
@@ -15,7 +15,7 @@
 | 2026-12-05 | [Senior DevOps Engineer](./irantalent-188560/r00001.md) | [ 1 ](./irantalent-188560/) |
 | 2026-12-02 | [Product Owner](./irantalent-188416/r00002.md) | [ 2 ](./irantalent-188416/) |
 | 2026-11-29 | [Senior .NET Back-End Developer](./irantalent-188147/r00001.md) | [ 1 ](./irantalent-188147/) |
-| 2026-11-29 | [Senior Nest.Js Backend Developer](./irantalent-188145/r00001.md) | [ 1 ](./irantalent-188145/) |
+| 2026-11-29 | [Senior Nest.Js Backend Developer](./irantalent-188145/r00002.md) | [ 2 ](./irantalent-188145/) |
 | 2026-11-24 | [Senior Product Manager](./irantalent-187813/r00001.md) | [ 1 ](./irantalent-187813/) |
 | 2026-11-24 | [Software Quality Assurance Expert](./irantalent-187807/r00002.md) | [ 2 ](./irantalent-187807/) |
 | 2026-11-22 | [.Net Developer](./irantalent-187629/r00001.md) | [ 1 ](./irantalent-187629/) |
@@ -40,3 +40,12 @@
 | 2026-10-28 | [Product Manager](./irantalent-186045/r00002.md) | [ 2 ](./irantalent-186045/) |
 | 2026-10-21 | [Quality Assurance Expert](./irantalent-185484/r00002.md) | [ 2 ](./irantalent-185484/) |
 | 2026-10-19 | [Devops Engineer](./irantalent-185355/r00001.md) | [ 1 ](./irantalent-185355/) |
+| نامشخص | [Senior Data Scientist (Blockchain)](./irantalent-186960/r00001.md) | [ 1 ](./irantalent-186960/) |
+| نامشخص | [Data Engineer](./irantalent-189350/r00001.md) | [ 1 ](./irantalent-189350/) |
+| نامشخص | [Machine Learning Engineer   Audio & Music AI](./irantalent-185918/r00001.md) | [ 1 ](./irantalent-185918/) |
+| نامشخص | [Artificial Intelligence Expert](./irantalent-185915/r00001.md) | [ 1 ](./irantalent-185915/) |
+| نامشخص | [Data Analyst](./irantalent-189110/r00001.md) | [ 1 ](./irantalent-189110/) |
+| نامشخص | [Data Analyst](./irantalent-187498/r00001.md) | [ 1 ](./irantalent-187498/) |
+| نامشخص | [Business Data Analyst](./irantalent-185418/r00001.md) | [ 1 ](./irantalent-185418/) |
+| نامشخص | [Supply chain Data Analyst](./irantalent-189565/r00001.md) | [ 1 ](./irantalent-189565/) |
+| نامشخص | [Sales Data Analyst and RTM Manager](./irantalent-185858/r00001.md) | [ 1 ](./irantalent-185858/) |
