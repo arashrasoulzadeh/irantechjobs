@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id)
-const labels={front:'فرانت‌اند',back:'بک‌اند',devops:'دواپس',product:'محصول',qa:'تست و QA'}
-const icons={front:'</>',back:'{ }',devops:'∞',product:'◇',qa:'✓'}
+const labels={mobile:'کلاینت موبایل',lead:'تک‌لید',data:'دیتا',full:'فول‌استک',ai:'هوش مصنوعی',front:'فرانت‌اند',back:'بک‌اند',devops:'دواپس',product:'محصول',qa:'تست و QA'}
+const icons={mobile:'▯',lead:'TL',data:'DB',full:'FS',ai:'AI',front:'</>',back:'{ }',devops:'∞',product:'◇',qa:'✓'}
 const names={jobinja:'جابینجا',jobvision:'جاب‌ویژن',irantalent:'ایران‌تلنت',linkedin:'لینکدین'}
 const searches={jobinja:'https://jobinja.ir/jobs',jobvision:'https://jobvision.ir/jobs',irantalent:'https://www.irantalent.com/en/jobs',linkedin:'https://www.linkedin.com/jobs/search/?location=Iran'}
 const domains={jobinja:'jobinja.ir',jobvision:'jobvision.ir',irantalent:'irantalent.com',linkedin:'linkedin.com'}
@@ -28,12 +28,12 @@ function render(){
   $('saved').setAttribute('aria-pressed',only)
   $('total').textContent=num(jobs.filter(j=>marks.has(j.url)).length)
   const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
-  const level=$('level').value,floor=Number($('floor').value)
-  const enabled=[pay,remote,city,source,level,floor].filter(Boolean).length
+  const tech=$('tech').value,level=$('level').value,floor=Number($('floor').value)
+  const enabled=[tech,pay,remote,city,source,level,floor].filter(Boolean).length
   $('applied').textContent=enabled?num(enabled):''
   $('reset').hidden=!(enabled||sort!=='recent'||q||active||only)
   const params=new URLSearchParams()
-  for(const key of ['q','level','floor','source','city','sort','pay','remote']){
+  for(const key of ['q','tech','level','floor','source','city','sort','pay','remote']){
     const el=$(key)
     const value=el.type==='checkbox'?(el.checked?'1':''):el.value
     if(value&&value!=='recent')params.set(key,value)
@@ -44,7 +44,7 @@ function render(){
 
   $('reset').style.display=$('reset').hidden?'none':'flex'
   for(const btn of $('roles').children)btn.setAttribute('aria-pressed',btn.value===active)
-  const rows=jobs.filter(j=>(!level||level===j.level)&&(!floor||j.salary?.minToman>=floor*1e6)&&(!pay||j.salary)&&(!remote||j.remote||j.mode==='ترکیبی')&&(!active||active===j.type)&&(!city||city===j.location)&&(!source||source===j.source)&&(!only||marks.has(j.url))&&norm([j.title,j.company,...(j.skills||[]),labels[j.type],j.type].join(' ')).includes(q))
+  const rows=jobs.filter(j=>(!tech||j.primary?.includes(tech))&&(!level||level===j.level)&&(!floor||j.salary?.minToman>=floor*1e6)&&(!pay||j.salary)&&(!remote||j.remote||j.mode==='ترکیبی')&&(!active||active===j.type)&&(!city||city===j.location)&&(!source||source===j.source)&&(!only||marks.has(j.url))&&norm([j.title,j.company,...(j.skills||[]),labels[j.type],j.type].join(' ')).includes(q))
   if(sort==='salary')rows.sort((a,b)=>(b.salary?.minToman||0)-(a.salary?.minToman||0))
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   $('list').replaceChildren()
@@ -62,9 +62,9 @@ function render(){
     for(const t of [j.company,j.location,j.mode,j.level,labels[j.type]])if(t)add(meta,'span',t)
     const tags=add(info,'div','','tags')
     if(j.salary)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
-    for(const skill of (j.skills||[]).slice(0,4))add(tags,'span',skill)
+    for(const skill of (j.primary||[]).slice(0,2))add(tags,'span',skill)
     const sourceInfo=add(row,'small',names[j.source])
-    add(sourceInfo,'time','مشاهده '+date(j.seen)).dateTime=j.seen
+    add(sourceInfo,'time',j.posted?'انتشار '+date(j.posted):'مشاهده '+date(j.seen)).dateTime=j.posted||j.seen
     link(row,detail,'صفحهٔ شغل ←','open')
     const b=add(row,'button','','mark')
     b.append($('saved').firstElementChild.cloneNode(true))
@@ -99,9 +99,10 @@ async function start(){
     b.value=key
     b.onclick=()=>{active=key;render()}
   }
+  for(const v of [...new Set(jobs.flatMap(j=>j.primary||[]))].sort())$('tech').add(new Option(v,v))
   for(const v of [...new Set(jobs.map(j=>j.level).filter(Boolean))])$('level').add(new Option(v,v))
   const params=new URLSearchParams(location.search)
-  for(const key of ['q','level','floor','source','city','sort','pay','remote']){
+  for(const key of ['q','tech','level','floor','source','city','sort','pay','remote']){
     const el=$(key)
     if(!params.has(key))continue
     if(el.type==='checkbox')el.checked=params.get(key)==='1'
@@ -113,12 +114,12 @@ async function start(){
     $('refine').hidden=!show
     $('toggle').setAttribute('aria-expanded',show)
   }
-  expand(innerWidth>700||['city','source','floor','level','pay','remote'].some(k=>params.has(k)))
+  expand(innerWidth>700||['tech','city','source','floor','level','pay','remote'].some(k=>params.has(k)))
   $('toggle').onclick=()=>expand($('refine').hidden)
-  $('level').onchange=$('floor').onchange=render
+  $('tech').onchange=$('level').onchange=$('floor').onchange=render
   $('saved').onclick=()=>{only=!only;render()}
   $('pay').onchange=$('remote').onchange=$('sort').onchange=$('q').oninput=$('source').onchange=$('city').onchange=render
-  $('reset').onclick=()=>{$('pay').checked=$('remote').checked=false;$('sort').value='recent';active=$('level').value=$('floor').value=$('city').value=$('source').value=$('q').value='';only=false;render()}
+  $('reset').onclick=()=>{$('pay').checked=$('remote').checked=false;$('sort').value='recent';active=$('tech').value=$('level').value=$('floor').value=$('city').value=$('source').value=$('q').value='';only=false;render()}
   render()
 }
 function countdown(){

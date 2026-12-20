@@ -184,3 +184,11 @@ nav button,.chartlink{font-size:12px;gap:3px}nav svg{width:16px}
 .single .actionbox .apply{font-size:13px;flex-shrink:0}
 .single{padding-bottom:95px}.jobhead{padding:18px}
 }
+.mobile{background:#e2f4fb;color:#08799f;font-size:30px}
+.lead{background:#fff1df;color:#945111}
+.data{background:#f1e7fc;color:#6b3b97}
+.full{background:#e7ebff;color:#4352ab}
+.ai{background:#e1f5ea;color:#127456}
+.jobactions{flex-wrap:wrap;align-items:center}
+.jobactions a{color:#bcf5dc;margin-left:auto;font-size:14px}
+@media(min-width:861px){.pickers{grid-template-columns:repeat(5,minmax(0,1fr))}}

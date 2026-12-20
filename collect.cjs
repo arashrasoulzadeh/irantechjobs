@@ -1,22 +1,16 @@
 const {fields,id,enrich}=require('./fields.cjs')
 const fs = require('node:fs')
 const {chromium} = require('playwright-core')
-const terms = ['frontend','backend','devops','product manager','QA','React','تست نرم افزار','مدیر محصول']
+const {labels,role,rank}=require('./taxonomy.cjs')
+const {createStore,active}=require('./markdown.cjs')
+const more=['Android','iOS','Flutter','React Native','Mobile Developer','Tech Lead','Technical Lead','Data Engineer','Data Analyst','Data Scientist','Full Stack','Machine Learning','AI Engineer']
+const terms = ['frontend','backend','devops','product manager','QA','React','تست نرم افزار','مدیر محصول',...more]
 const category = 'https://jobinja.ir/jobs?filters%5Bjob_categories%5D%5B%5D='+encodeURIComponent('وب،‌ برنامه‌نویسی و نرم‌افزار')
 const sources = {
-  jobinja: [/^\/companies\/[^/]+\/jobs\/[\w-]+/, [category, category+'&page=2', ...terms.slice(2,5).map(q=>'https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B%5D='+encodeURIComponent(q))]],
-  irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, ['frontend-developer','backend-developer','devops','product-manager','quality-assurance'].map(q=>'https://www.irantalent.com/en/jobs/'+q)],
+  jobinja: [/^\/companies\/[^/]+\/jobs\/[\w-]+/, [category, category+'&page=2', ...[...terms.slice(2,5),...more].map(q=>'https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B%5D='+encodeURIComponent(q))]],
+  irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, ['frontend-developer','backend-developer','devops','product-manager','quality-assurance',...more.map(q=>q.toLowerCase().replaceAll(' ','-'))].map(q=>'https://www.irantalent.com/en/jobs/'+q)],
   jobvision: [/^\/jobs\/\d+/, terms.map(q=>'https://jobvision.ir/jobs/keyword/'+encodeURIComponent(q))],
-  linkedin: [/^\/jobs\/view\/[^/]*\d+/, terms.slice(0,5).map(q=>'https://www.linkedin.com/jobs/search/?location=Iran&keywords='+encodeURIComponent(q))]
-}
-function role(t) {
-  t=t.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s‌_-]/g,'')
-  if(/devops|^sre$|^seniorsre|دواپس|دواُپس|sitereliability/.test(t)) return 'devops'
-  if(/softwaretest|testautomation|testengineer|qualityassurance|sdet|^qa|seniorqa|juniorqa|تستنرم|تضمینکیفیتنرم|تستر|کارشناسqa/.test(t)) return 'qa'
-  if(/product(manager|owner|designer|lead|analyst|management)|مدیرمحصول|مالکمحصول|طراحمحصول|پروداکت/.test(t)) return 'product'
-  if(/reactnative|android|iosdeveloper/.test(t)) return
-  if(/frontend|react|vue\.?js|angular|فرانت/.test(t)) return 'front'
-  if(/backend|بکاند|laravel|golang|node\.?js|django|\.netdeveloper|phpdeveloper/.test(t)) return 'back'
+  linkedin: [/^\/jobs\/view\/[^/]*\d+/, [...terms.slice(0,5),...more].map(q=>'https://www.linkedin.com/jobs/search/?location=Iran&keywords='+encodeURIComponent(q))]
 }
 const cities='تهران|کرج|اصفهان|مشهد|شیراز|تبریز|یزد|قم|رشت|قزوین|اراک|اهواز|ساری|کیش|کرمانشاه|کرمان|زنجان|همدان|اردبیل|ارومیه|بندرعباس|بوشهر|سنندج|گرگان|زاهدان|سمنان|بجنورد|بیرجند|ایلام|خرم آباد|شهرکرد|یاسوج|کاشان|بابل|البرز|گیلان|مازندران'.split('|')
 const english='tehran karaj isfahan mashhad shiraz tabriz yazd qom rasht qazvin arak ahvaz sari kish kermanshah kerman zanjan hamedan ardabil urmia bandarabbas bushehr sanandaj gorgan zahedan semnan bojnurd birjand ilam khorramabad shahrekord yasuj kashan babol alborz gilan mazandaran'.split(' ')
@@ -113,8 +107,18 @@ function merge(previous,fresh,now){
 }
 async function main(){
   const now=new Date().toISOString()
+  const store=createStore()
+  if(!fs.existsSync('jobs/state.md')&&fs.existsSync('legacy')){
+    const trends=JSON.parse(fs.readFileSync('previous-trends.json'))
+    for(const file of fs.readdirSync('legacy').sort()){
+      const old=JSON.parse(fs.readFileSync('legacy/'+file))
+      store.save({...old,trends:trends.filter(t=>t.now<=old.now)})
+    }
+  }
+  const state=store.load()
   let previous=require('./seed.json').map(j=>({...j,type:role(j.title)}))
-  if(fs.existsSync('previous.json'))previous=JSON.parse(fs.readFileSync('previous.json')).jobs
+  if(state.now)previous=state.jobs
+  else if(fs.existsSync('previous.json'))previous=JSON.parse(fs.readFileSync('previous.json')).jobs
   const prior=new Map(previous.map(j=>[id(j),j]))
   let results=[]
   if(!process.argv.includes('--offline')){
@@ -125,22 +129,26 @@ async function main(){
       return r
     }))}finally{await browser.close()}
   }
-  console.log('Roles',JSON.stringify(Object.fromEntries(['front','back','devops','product','qa'].map(t=>[t,results.flatMap(r=>r.jobs).filter(j=>j.type===t).length]))))
+  console.log('Roles',JSON.stringify(Object.fromEntries(Object.keys(labels).map(t=>[t,results.flatMap(r=>r.jobs).filter(j=>j.type===t).length]))))
   const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length}]))
   const fresh=results.flatMap(r=>r.jobs)
   for(const j of fresh){
     const key=id(j),old=prior.get(key)
-    if(old?.detailsAt&&!j.detailsAt)j.skills=[...new Set([...(old.skills||[]),...j.skills])]
+    if(old?.detailsAt&&!j.detailsAt){
+      j.skills=old.skills
+      j.primary=old.primary
+      if(old.title!==j.title)Object.assign(j,rank(j.title,old.summary,j.type,old.skills))
+    }
     prior.set(key,{...old,...j,first:old?.first||old?.seen||j.seen})
   }
   const all=[...prior.values()].map(j=>({...j,id:id(j),first:j.first||j.seen}))
-  const jobs=all.filter(j=>!j.unrelated&&Date.parse(now)-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.parse(now))).sort((a,b)=>b.first.localeCompare(a.first))
-  console.log('Salary',jobs.filter(j=>j.salary).length,'skills',jobs.filter(j=>j.skills?.length).length)
-  fs.mkdirSync('snapshot',{recursive:true})
-  fs.writeFileSync('snapshot/archive.json',JSON.stringify({now,status,jobs:all},null,1))
+  const jobs=active(all,now)
+  const observed=jobs.filter(j=>j.seen===now)
+  const trends=state.trends
+  trends.push({now,status,active:jobs.length,observed:observed.length,newJobs:observed.filter(j=>j.first===now).length,paid:observed.filter(j=>j.salary).length,roles:Object.fromEntries(Object.keys(labels).map(k=>[k,observed.filter(j=>j.type===k).length]))})
+  const saved=store.save({now,status,jobs:all,trends})
+  console.log('Archive',saved.jobs.length,'posted',saved.jobs.filter(j=>j.posted).length,'tech',saved.jobs.filter(j=>j.primary.length).length,'revisions',saved.jobs.reduce((n,j)=>n+j.revision,0))
   fs.writeFileSync('snapshot/observations.ndjson',fresh.map(j=>JSON.stringify({...j,id:id(j)})).join('\n')+'\n')
-  console.log('Published listings',jobs.length)
-  fs.writeFileSync('site/jobs.json',JSON.stringify({now,status,jobs}))
 }
 module.exports={role,parse,merge,extract,sources}
 if(require.main===module) main().catch(e=>{console.error(e);process.exitCode=1})

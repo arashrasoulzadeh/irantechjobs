@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const {role,parse,merge}=require('./collect.cjs')
 test('roles',()=>{
   for(const [t,r] of Object.entries({'توسعه‌دهنده فرانت‌اند':'front','بک اند':'back','DevOps':'devops','QA Engineer':'qa','مالک محصول':'product'}))assert.equal(role(t),r)
-  assert.equal(role('React Native Developer'),undefined)
+  assert.equal(role('React Native Developer'),'mobile')
   for(const job of require('./seed.json'))assert.ok(role(job.title))
 })
 test('country and origin',()=>{
@@ -54,4 +54,36 @@ test('timer follows workflow schedule',()=>{
   assert.deepEqual(schedule('17 */6 * * *'),{period:360,offset:17})
   assert.deepEqual(schedule('*/15 * * * *'),{period:15,offset:0})
   assert.deepEqual(schedule('7,22,37,52 * * * *'),{period:15,offset:7})
+})
+test('role precedence and technology signals',()=>{
+  const {rank}=require('./taxonomy.cjs')
+  for(const [t,k] of Object.entries({'React Native Engineer':'mobile','توسعه دهنده اندروید':'mobile','Technical Lead Backend':'lead','Data Analyst':'data','مهندس داده':'data','Full-stack React Developer':'full','Machine Learning Engineer':'ai','QA Engineer Android':'qa'}))assert.equal(role(t),k)
+  assert.deepEqual(rank('React Native Engineer').primary,['React Native'])
+  assert.deepEqual(rank('Go Backend Developer','Python and Redis').primary,['Golang','Python'])
+  assert.equal(rank('Backend Developer','Ready to go to production').primary.length,0)
+  assert.equal(rank('React Developer','Vue Vue Vue, Angular').primary[0],'React')
+})
+test('append-only Markdown, observation changes, date, pay, and rollbacks',()=>{
+  const fs=require('node:fs')
+  const tmp=fs.mkdtempSync('./md-test-')
+  try{
+    const store=require('./markdown.cjs').createStore(tmp+'/jobs',tmp+'/delta')
+    const job={...require('./seed.json')[0],type:'front'}
+    const save=()=>store.save({jobs:[job],now:job.seen,status:{}}).jobs[0]
+    const first=save()
+    assert.equal(first.posted,null)
+    const file=tmp+'/jobs/'+job.source+'/'+first.id+'/r00001.md'
+    const original=fs.readFileSync(file,'utf8')
+    job.seen='2026-12-21T12:00:00Z'
+    job.age='دیروز'
+    assert.equal(save().revision,1)
+    job.posted='2026-12-19'
+    assert.equal(save().revision,2)
+    job.salary={minToman:50000000}
+    assert.deepEqual(save().changes,['salary'])
+    delete job.salary
+    assert.equal(save().revision,4)
+    assert.equal(fs.readFileSync(file,'utf8'),original)
+    assert.throws(()=>store.save({jobs:[],now:job.seen,status:{}}))
+  }finally{fs.rmSync(tmp,{recursive:true})}
 })

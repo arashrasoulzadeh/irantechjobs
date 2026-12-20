@@ -16,7 +16,7 @@ jobs:
       contents: read
       pages: read
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 26
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,10 +38,23 @@ jobs:
       - name: Restore persistent archive when available
         run: |
           if git rev-parse --verify --quiet origin/history; then
-            git show origin/history:archive.json > previous.json
-            git show origin/history:trends.json > previous-trends.json
+            if git cat-file -e origin/history:jobs/state.md 2>/dev/null; then
+              git archive origin/history jobs | tar -x
+            else
+              mkdir -p legacy
+              git show origin/history:trends.json > previous-trends.json
+              i=0
+              for rev in $(git log --reverse --format=%H origin/history -- archive.json); do
+                i=$((i+1))
+                git show "$rev:archive.json" > "legacy/$(printf '%08d' "$i").json"
+              done
+            fi
+            git rev-parse origin/history > snapshot-base
+          else
+            echo new > snapshot-base
           fi
       - run: node collect.cjs
+      - run: mv snapshot-base snapshot/base
       - run: node build.cjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -76,16 +89,21 @@ jobs:
           path: incoming
       - name: Save observations and time series
         run: |
-          mkdir -p runs
+          test "$(cat incoming/base)" = "$(git rev-parse --verify HEAD 2>/dev/null || echo new)"
+          mkdir -p runs jobs
+          cp -r incoming/jobs/. jobs/
+          if git diff --name-only -- jobs | grep -Eq '/r[0-9]+[.]md$'; then
+            echo "Existing revisions cannot be changed"; exit 1
+          fi
           mv incoming/archive.json incoming/trends.json .
           gzip -c incoming/observations.ndjson > "runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.ndjson.gz"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add archive.json trends.json runs
+          git add archive.json trends.json runs jobs
           git commit -m "Archive observation ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
           git push origin HEAD:history
   publish:
-    needs: collect
+    needs: archive
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -4,16 +4,17 @@ module.exports=function job({j,esc,labels,names,detail,head,base,link,schema,tit
   const block=(t,html)=>html?'<div class="jobblock"><h2>'+t+'</h2>'+html+'</div>':''
   const facts=[j.company,j.location,j.district!==j.location&&j.district,j.mode,j.level].filter(Boolean)
   const intro=[j.company?'شرکت '+j.company:'کارفرما','برای موقعیت «'+j.title+'» در '+j.location+' نیرو می‌پذیرد.'].join(' ')
-  const skills=j.skills||[]
+  const skills=(j.skills||[]).filter(k=>!j.primary.includes(k))
   return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${head(title,desc,base+link(j),schema)}${current?'':'<meta name="robots" content="noindex">'}<link rel="stylesheet" href="../../style.css?v=3"></head>
+${head(title,desc,base+link(j),schema)}${current?'':'<meta name="robots" content="noindex">'}<link rel="stylesheet" href="../../style.css?v=4"></head>
 <body><header><nav><strong><i dir="ltr">&lt;/&gt;</i> ایران تک جابز</strong><a class="chartlink" href="../../charts/">نمودارها</a><a href="../../">آگهی‌ها ←</a></nav></header>
 <main><div class="crumb"><a href="../../" id="back">بازگشت به نتایج</a> / <a href="../../?role=${j.type}">${labels[j.type]}</a> / ${names[j.source]}</div>
 <div class="jobhead"><small>${labels[j.type]} · ${names[j.source]}</small><h1 dir="auto">${esc(j.title)}</h1><p>${facts.map(t=>'<bdi>'+esc(t)+'</bdi>').join('  ·  ')}</p>
-<div class="jobactions"><button id="bookmark" data-url="${esc(j.url)}">نشان کردن</button><button id="share">کپی لینک</button></div></div>
+<div class="jobactions"><a target="_blank" rel="noopener" href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/${j.source}/${j.id}">تاریخچه · نسخهٔ ${j.revision.toLocaleString('fa-IR')} ↗</a><button id="bookmark" data-url="${esc(j.url)}">نشان کردن</button><button id="share">کپی لینک</button></div></div>
 <div class="single"><article>
 ${!current?'<p role="status">این آگهی در آرشیو است و ممکن است دیگر فعال نباشد.</p>':''}
 ${block('دربارهٔ موقعیت',j.summary?'<p dir="auto">'+esc(j.summary)+'…</p>':current?'<p>'+esc(intro)+'</p>':'')}
+${j.primary.length?block('فناوری‌های اصلی',chips(j.primary)):''}
 ${skills.length?block('مهارت‌های ذکرشده',chips(skills)):''}
 ${j.benefits?.length?block('مزایای ذکرشده',chips(j.benefits)):''}
 ${j.tags?.length?chips(j.tags):''}
@@ -22,5 +23,5 @@ ${block('مشخصات آگهی','<dl>'+detail+'</dl>')}
 <a class="apply" href="${esc(j.url)}" rel="noopener noreferrer" target="_blank">${current?'ارسال رزومه':'بررسی آگهی'} در ${names[j.source]} ↖</a>
 <p>شرح کامل و وضعیت پذیرش رزومه را در سایت اصلی بررسی کنید.</p></aside>
 ${related?'<aside><h2>فرصت‌های مشابه</h2>'+related+'</aside>':''}</div></div></main>
-<script src="../../job.js?v=3"></script></body></html>`
+<script src="../../job.js?v=4"></script></body></html>`
 }
