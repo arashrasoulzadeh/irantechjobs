@@ -197,34 +197,38 @@ function render(keep=false){
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   let summary=$('salary-summary')
   if(!summary){
-    summary=document.createElement('div')
+    summary=add(document.createDocumentFragment(),'aside','','salary-insight')
     summary.id='salary-summary'
-    summary.className='plot'
     summary.setAttribute('aria-live','polite')
-    $('results').after(summary)
+    $('results').before(summary)
   }
-  summary.hidden=!active
   summary.replaceChildren()
-  if(active){
-    add(summary,'h2','حقوق اعلام‌شده · '+labels[active])
-    const groups=new Map()
-    for(const j of rows){
-      const s=j.salary
-      if(!s)continue
-      const bounds=[s.minToman,s.maxToman].filter(v=>Number.isFinite(v)&&v>0)
-      if(!bounds.length)continue
-      const key=s.period||'نامشخص'
-      if(!groups.has(key))groups.set(key,[])
-      groups.get(key).push(bounds)
-    }
-    const disclosed=[...groups.values()].reduce((n,g)=>n+g.length,0)
-    add(summary,'p',num(disclosed)+' از '+num(rows.length)+' آگهی دارای مبلغ قابل مقایسه')
+  const groups=new Map()
+  if(active)for(const j of rows){
+    const s=j.salary
+    if(!s)continue
+    const bounds=[s.minToman,s.maxToman].filter(v=>Number.isFinite(v)&&v>0)
+    if(!bounds.length)continue
+    const key=s.period||'نامشخص'
+    if(!groups.has(key))groups.set(key,[])
+    groups.get(key).push(bounds)
+  }
+  const disclosed=[...groups.values()].reduce((n,g)=>n+g.length,0)
+  summary.hidden=!active||!disclosed
+  if(!summary.hidden){
+    const heading=add(summary,'div','','salary-insight-head')
+    add(heading,'strong','حقوق · '+labels[active])
+    add(heading,'span',num(disclosed)+' از '+num(rows.length)+' آگهی','salary-coverage')
     const fmt=v=>(v/1e6).toLocaleString('fa-IR',{maximumFractionDigits:2})
     for(const [period,group] of groups){
-      const values=group.flat()
-      add(summary,'p',fmt(Math.min(...values))+' تا '+fmt(Math.max(...values))+' میلیون تومان · دوره: '+period+' · '+num(group.length)+' آگهی')
+      const values=group.flat(),lo=Math.min(...values),hi=Math.max(...values)
+      const line=add(summary,'div','','salary-insight-line')
+      add(line,'b',fmt(lo)+(lo===hi?'':' تا '+fmt(hi)))
+      add(line,'span','میلیون تومان'+(period==='نامشخص'?'':' · '+period)+(groups.size>1?' · '+num(group.length)+' آگهی':''))
     }
-    add(summary,'small',disclosed?'بازهٔ مبالغ اعلام‌شده، نه برآورد حقوق بازار؛ سقف‌های نامشخص تخمین زده نشده‌اند.':'مبلغ قابل مقایسه‌ای برای این فیلترها ثبت نشده است.')
+    const detail=add(summary,'details','','salary-insight-detail')
+    add(detail,'summary','درباره این بازه')
+    add(detail,'small','فقط مبالغ اعلام‌شده در نتایج فعلی؛ نه برآورد حقوق بازار. سقف‌های نامشخص تخمین زده نشده‌اند.'+(groups.has('نامشخص')?' دوره پرداخت برخی آگهی‌ها مشخص نیست.':''))
   }
   const tools=$('job-tools')
   const csv=$('export-jobs'),save=$('save-filter'),restore=$('restore-filter'),compare=$('compare-jobs')
