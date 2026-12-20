@@ -47,12 +47,14 @@ function extras({base,jobs,all,head,now,write,esc,link}){
   write('jobs.md','# Iran Tech Jobs · '+now+'\n\n'+jobs.map(j=>'- ['+j.title.replace(/[\\[\\]<>]/g,' ')+' — '+j.company+']('+base+link(j)+'job.md)').join('\n'))
   function finish(path,html){
     const prefix='../'.repeat(path.split('/').length-1)
-    const footer=`<footer class="foot"><div>ساختهٔ <a href="https://meetarash.ir/">آرش رسول‌زاده</a></div><div><a href="${prefix}data/">دانلود داده و MCP</a><a href="${prefix}charts/">نمودارها</a><a href="${repo}">گیت‌هاب پروژه ↗</a><a href="https://takhfifbazaar.ir/">تخفیف بازار ↗</a></div></footer>`
+    const footer=`<footer class="foot"><div>ساختهٔ <a href="https://meetarash.ir/">آرش رسول‌زاده</a></div><div><a href="${prefix}data/">دانلود داده و MCP</a><a href="${prefix}charts/">نمودارها</a><a href="${prefix}market/">بازار کار</a><a href="${repo}">گیت‌هاب پروژه ↗</a><a href="https://takhfifbazaar.ir/">تخفیف بازار ↗</a></div></footer>`
     html=html.replace(/<footer[\s\S]*?<\/footer>/g,'').replace('</body>',footer+'<script src="'+prefix+'fresh.js"></script></body>')
       .replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"/g,(_,attrs,url)=>'<a '+attrs+'href="'+esc(track(url.replaceAll('&amp;','&'),url.startsWith(repo)?'github':url==='https://meetarash.ir/'||url==='https://takhfifbazaar.ir/'?'footer':'apply'))+'"')
       .replace(/(src|href)="([^"]+\.(?:css|js|svg))(?:\?v=\d+)?"/g,'$1="$2?v='+version+'"')
       .replace('<body','<body data-build="'+version+'"')
       .replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="icon" type="image/svg+xml" sizes="any" href="'+prefix+'logo.svg?v='+version+'"><meta name="theme-color" content="#045451"><meta name="author" content="Arash Rasoulzadeh"><link rel="alternate" type="application/rss+xml" href="'+prefix+'feed.xml"><link rel="alternate" type="application/json" href="'+prefix+'jobs.json">')
+    html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="manifest" href="'+prefix+'manifest.webmanifest">')
+    html=html.replace('</body>','<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("'+prefix+'sw.js").catch(()=>{});</script></body>')
     html=html.replace(/<\/head>|(?=<body\b)/i,match=>`<script async src="https://www.googletagmanager.com/gtag/js?id=G-D1BLT7J7G5"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
