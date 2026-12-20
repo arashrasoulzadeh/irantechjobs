@@ -132,17 +132,29 @@ let applications={}
 try{applications=JSON.parse(localStorage.getItem('itj.applications')||'{}')||{}}catch{}
 function showComparison(){
   const d=document.createElement('dialog')
-  d.className='job-compare'
-  add(d,'h2','مقایسه فرصت‌های شغلی')
-  const close=add(d,'button','بستن');close.onclick=()=>d.close()
-  for(const j of jobs.filter(j=>comparison.has(j.id))){
-    const box=add(d,'div','','plot')
-    link(box,{url:'jobs/'+j.id+'/'},j.title)
-    add(box,'p',[j.company,j.location,j.level,j.mode].filter(Boolean).join(' · '))
-    add(box,'p',j.salary?.raw||'حقوق اعلام نشده')
-    add(box,'p',(j.skills||[]).join('، '))
+  d.className='job-compare compare-v2'
+  d.setAttribute('aria-label','مقایسه فرصت‌های شغلی')
+  const head=add(d,'header','','compare-head')
+  add(head,'h2','مقایسه فرصت‌ها')
+  const close=add(head,'button','×');close.type='button';close.setAttribute('aria-label','بستن');close.onclick=()=>d.close()
+  const content=add(d,'div','','compare-content')
+  function refresh(){
+    content.replaceChildren()
+    const selected=jobs.filter(j=>comparison.has(j.id))
+    if(!selected.length){add(content,'p','آگهی‌ای انتخاب نشده است.');return}
+    const table=add(content,'table','','compare-table')
+    const tr=add(add(table,'thead'),'tr');add(tr,'th','معیار')
+    for(const j of selected){
+      const th=add(tr,'th');link(th,{url:'jobs/'+j.id+'/'},j.title)
+      const remove=add(th,'button','حذف','compare-remove');remove.type='button';remove.onclick=()=>{comparison.delete(j.id);refresh();render(true)}
+    }
+    const body=add(table,'tbody')
+    for(const [label,get] of [['شرکت',j=>j.company],['حقوق',j=>j.salary?.raw],['شهر',j=>j.location],['شیوه کار',j=>j.mode],['سطح',j=>j.level],['مهارت‌ها',j=>j.primary],['کامل بودن اطلاعات',j=>num(completeness(j))+' از ۶']]){
+      const row=add(body,'tr');add(row,'th',label)
+      for(const j of selected){const cell=add(row,'td'),v=get(j);if(Array.isArray(v)){for(const s of v)add(cell,'span',s,'mini-badge');if(!v.length)cell.textContent='—'}else cell.textContent=v||'—'}
+    }
   }
-  if(!comparison.size)add(d,'p','حداکثر چهار آگهی را برای مقایسه انتخاب کنید.')
+  refresh()
   document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()
 }
 try{marks=new Set(JSON.parse(localStorage.getItem('itj.marks')||'[]'))}catch{}
@@ -298,8 +310,8 @@ function render(keep=false){
   if(location.pathname!==url.pathname||location.search!==url.search)history.replaceState(null,'',url)
   pager(total,params)
   for(const j of rows.slice((page-1)*pageSize,page*pageSize)){
-    const row=add($('list'),'article')
-    row.onclick=e=>{if(!e.target.closest('button,a,select')&&!getSelection().toString())row.querySelector('.open').click()}
+    const row=add($('list'),'article','','job-card-v2')
+    row.onclick=e=>{if(!e.target.closest('button,a,select,details,summary')&&!getSelection().toString())row.querySelector('.open').click()}
     const icon=add(row,'div','','badge '+j.type)
     icon.innerHTML=jobIcon(j.type)
     icon.dir='ltr'
@@ -308,16 +320,17 @@ function render(keep=false){
     const detail={url:'jobs/'+j.id+'/'}
     link(info,detail,j.title)
     const meta=add(info,'div','','meta')
-    for(const t of [j.company,j.location,j.mode,j.level,labels[j.type]])if(t)add(meta,'span',t)
+    for(const t of [j.company,j.location])if(t)add(meta,'span',t)
     const tags=add(info,'div','','tags')
     if(j.salary)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
-    for(const skill of (j.primary||[]).slice(0,2))add(tags,'span',skill)
+    for(const t of [j.mode,j.level,labels[j.type]])if(t)add(tags,'span',t,'mini-badge context-badge')
+    for(const skill of (j.primary||[]).slice(0,3))add(tags,'span',skill,'mini-badge tech-badge')
     const required=[...new Set(j.primary||[])]
     if(mySkills.size&&required.length){
       const matched=required.filter(s=>mySkills.has(s)),missing=required.filter(s=>!mySkills.has(s))
       const fit=add(info,'div','','skill-fit')
       add(fit,'b',num(Math.round(matched.length*100/required.length))+'٪ تطابق مهارت')
-      if(missing.length)add(fit,'small','مهارت‌های دیگر: '+missing.join('، '))
+      if(missing.length)fit.title='مهارت‌های دیگر: '+missing.join('، ')
     }
     const changes=add(info,'div','','job-changes')
     const age=Date.now()-Date.parse(j.first)
@@ -327,11 +340,11 @@ function render(keep=false){
     if(remaining>0&&remaining<=3*86400000)add(changes,'span','نزدیک انقضا')
     if(!changes.children.length)changes.remove()
     const quality=add(info,'details','','job-quality')
-    add(quality,'summary','کامل بودن اطلاعات: '+num(completeness(j))+' از ۶')
+    add(quality,'summary','اطلاعات '+num(completeness(j))+'/۶')
     for(const [ok,label] of [[j.salary?.raw,'حقوق'],[j.posted,'تاریخ انتشار'],[j.primary?.length,'مهارت‌ها'],[j.level,'سطح شغلی'],[j.mode,'شیوه همکاری'],[j.expires,'مهلت درخواست']])add(quality,'span',(ok?'✓ ':'— ')+label)
     quality.onclick=e=>e.stopPropagation()
     const actions=add(info,'div','','job-tools')
-    const compareButton=add(actions,'button',comparison.has(j.id)?'حذف از مقایسه':'مقایسه')
+    const compareButton=add(actions,'button',comparison.has(j.id)?'✓ مقایسه':'+ مقایسه')
     compareButton.setAttribute('aria-pressed',comparison.has(j.id))
     compareButton.onclick=()=>{if(comparison.has(j.id))comparison.delete(j.id);else if(comparison.size<4)comparison.add(j.id);else{showComparison();return}render(true)}
     const status=add(actions,'select')
