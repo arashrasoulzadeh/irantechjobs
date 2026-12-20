@@ -1,6 +1,7 @@
 module.exports=function job({j,esc,labels,names,detail,head,base,link,schema,title,desc,current,related}){
-  const pay=j.salary?.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>Number(n).toLocaleString('fa-IR'))
-  const chips=arr=>'<div class="tags">'+arr.map(k=>'<span>'+esc(k)+'</span>').join('')+'</div>'
+  const pay=j.salary?.raw?.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>Number(n).toLocaleString('fa-IR'))
+  const search=(value,key='q')=>'../../?'+new URLSearchParams({[key]:value}).toString()+'#results'
+  const chips=arr=>'<div class="tags">'+arr.map(k=>'<a class="job-tag" href="'+esc(search(k))+'">'+esc(k)+'</a>').join('')+'</div>'
   const block=(t,html)=>html?'<div class="jobblock"><h2>'+t+'</h2>'+html+'</div>':''
   const facts=[j.company,j.location,j.district!==j.location&&j.district,j.mode,j.level].filter(Boolean)
   const intro=[j.company?'شرکت '+j.company:'کارفرما','برای موقعیت «'+j.title+'» در '+j.location+' نیرو می‌پذیرد.'].join(' ')
@@ -9,7 +10,7 @@ module.exports=function job({j,esc,labels,names,detail,head,base,link,schema,tit
 ${head(title,desc,base+link(j),schema)}${current?'':'<meta name="robots" content="noindex">'}<link rel="alternate" type="text/markdown" href="job.md"><link rel="stylesheet" href="../../style.css?v=4"></head>
 <body><header><nav><a class="brand" href="../../" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="../../logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a class="chartlink" href="../../charts/">نمودارها</a><a href="../../">آگهی‌ها ←</a></nav></header>
 <main><div class="crumb"><a href="../../" id="back">بازگشت به نتایج</a> / <a href="../../?role=${j.type}">${labels[j.type]}</a> / ${names[j.source]}</div>
-<div class="jobhead"><div class="badge ${j.type}">${require('./site/icons.js')(j.type)}</div><small>${labels[j.type]} · ${names[j.source]}</small><h1 dir="auto">${esc(j.title)}</h1><p>${facts.map(t=>'<bdi>'+esc(t)+'</bdi>').join('  ·  ')}</p>
+<div class="jobhead"><div class="badge ${j.type}">${require('./site/icons.js')(j.type)}</div><small>${labels[j.type]} · ${names[j.source]}</small><h1 dir="auto">${esc(j.title)}</h1><p>${facts.map(t=>'<a class="job-fact" href="'+esc(search(t,t===j.location?'city':t===j.level?'level':'q'))+'"><bdi>'+esc(t)+'</bdi></a>').join('  ·  ')}</p>
 <div class="jobactions"><a target="_blank" rel="noopener" href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/${j.source}/${j.id}">تاریخچه · نسخهٔ ${j.revision.toLocaleString('fa-IR')} ↗</a><button id="bookmark" data-url="${esc(j.url)}">نشان کردن</button><a class="md" href="job.md" download="${j.id}.md">Markdown ↓</a><button id="share">کپی لینک</button></div></div>
 <div class="single"><article>
 ${!current?'<p role="status">این آگهی در آرشیو است و ممکن است دیگر فعال نباشد.</p>':''}
