@@ -2,6 +2,8 @@
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
+| 2026-12-20 | [Android Developer](./jobvision-1668590/r00002.md) | [ 2 ](./jobvision-1668590/) |
+| 2026-12-20 | [مهندس داده (Data Engineer)](./jobvision-1668589/r00002.md) | [ 2 ](./jobvision-1668589/) |
 | 2026-12-20 | [مهندس هوش مصنوعی (AI Agent Engineer)](./jobvision-1668480/r00002.md) | [ 2 ](./jobvision-1668480/) |
 | 2026-12-20 | [Senior AI Engineer](./jobvision-1618039/r00002.md) | [ 2 ](./jobvision-1618039/) |
 | 2026-12-20 | [Senior Data Analyst](./jobvision-1640464/r00002.md) | [ 2 ](./jobvision-1640464/) |
@@ -11,8 +13,6 @@
 | 2026-12-20 | [Senior Data Engineer](./jobvision-1633637/r00002.md) | [ 2 ](./jobvision-1633637/) |
 | 2026-12-20 | [رئیس تحلیل و طراحی محصول (Product Manager)](./jobvision-1667518/r00002.md) | [ 2 ](./jobvision-1667518/) |
 | 2026-12-20 | [مدیر محصول](./jobvision-1543182/r00002.md) | [ 2 ](./jobvision-1543182/) |
-| حدود 2026-12-20 | [مهندس داده (Data Engineer)](./jobvision-1668589/r00001.md) | [ 1 ](./jobvision-1668589/) |
-| حدود 2026-12-20 | [Android Developer](./jobvision-1668590/r00001.md) | [ 1 ](./jobvision-1668590/) |
 | 2026-12-19 | [Senior Front-End Developer](./jobvision-1570830/r00002.md) | [ 2 ](./jobvision-1570830/) |
 | 2026-12-19 | [DevOps Platform Engineer](./jobvision-1508024/r00002.md) | [ 2 ](./jobvision-1508024/) |
 | 2026-12-19 | [Full-Stack Developer](./jobvision-1635005/r00002.md) | [ 2 ](./jobvision-1635005/) |
