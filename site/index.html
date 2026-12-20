@@ -2,10 +2,11 @@
 <html lang="fa" dir="rtl">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ایران تک جابز | فرصت‌های شغلی فناوری</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <body>
 <header><nav><strong><i dir="ltr">&lt;/&gt;</i> ایران تک جابز</strong>
-<button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z"/></svg>نشان‌شده‌ها <span id="total"></span></button></nav></header>
+<a class="chartlink" href="charts/"><svg viewBox="0 0 24 24"><path d="M4 20V9M11 20V3M18 20v-7"/></svg>نمودارها</a>
+<button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z"/></svg>نشان‌ها <span id="total"></span></button></nav></header>
 <main>
 <section>
 <svg class="art" viewBox="0 0 520 230" aria-hidden="true">
@@ -23,16 +24,23 @@
 <div class="intro"><h1>فرصت‌های شغلی <em>تک در ایران</em></h1>
 <div class="timing"><span>آخرین به‌روزرسانی <time id="updated">زمان بررسی</time></span><span title="برنامهٔ اجرای گیت‌هاب به وقت تهران، زمان انتشار ممکن است کمی دیرتر باشد">تا اجرای بعدی <b id="timer" dir="ltr">--:--:--</b></span></div>
 <details><summary id="status">وضعیت منابع</summary><div id="sources"></div></details></div>
-<div class="filters">
-<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="جست‌وجوی عنوان، شرکت یا مهارت" aria-label="جست‌وجو"></label>
-<select id="city" aria-label="شهر"><option value="">همهٔ شهرها</option></select>
-<select id="source" aria-label="منبع"><option value="">همه منابع</option></select>
-</div></section>
-<div id="roles"></div>
-<div class="options"><label><input type="checkbox" id="pay"> فقط با حقوق مشخص</label><label><input type="checkbox" id="remote"> امکان دورکاری</label><select aria-label="ترتیب نتایج" id="sort"><option value="recent">تازه‌ترین آگهی‌های یافت‌شده</option><option value="salary">بیشترین کف حقوق</option></select></div>
-<div class="bar"><b id="count" aria-live="polite"></b><button id="reset">پاک کردن فیلترها</button></div>
+</section>
+<div class="panel">
+<div class="searchline"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="جست‌وجوی عنوان، شرکت یا مهارت" aria-label="جست‌وجو"></label>
+<button id="toggle" aria-expanded="true" aria-controls="refine"><svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>فیلترها <span id="applied"></span></button></div>
+<div id="roles" aria-label="حوزهٔ شغلی"></div>
+<div id="refine">
+<div class="pickers">
+<label>شهر<select id="city"><option value="">همهٔ شهرها</option></select></label>
+<label>سطح شغلی<select id="level"><option value="">همهٔ سطوح</option></select></label>
+<label>منبع<select id="source"><option value="">همهٔ منابع</option></select></label>
+<label>کف حقوق اعلامی<select id="floor"><option value="">همهٔ مبلغ‌ها</option><option value="30">از ۳۰ میلیون تومان</option><option value="50">از ۵۰ میلیون تومان</option><option value="70">از ۷۰ میلیون تومان</option><option value="100">از ۱۰۰ میلیون تومان</option></select></label>
+</div>
+<div class="checks"><label><input type="checkbox" id="pay">حقوق مشخص</label><label><input type="checkbox" id="remote">دورکاری یا ترکیبی</label></div>
+</div></div>
+<div class="bar"><b id="count" aria-live="polite"></b><button id="reset">پاک کردن فیلترها</button><select aria-label="ترتیب نتایج" id="sort"><option value="recent">جدیدترین‌ها</option><option value="salary">بیشترین کف حقوق</option></select></div>
 <div id="list">در حال دریافت آگهی‌ها…</div>
 <footer><a href="trends.json">داده‌های آماری</a>زمان‌ها به وقت تهران است. فعال بودن فرصت را در سایت اصلی بررسی کنید. <a href="https://github.com/arashrasoulzadeh/irantechjobs">GitHub ↗</a></footer>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body></html>

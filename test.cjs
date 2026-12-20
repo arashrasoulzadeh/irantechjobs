@@ -49,3 +49,9 @@ test('do not treat lower bounds as fixed salaries',()=>{
   assert.equal(pay.maxToman,null)
   assert.equal(pay.raw,'100 Million Toman and more')
 })
+test('timer follows workflow schedule',()=>{
+  const schedule=require('./schedule.cjs')
+  assert.deepEqual(schedule('17 */6 * * *'),{period:360,offset:17})
+  assert.deepEqual(schedule('*/15 * * * *'),{period:15,offset:0})
+  assert.deepEqual(schedule('7,22,37,52 * * * *'),{period:15,offset:7})
+})

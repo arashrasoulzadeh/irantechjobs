@@ -28,16 +28,30 @@ function render(){
   $('saved').setAttribute('aria-pressed',only)
   $('total').textContent=num(jobs.filter(j=>marks.has(j.url)).length)
   const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
-  $('reset').hidden=!(pay||remote||sort!=='recent'||q||city||source||active||only)
+  const level=$('level').value,floor=Number($('floor').value)
+  const enabled=[pay,remote,city,source,level,floor].filter(Boolean).length
+  $('applied').textContent=enabled?num(enabled):''
+  $('reset').hidden=!(enabled||sort!=='recent'||q||active||only)
+  const params=new URLSearchParams()
+  for(const key of ['q','level','floor','source','city','sort','pay','remote']){
+    const el=$(key)
+    const value=el.type==='checkbox'?(el.checked?'1':''):el.value
+    if(value&&value!=='recent')params.set(key,value)
+  }
+  if(active)params.set('role',active)
+  if(only)params.set('saved','1')
+  history.replaceState(null,'',location.pathname+(params.size?'?'+params:''))
+
   $('reset').style.display=$('reset').hidden?'none':'flex'
   for(const btn of $('roles').children)btn.setAttribute('aria-pressed',btn.value===active)
-  const rows=jobs.filter(j=>(!pay||j.salary)&&(!remote||j.remote||j.mode==='ترکیبی')&&(!active||active===j.type)&&(!city||city===j.location)&&(!source||source===j.source)&&(!only||marks.has(j.url))&&norm([j.title,j.company,...(j.skills||[]),labels[j.type],j.type].join(' ')).includes(q))
+  const rows=jobs.filter(j=>(!level||level===j.level)&&(!floor||j.salary?.minToman>=floor*1e6)&&(!pay||j.salary)&&(!remote||j.remote||j.mode==='ترکیبی')&&(!active||active===j.type)&&(!city||city===j.location)&&(!source||source===j.source)&&(!only||marks.has(j.url))&&norm([j.title,j.company,...(j.skills||[]),labels[j.type],j.type].join(' ')).includes(q))
   if(sort==='salary')rows.sort((a,b)=>(b.salary?.minToman||0)-(a.salary?.minToman||0))
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
   for(const j of rows){
     const row=add($('list'),'article')
+    row.onclick=e=>{if(!e.target.closest('button,a')&&!getSelection().toString())row.querySelector('.open').click()}
     const icon=add(row,'div',icons[j.type],'badge '+j.type)
     icon.dir='ltr'
     icon.setAttribute('aria-hidden','true')
@@ -51,7 +65,7 @@ function render(){
     for(const skill of (j.skills||[]).slice(0,4))add(tags,'span',skill)
     const sourceInfo=add(row,'small',names[j.source])
     add(sourceInfo,'time','مشاهده '+date(j.seen)).dateTime=j.seen
-    link(row,detail,'جزئیات ←','open')
+    link(row,detail,'صفحهٔ شغل ←','open')
     const b=add(row,'button','','mark')
     b.append($('saved').firstElementChild.cloneNode(true))
     b.setAttribute('aria-label','نشان کردن '+j.title)
@@ -85,13 +99,31 @@ async function start(){
     b.value=key
     b.onclick=()=>{active=key;render()}
   }
+  for(const v of [...new Set(jobs.map(j=>j.level).filter(Boolean))])$('level').add(new Option(v,v))
+  const params=new URLSearchParams(location.search)
+  for(const key of ['q','level','floor','source','city','sort','pay','remote']){
+    const el=$(key)
+    if(!params.has(key))continue
+    if(el.type==='checkbox')el.checked=params.get(key)==='1'
+    else if(key==='q'||[...el.options].some(o=>o.value===params.get(key)))el.value=params.get(key)
+  }
+  active=Object.hasOwn(labels,params.get('role'))?params.get('role'):''
+  only=params.has('saved')
+  function expand(show){
+    $('refine').hidden=!show
+    $('toggle').setAttribute('aria-expanded',show)
+  }
+  expand(innerWidth>700||['city','source','floor','level','pay','remote'].some(k=>params.has(k)))
+  $('toggle').onclick=()=>expand($('refine').hidden)
+  $('level').onchange=$('floor').onchange=render
   $('saved').onclick=()=>{only=!only;render()}
   $('pay').onchange=$('remote').onchange=$('sort').onchange=$('q').oninput=$('source').onchange=$('city').onchange=render
-  $('reset').onclick=()=>{$('pay').checked=$('remote').checked=false;$('sort').value='recent';active=$('city').value=$('source').value=$('q').value='';only=false;render()}
+  $('reset').onclick=()=>{$('pay').checked=$('remote').checked=false;$('sort').value='recent';active=$('level').value=$('floor').value=$('city').value=$('source').value=$('q').value='';only=false;render()}
   render()
 }
 function countdown(){
-  const now=Date.now(),period=6*3600000,offset=17*60000
+  if(document.body.dataset.period==='0'){$('timer').textContent='طبق برنامهٔ گیت‌هاب';return}
+  const now=Date.now(),period=Number(document.body.dataset.period||360)*60000,offset=Number(document.body.dataset.offset||17)*60000
   const next=(Math.floor((now-offset)/period)+1)*period+offset
   const left=Math.ceil((next-now)/1000)
   $('timer').textContent=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(n=>num(n).padStart(2,'۰')).join(':')
@@ -100,3 +132,9 @@ function countdown(){
 countdown()
 setInterval(countdown,1000)
 start().catch(e=>{console.error(e);if(!$('list').children.length)$('list').textContent='دریافت آگهی‌ها ناموفق بود. صفحه را دوباره بارگذاری کنید.'})
+window.addEventListener('pageshow',e=>{
+  if(e.persisted){
+    try{marks=new Set(JSON.parse(localStorage.getItem('itj.marks')||'[]'))}catch{}
+    render()
+  }
+})

@@ -19,7 +19,7 @@ async function check(){
       assert.ok(home.includes('jobs/'+j.id+'/'))
     }
   }
-  assert.equal((map.match(/<loc>/g)||[]).length,data.jobs.length+1)
+  assert.equal((map.match(/<loc>/g)||[]).length,data.jobs.length+2)
   if(!process.argv.includes('--browser')||!data.jobs.length)return
   const browser=await chromium.launch({channel:'chrome'})
   try{
@@ -32,6 +32,8 @@ async function check(){
     })
     await p.goto('https://test.invalid/')
     await p.waitForSelector('.mark')
+    await p.click('#toggle')
+    await p.waitForSelector('#pay')
     const paid=data.jobs.filter(j=>j.salary)
     if(paid.length){
       await p.check('#pay')
@@ -41,11 +43,26 @@ async function check(){
     }
     await p.locator('.open').first().click()
     await p.waitForSelector('.apply')
+    await p.click('#bookmark')
+    assert.equal(await p.getAttribute('#bookmark','aria-pressed'),'true')
+    await p.reload()
+    await p.waitForSelector('#bookmark[aria-pressed=true]')
     assert.ok((await p.locator('.apply').getAttribute('href')).startsWith('https://'))
     for(const width of [320,375,1280]){
       await p.setViewportSize({width,height:820})
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
+    await p.click('.chartlink')
+    await p.waitForSelector('#series button')
+    await p.selectOption('#metric','newJobs')
+    assert.ok((await p.locator('#readout').innerText()).includes('آگهی'))
+    for(const width of [320,375,1280]){
+      await p.setViewportSize({width,height:820})
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    await p.locator('a.meter').first().click()
+    await p.waitForSelector('#roles button[aria-pressed=true]')
+    assert.equal(await p.locator('#roles button[aria-pressed=true]').getAttribute('value'),new URL(p.url()).searchParams.get('role'))
   }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})

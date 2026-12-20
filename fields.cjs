@@ -38,7 +38,10 @@ function detail(){
   const plain=v=>new DOMParser().parseFromString(String(v||''),'text/html').body.textContent.replace(/\s+/g,' ').trim()
   const date=v=>typeof v==='string'&&/^20\d\d-\d\d-\d\d/.test(v)&&Number.isFinite(Date.parse(v))?v:null
   const d=plain(j.description)
-  return {posted:date(j.datePosted),expires:date(j.validThrough),employment:plain(j.employmentType).slice(0,55),
+  const summary=String(j.description||'').replace(/<\/(?:li|div|p)>|<br\s*\/?>/gi,'\n').split(/\n+/).map(plain)
+    .filter(x=>x.length>35&&!/@|https?:|www\.|[۰-۹0-9]{7,}/i.test(x)).slice(0,3).join(' ')
+    .split(/\s+/).slice(0,65).join(' ')
+  return {summary,posted:date(j.datePosted),expires:date(j.validThrough),employment:plain(j.employmentType).slice(0,55),
     requirements:plain(j.experienceRequirements?.monthsOfExperience?j.experienceRequirements.monthsOfExperience+' ماه':j.experienceRequirements?.description||'').slice(0,100),
     text:d||document.body.innerText.slice(0,5000),structured:!!j.title,
     benefits:plain(j.jobBenefits).slice(0,700),
@@ -63,7 +66,7 @@ async function enrich(browser,jobs,prior,now){
         if(!d.structured&&!d.text.includes(j.title))continue
         if(d.structured)structured++
         j.detailsAt=now
-        for(const k of ['posted','expires','employment','requirements'])if(d[k])j[k]=d[k]
+        for(const k of ['summary','posted','expires','employment','requirements'])if(d[k])j[k]=d[k]
         const content=d.text+' '+d.benefits
         j.skills=skills(j.title+' '+d.text)
         if(d.industry)j.industry=d.industry
