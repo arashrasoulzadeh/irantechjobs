@@ -1,4 +1,7 @@
 node_modules/
 previous.json
+previous-trends.json
 site/jobs.json
+snapshot/
+dist/
 .DS_Store

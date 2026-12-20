@@ -134,7 +134,7 @@ async function main(){
     prior.set(key,{...old,...j,first:old?.first||old?.seen||j.seen})
   }
   const all=[...prior.values()].map(j=>({...j,id:id(j),first:j.first||j.seen}))
-  const jobs=all.filter(j=>Date.parse(now)-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.parse(now))).sort((a,b)=>b.first.localeCompare(a.first))
+  const jobs=all.filter(j=>!j.unrelated&&Date.parse(now)-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.parse(now))).sort((a,b)=>b.first.localeCompare(a.first))
   console.log('Salary',jobs.filter(j=>j.salary).length,'skills',jobs.filter(j=>j.skills?.length).length)
   fs.mkdirSync('snapshot',{recursive:true})
   fs.writeFileSync('snapshot/archive.json',JSON.stringify({now,status,jobs:all},null,1))

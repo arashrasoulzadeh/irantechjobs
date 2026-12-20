@@ -47,7 +47,7 @@ function render(){
     const meta=add(info,'div','','meta')
     for(const t of [j.company,j.location,j.mode,j.level,labels[j.type]])if(t)add(meta,'span',t)
     const tags=add(info,'div','','tags')
-    if(j.salary)add(tags,'span',j.salary.raw,'pay')
+    if(j.salary)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
     for(const skill of (j.skills||[]).slice(0,4))add(tags,'span',skill)
     const sourceInfo=add(row,'small',names[j.source])
     add(sourceInfo,'time','مشاهده '+date(j.seen)).dateTime=j.seen

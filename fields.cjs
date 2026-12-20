@@ -1,13 +1,13 @@
 const digits=s=>s.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15))
 function salary(text){
   const s=digits(text).replace(/[٬,](?=\d{3})/g,'').replace(/٫/g,'.')
-  const m=s.match(/(از|بیش از|تا|حداکثر|حداقل|over|up to|from)?\s*(\d+(?:\.\d+)?)\s*(?:(?:تا|to|[-–—])\s*(\d+(?:\.\d+)?)\s*)?(میلیون|million)?\s*(تومان|تومن|ریال|tomans?|irr|rials?)(?:\s*(در ماه|ماهانه|ساعتی|سالانه|per month|per hour|per year))?/i)
+  const m=s.match(/(بیش از|از|تا|حداکثر|حداقل|over|up to|from|more than)?\s*(\d+(?:\.\d+)?)\s*(?:(?:تا|to|[-–—])\s*(\d+(?:\.\d+)?)\s*)?(میلیون|million)?\s*(تومان|تومن|ریال|tomans?|irr|rials?)(?:\s*(and more|and above|به بالا|و بیشتر|و بالاتر|\+))?(?:\s*(در ماه|ماهانه|ساعتی|سالانه|per month|per hour|per year))?/i)
   if(!m)return null
   const factor=(m[4]?1e6:1)*(/ریال|irr|rial/i.test(m[5])?0.1:1)
   const low=Math.round(+m[2]*factor),high=m[3]?Math.round(+m[3]*factor):null
   if(!low||high&&high<low||!Number.isSafeInteger(low)||high&&!Number.isSafeInteger(high))return null
   const upper=!high&&/تا|حداکثر|up to/i.test(m[1])
-  return {raw:m[0].trim(),minToman:upper?null:low,maxToman:upper?low:high||(!m[1]?low:null),period:m[6]||null}
+  return {raw:m[0].trim(),minToman:upper?null:low,maxToman:upper?low:high||(!m[1]&&!m[6]?low:null),period:m[7]||null}
 }
 function skills(s){
   return ['React','Next.js','Vue','Angular','TypeScript','JavaScript','Java','Python','Golang','PHP','Laravel','Django','Node.js','.NET','C#','Kotlin','Spring','SQL','PostgreSQL','Redis','Docker','Kubernetes','Linux','Terraform','Ansible','GitLab','Jenkins','AWS','Figma','Scrum','Jira','Selenium','Cypress','Playwright','Postman'].filter(k=>new RegExp('(?:^|[^a-z0-9])'+k.replace('.','\\.?')+'(?:$|[^a-z0-9])','i').test(s))
@@ -40,7 +40,10 @@ function detail(){
   const d=plain(j.description)
   return {posted:date(j.datePosted),expires:date(j.validThrough),employment:plain(j.employmentType).slice(0,55),
     requirements:plain(j.experienceRequirements?.monthsOfExperience?j.experienceRequirements.monthsOfExperience+' ماه':j.experienceRequirements?.description||'').slice(0,100),
-    text:d||document.body.innerText.slice(0,5000),structured:!!j.title}
+    text:d||document.body.innerText.slice(0,5000),structured:!!j.title,
+    benefits:plain(j.jobBenefits).slice(0,700),
+    industry:typeof j.industry==='string'?plain(j.industry).slice(0,90):'',
+    education:typeof j.educationRequirements==='string'?plain(j.educationRequirements).slice(0,80):''}
 }
 async function enrich(browser,jobs,prior,now){
   const page=await browser.newPage()
@@ -61,7 +64,15 @@ async function enrich(browser,jobs,prior,now){
         if(d.structured)structured++
         j.detailsAt=now
         for(const k of ['posted','expires','employment','requirements'])if(d[k])j[k]=d[k]
+        const content=d.text+' '+d.benefits
         j.skills=skills(j.title+' '+d.text)
+        if(d.industry)j.industry=d.industry
+        if(d.education)j.education=d.education
+        j.benefits=['بیمه تکمیلی','بیمه درمان تکمیلی','ساعات کاری منعطف','ساعت کاری شناور','پاداش','ناهار','کمک هزینه آموزشی','وام سازمانی','پارکینگ','سرویس رفت و برگشت','flexible hours','supplementary insurance','stock options','health insurance'].filter(x=>content.toLowerCase().replace(/‌/g,' ').includes(x))
+        if(['qa','product'].includes(j.type)){
+          const tech=/software|digital product|web app|agile|scrum|api testing|saas|نرم.افزار|محصول دیجیتال/i.test(d.text)
+          j.unrelated=!tech&&/pharmaceutical|drug safety|medical devices|food safety|good manufacturing practice|ISO 9001|داروسازی|صنایع غذایی|کنترل کیفیت تولید/i.test(d.text)
+        }
         count++
       }catch(e){console.warn('Detail unavailable',id(j));break}
     }

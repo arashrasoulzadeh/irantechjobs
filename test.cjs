@@ -43,3 +43,9 @@ test('metadata and stable permalinks',()=>{
   assert.deepEqual(f.skills,['React'])
   assert.equal(id({source:'jobvision',url:'https://jobvision.ir/jobs/123/title'}),'jobvision-123')
 })
+test('do not treat lower bounds as fixed salaries',()=>{
+  const pay=salary('Over a month ago 100 Million Toman and more')
+  assert.equal(pay.minToman,100000000)
+  assert.equal(pay.maxToman,null)
+  assert.equal(pay.raw,'100 Million Toman and more')
+})

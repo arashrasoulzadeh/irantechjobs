@@ -45,6 +45,7 @@ jobs:
       - run: node build.cjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - run: node check.cjs --browser
       - uses: actions/upload-artifact@v4
         with:
           name: snapshot
