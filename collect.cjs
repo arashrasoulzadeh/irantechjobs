@@ -64,11 +64,16 @@ async function collect(browser,source,now){
     for(const url of urls){
       try{
         const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000})
+        console.log(source,res.status(),(await page.title()).slice(0,90))
         if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())) break
         if(!res.ok()) continue
         await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:6000}).catch(()=>{})
         await page.waitForTimeout(1400)
         const rows=await page.evaluate(extract,pattern.source)
+        if(url===urls[0]||(!pages&&rows.length)){
+          console.log(source,'example',JSON.stringify(rows.slice(0,2)).slice(0,650))
+          if(!rows.length)console.log(source,'page',JSON.stringify(await page.evaluate(()=>[document.body.innerText.slice(0,170),[...document.links].slice(12,18).map(a=>a.pathname.slice(0,60))])))
+        }
         if(rows.length) pages++
         for(const row of rows){
           const job=parse(source,row)
@@ -102,6 +107,7 @@ async function main(){
     const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
     try{results=await Promise.all(Object.keys(sources).map(s=>collect(browser,s,now)))}finally{await browser.close()}
   }
+  for(const r of results) console.log(r.source,'parsed',JSON.stringify(r.jobs.slice(0,2).map(j=>[j.title,j.company,j.location])))
   const status=Object.fromEntries(results.map(r=>[r.source,{pages:r.pages,count:r.jobs.length}]))
   const jobs=merge(previous,results.flatMap(r=>r.jobs),now)
   fs.writeFileSync('site/jobs.json',JSON.stringify({now,status,jobs}))

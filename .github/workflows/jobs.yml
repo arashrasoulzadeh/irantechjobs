@@ -23,6 +23,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save playwright-core@1.56.1
       - run: node --test test.cjs
+      - run: node smoke.cjs
       - name: Read last published snapshot
         run: curl -fsSL --max-time 20 https://arashrasoulzadeh.github.io/irantechjobs/jobs.json -o previous.json || rm -f previous.json
       - run: node collect.cjs
