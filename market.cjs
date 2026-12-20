@@ -42,7 +42,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const median=values=>{const a=values.slice().sort((x,y)=>x-y),i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2}
  const salaryRows=[]
  for(const [dimension,fn] of [['حوزه',j=>labels[j.type]],['سطح',j=>j.level],['شهر',j=>j.location]]){
-   const groups=group(jobs,j=>j.salary?.period&&Number.isFinite(j.salary.minToman)&&j.salary.minToman>0&&fn(j)?[JSON.stringify([fn(j),j.salary.period])]:[])
+   const groups=group(jobs,j=>Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0&&fn(j)?[JSON.stringify([fn(j),(j.salary.period||'نامشخص')])]:[])
    for(const [key,rows] of groups){
      const [name,period]=JSON.parse(key)
      const values=rows.map(j=>j.salary.minToman)
@@ -51,7 +51,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  }
  const money=n=>(n/1e6).toLocaleString('fa-IR',{maximumFractionDigits:2})
  write('salary-stats.json',JSON.stringify({now,metric:'disclosed salary lower bounds',groups:salaryRows}))
- page('salaries/','تحلیل حقوق','<p>میانه و بازهٔ کف حقوق اعلام‌شده، به میلیون تومان. دوره‌های پرداخت جدا هستند؛ گروه‌های کمتر از سه آگهی نمایش داده نمی‌شوند.</p>'+['حوزه','سطح','شهر'].map(d=>'<div class="plot"><h2>'+d+'</h2><div style="overflow-x:auto"><table><thead><tr><th>گروه</th><th>دوره</th><th>تعداد</th><th>کمینه</th><th>میانه</th><th>بیشینه</th></tr></thead><tbody>'+salaryRows.filter(x=>x.dimension===d&&x.n>=3).sort((a,b)=>b.n-a.n).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.period)+'</td><td>'+fa(x.n)+'</td><td>'+money(x.min)+'</td><td>'+money(x.median)+'</td><td>'+money(x.max)+'</td></tr>').join('')+'</tbody></table></div></div>').join(''))
+ page('salaries/','تحلیل حقوق','<p>میانه و بازهٔ کف حقوق اعلام‌شده، به میلیون تومان. دوره‌های پرداخت جدا هستند؛ دوره نامشخص جداست؛ میانه گروه‌های کمتر از سه نمونه نمایش داده نمی‌شود.</p>'+['حوزه','سطح','شهر'].map(d=>'<div class="plot"><h2>'+d+'</h2><div style="overflow-x:auto"><table><thead><tr><th>گروه</th><th>دوره</th><th>تعداد</th><th>کمینه</th><th>میانه</th><th>بیشینه</th></tr></thead><tbody>'+salaryRows.filter(x=>x.dimension===d).sort((a,b)=>b.n-a.n).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.period)+'</td><td>'+fa(x.n)+'</td><td>'+money(x.min)+'</td><td>'+x.n<3?'نمونه ناکافی':money(x.median)+'</td><td>'+money(x.max)+'</td></tr>').join('')+'</tbody></table></div></div>').join(''))
  const weeks=new Map()
  for(const j of all){
    const t=Date.parse(j.first)
@@ -78,7 +78,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  page('roadmap/','اولویت یادگیری مهارت‌ها','<p>بر اساس فراوانی مهارت‌های اصلی در آگهی‌های فعال؛ نه ترتیب آموزشی یا پیش‌نیاز یادگیری.</p><div class="plots">'+Object.entries(labels).map(([key,title])=>{const rows=jobs.filter(j=>j.type===key),skills=[...group(rows,j=>j.primary||[])].sort((a,b)=>b[1].length-a[1].length).slice(0,12);return '<div class="plot"><h2>'+esc(title)+'</h2><p>'+fa(rows.length)+' آگهی فعال</p>'+skills.map(([name,items])=>'<div class="roadmap-skill"><span>'+esc(name)+'</span><b>'+fa(Math.round(items.length*100/rows.length))+'٪</b><progress max="100" value="'+Math.round(items.length*100/rows.length)+'"></progress></div>').join('')+'</div>'}).join('')+'</div>')
  const career=Object.entries(labels).map(([key,name])=>{
    const rows=jobs.filter(j=>j.type===key),n=rows.length
-   const paid=rows.filter(j=>j.salary?.period==='monthly'&&Number.isFinite(j.salary.minToman)&&j.salary.minToman>0)
+   const paid=rows.filter(j=>['monthly','month','ماهانه'].includes(j.salary?.period)&&Number.isFinite(j.salary.minToman)&&j.salary.minToman>0)
    const pct=k=>n?fa(Math.round(k*100/n))+'٪':'—'
    const current=recent.filter(j=>j.type===key).length,previous=prior.filter(j=>j.type===key).length
    return [name,fa(n),paid.length>=3?money(median(paid.map(j=>j.salary.minToman)))+' ('+fa(paid.length)+' نمونه)':'—',pct(rows.filter(j=>j.remote||j.mode==='ترکیبی').length),pct(rows.filter(j=>/junior|جونیور|مبتدی/i.test(j.level||'')).length),previous?fa(Math.round((current-previous)*100/previous))+'٪':'—',fa(new Set(rows.map(j=>j.company).filter(Boolean)).size)]
@@ -103,12 +103,12 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  page('lifetime/','مدت مشاهده آگهی‌ها','<p>فاصله اولین و آخرین مشاهده برای آگهی‌های غیرفعال که دست‌کم هفت روز مشاهده نشده‌اند؛ نه زمان واقعی بسته شدن یا استخدام.</p>'+table(['حوزه','نمونه','میانه روز'],lifetime.map(x=>[x.name,fa(x.n),x.medianDays===null?'—':fa(Math.round(x.medianDays*10)/10)])))
  const gaps=[]
  for(const [dimension,fn] of [['سطح',j=>[j.level]],['شهر',j=>[j.location]],['مهارت',j=>j.primary||[]],['شیوه کار',j=>[j.mode]]]){
-   const buckets=group(jobs,j=>j.salary?.period&&Number.isFinite(j.salary.minToman)&&j.salary.minToman>0?fn(j).filter(Boolean).map(v=>JSON.stringify([j.type,j.salary.period,v])):[])
-   for(const [key,rows] of buckets){const [role,period,value]=JSON.parse(key);if(rows.length>=3)gaps.push({dimension,role,period,value,n:rows.length,medianToman:median(rows.map(j=>j.salary.minToman))})}
+   const buckets=group(jobs,j=>Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0?fn(j).filter(Boolean).map(v=>JSON.stringify([j.type,(j.salary.period||'نامشخص'),v])):[])
+   for(const [key,rows] of buckets){const [role,period,value]=JSON.parse(key);gaps.push({dimension,role,period,value,n:rows.length,medianToman:rows.length>=3?median(rows.map(j=>j.salary.minToman)):null})}
  }
  gaps.sort((a,b)=>a.dimension.localeCompare(b.dimension)||a.role.localeCompare(b.role)||a.period.localeCompare(b.period)||b.medianToman-a.medianToman)
- page('salary-gap/','مقایسه شکاف حقوقی','<p>میانه کف حقوق به میلیون تومان؛ فقط گروه‌های دارای حداقل سه نمونه. مقایسه فقط در حوزه و دوره پرداخت یکسان معتبر است.</p>'+table(['معیار','حوزه','دوره','گروه','نمونه','میانه'],gaps.map(x=>[x.dimension,labels[x.role],x.period,x.value,fa(x.n),money(x.medianToman)])))
- const datasets={schemaVersion:1,generatedAt:now,skillCombinations:combinations,listingObservationDuration:lifetime,salaryGroups:gaps,methodology:{salary:'Disclosed lower bounds in tomans, grouped by pay period; minimum 3 observations.',duration:'First to last observation, inactive listings unseen for at least 7 days.',skills:'Co-occurrence of extracted primary skills in active listings.'}}
+ page('salary-gap/','مقایسه شکاف حقوقی','<p>میانه کف حقوق به میلیون تومان؛ گروه‌های کم‌نمونه نمایش داده می‌شوند ولی میانه آن‌ها گزارش نمی‌شود. مقایسه فقط در حوزه و دوره پرداخت یکسان معتبر است.</p>'+table(['معیار','حوزه','دوره','گروه','نمونه','میانه'],gaps.map(x=>[x.dimension,labels[x.role],x.period,x.value,fa(x.n),x.medianToman===null?'نمونه ناکافی':money(x.medianToman)])))
+ const datasets={schemaVersion:1,generatedAt:now,skillCombinations:combinations,listingObservationDuration:lifetime,salaryGroups:gaps,methodology:{salary:'Disclosed lower bounds in tomans, grouped by pay period; median requires minimum 3 observations; unknown periods kept separate.',duration:'First to last observation, inactive listings unseen for at least 7 days.',skills:'Co-occurrence of extracted primary skills in active listings.'}}
  write('analysis.json',JSON.stringify(datasets,null,2))
  const reportLinks=[]
  const reportGroups=new Map()
@@ -116,7 +116,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const counts=(rows,fn)=>[...group(rows,fn)].map(([name,items])=>({name,count:items.length})).sort((a,b)=>b.count-a.count)
  for(const [key,rows] of [...reportGroups].sort((a,b)=>b[0].localeCompare(a[0]))){
    const path='reports/'+key+'/',weekly=key.startsWith('weekly/'),date=key.split('/')[1],start=Date.parse(date+(weekly?'':'-01')),stop=weekly?start+weekMs:Date.UTC(new Date(start).getUTCFullYear(),new Date(start).getUTCMonth()+1,1)
-   const salary=Object.entries(labels).flatMap(([role,name])=>[...group(rows.filter(j=>j.type===role&&j.salary?.period&&Number.isFinite(j.salary.minToman)&&j.salary.minToman>0),j=>[j.salary.period])].map(([period,items])=>({role,name,period,n:items.length,medianToman:items.length>=3?median(items.map(j=>j.salary.minToman)):null})))
+   const salary=Object.entries(labels).flatMap(([role,name])=>[...group(rows.filter(j=>j.type===role&&Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0),j=>[(j.salary.period||'نامشخص')])].map(([period,items])=>({role,name,period,n:items.length,medianToman:items.length>=3?median(items.map(j=>j.salary.minToman)):null})))
    const report={schemaVersion:1,generatedAt:now,periodStart:new Date(start).toISOString(),periodEndExclusive:new Date(stop).toISOString(),partial:end<stop,count:rows.length,roles:counts(rows,j=>[labels[j.type]]),skills:counts(rows,j=>j.primary||[]),companies:counts(rows,j=>[j.company]),remoteOrHybrid:rows.filter(j=>j.remote||j.mode==='ترکیبی').length,junior:rows.filter(j=>/junior|جونیور|مبتدی/i.test(j.level||'')).length,salary,methodology:'Grouped by first observation UTC; latest archived listing fields, not frozen historical snapshots. Source coverage varies.'}
    const title=(weekly?'گزارش هفتگی ':'گزارش ماهانه ')+date
    page(path,title,'<p>'+fa(rows.length)+' آگهی اولین‌بار مشاهده‌شده · '+(report.partial?'بازه هنوز کامل نیست':'بازه پایان یافته')+'</p><p>بر اساس آخرین نسخه آرشیو؛ پوشش منابع متغیر است.</p><p><a href="report.json">JSON</a> · <a href="report.md">Markdown</a></p>'+[['حوزه‌ها',report.roles],['مهارت‌ها',report.skills],['شرکت‌ها',report.companies]].map(([label,items])=>'<h2>'+label+'</h2>'+table(['عنوان','تعداد'],items.slice(0,20).map(x=>[x.name,fa(x.count)]))).join('')+'<p>دورکاری یا ترکیبی: '+fa(report.remoteOrHybrid)+' · جونیور: '+fa(report.junior)+'</p>'+table(['حوزه','دوره حقوق','نمونه','میانه میلیون تومان'],salary.map(x=>[x.name,x.period,fa(x.n),x.medianToman===null?'—':money(x.medianToman)])))
@@ -130,7 +130,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const addGraph=(path,html)=>{const x=bodies.get(path);if(x)bodies.set(path,{...x,body:html+x.body})}
  addGraph('skill-opportunity/',graph('ترکیب‌های پرتکرار',combinations.map(x=>[x.skills.join(' + '),x.count])))
  addGraph('lifetime/',graph('میانه مدت مشاهده',lifetime.filter(x=>x.medianDays!==null).map(x=>[x.name,x.medianDays]),'روز'))
- addGraph('salary-gap/',graph('تعداد نمونه‌های حقوق بر اساس حوزه',Object.entries(labels).map(([k,v])=>[v,jobs.filter(j=>j.type===k&&j.salary?.period&&j.salary.minToman>0).length])))
+ addGraph('salary-gap/',graph('تعداد نمونه‌های حقوق بر اساس حوزه',Object.entries(labels).map(([k,v])=>[v,jobs.filter(j=>j.type===k&&j.salary?.minToman>0).length])))
  addGraph('career/',roleGraph(jobs))
  addGraph('radar/',graph('آگهی‌های تازه در هفت روز اخیر',radar(j=>[labels[j.type]]).map(x=>[x.name,x.current])))
  addGraph('weekly/',roleGraph(recent))
