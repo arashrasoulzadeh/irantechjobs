@@ -226,26 +226,23 @@ function render(keep=false){
     }
     add(summary,'small',disclosed?'بازهٔ مبالغ اعلام‌شده، نه برآورد حقوق بازار؛ سقف‌های نامشخص تخمین زده نشده‌اند.':'مبلغ قابل مقایسه‌ای برای این فیلترها ثبت نشده است.')
   }
-  let tools=$('job-tools')
-  if(!tools){
-    tools=add(document.createDocumentFragment(),'div','','job-tools')
-    tools.id='job-tools'
-    $('results').after(tools)
-  }
-  tools.replaceChildren()
-  const csv=add(tools,'button','خروجی CSV / Excel')
+  const tools=$('job-tools')
+  const csv=$('export-jobs'),save=$('save-filter'),restore=$('restore-filter'),compare=$('compare-jobs')
+  tools.hidden=false
+  csv.disabled=!rows.length
   csv.onclick=()=>{
-    const cell=v=>'"'+String(v??'').replace(/^[=+@\-]/,"'  $('list').replaceChildren()").replaceAll('"','""')+'"'
+    const cell=v=>{let s=String(v??'');if(/^\s*[=+@-]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
     const content=[['عنوان','شرکت','شهر','حقوق','لینک'],...rows.map(j=>[j.title,j.company,j.location,j.salary?.raw,j.url])].map(r=>r.map(cell).join(',')).join('\r\n')
     const url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/csv;charset=utf-8'}))
     const a=document.createElement('a');a.href=url;a.download='iran-tech-jobs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
-  const save=add(tools,'button','ذخیره فیلتر')
-  save.onclick=()=>{try{localStorage.setItem('itj.filter',params.toString());save.textContent='فیلتر ذخیره شد'}catch{save.textContent='ذخیره ناموفق'}}
-  const restore=add(tools,'button','فیلتر ذخیره‌شده')
-  restore.onclick=()=>{try{const p=localStorage.getItem('itj.filter');if(p!==null){const u=new URL(root);u.search=p;location.href=u}else restore.textContent='فیلتری ذخیره نشده'}catch{}}
-  const compare=add(tools,'button','مقایسه ('+num(comparison.size)+')')
+  save.onclick=()=>{try{localStorage.setItem('itj.filter',params.toString());restore.hidden=false;$('tool-status').textContent='فیلتر ذخیره شد'}catch{$('tool-status').textContent='ذخیره ناموفق'}}
+  try{restore.hidden=localStorage.getItem('itj.filter')===null}catch{restore.hidden=true}
+  restore.onclick=()=>{try{const p=localStorage.getItem('itj.filter');if(p!==null){const u=new URL(root);u.search=p;location.href=u}}catch{}}
+  compare.hidden=!comparison.size
+  compare.textContent='مقایسه '+num(comparison.size)
   compare.onclick=()=>showComparison()
+
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
   const total=Math.ceil(rows.length/pageSize)
@@ -295,7 +292,7 @@ function render(keep=false){
   }
 }
 async function start(){
-  const data=await (await fetch(new URL('jobs.json?v='+(document.body.dataset.build||Date.now()),root),{cache:'no-store'})).json()
+  const data=await (await fetch(new URL('jobs.json?v='+(document.body.dataset.build||Date.now()),root),{cache:'default'})).json()
   jobs=data.jobs.filter(j=>{
     const u=new URL(j.url)
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
@@ -340,11 +337,13 @@ async function start(){
     $('toggle').setAttribute('aria-expanded',show)
   }
   expand(innerWidth>720)
-  enhance()
+  // Render native controls first; enhance after the initial paint.
   $('toggle').onclick=()=>expand($('refine').hidden)
-  if(!jq?.fn.select2)for(const key of [...pickerKeys,'sort'])$(key).onchange=render
+  for(const key of [...pickerKeys,'sort'])$(key).onchange=render
   $('saved').onclick=()=>{only=!only;render()}
-  $('pay').onchange=$('remote').onchange=$('q').oninput=render
+  $('pay').onchange=$('remote').onchange=render
+  let searchTimer
+  $('q').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),150)}
   $('reset').onclick=()=>{
     for(const key of filters){
       const el=$(key)
@@ -357,6 +356,7 @@ async function start(){
     render()
   }
   render(true)
+  requestAnimationFrame(()=>setTimeout(()=>{if(jq?.fn.select2){for(const key of [...pickerKeys,'sort'])$(key).onchange=null;enhance()}},0))
   if(location.hash==='#results')$('results').scrollIntoView()
 }
 function countdown(){
