@@ -166,6 +166,9 @@ function link(parent,j,text,cls){
   a.rel='noopener noreferrer'
   a.dir='auto'
 }
+function completeness(j){
+  return [!!j.salary?.raw,!!j.posted,!!j.primary?.length,!!j.level,!!j.mode,!!j.expires].filter(Boolean).length
+}
 function render(keep=false){
   if(keep!==true)page=1
   const q=$('q').value.trim(),terms=JobSearch.words(q),company=$('company').value,city=$('city').value,source=$('source').value
@@ -194,7 +197,7 @@ function render(keep=false){
   showCounts(counts)
   $('sort').options[0].text=terms.length?'مرتبط‌ترین‌ها':'جدیدترین‌ها'
   sync('sort')
-  ranked.sort((a,b)=>(sort==='salary'?(b.j.salary?.minToman||0)-(a.j.salary?.minToman||0):0)||b.score-a.score)
+  ranked.sort((a,b)=>(sort==='quality'?completeness(b.j)-completeness(a.j)||Date.parse(b.j.seen)-Date.parse(a.j.seen):0)||(sort==='salary'?(b.j.salary?.minToman||0)-(a.j.salary?.minToman||0):0)||b.score-a.score)
   const rows=ranked.map(entry=>entry.j)
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   let summary=$('salary-summary')
@@ -305,6 +308,10 @@ function render(keep=false){
     const remaining=Date.parse(j.expires)-Date.now()
     if(remaining>0&&remaining<=3*86400000)add(changes,'span','نزدیک انقضا')
     if(!changes.children.length)changes.remove()
+    const quality=add(info,'details','','job-quality')
+    add(quality,'summary','کامل بودن اطلاعات: '+num(completeness(j))+' از ۶')
+    for(const [ok,label] of [[j.salary?.raw,'حقوق'],[j.posted,'تاریخ انتشار'],[j.primary?.length,'مهارت‌ها'],[j.level,'سطح شغلی'],[j.mode,'شیوه همکاری'],[j.expires,'مهلت درخواست']])add(quality,'span',(ok?'✓ ':'— ')+label)
+    quality.onclick=e=>e.stopPropagation()
     const actions=add(info,'div','','job-tools')
     const compareButton=add(actions,'button',comparison.has(j.id)?'حذف از مقایسه':'مقایسه')
     compareButton.setAttribute('aria-pressed',comparison.has(j.id))
