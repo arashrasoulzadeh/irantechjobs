@@ -274,3 +274,10 @@ nav button,.chartlink{font-size:12px;gap:3px}nav svg{width:16px}
   #roles button:first-child{grid-row:span 2;flex-direction:column;border-radius:15px;justify-content:center}
   #roles button:first-child .qty{font-size:17px;font-weight:700}
 }
+
+/* Compact salary summary above job results */
+#salary-summary{padding:10px 14px;margin:8px 0 20px;border-radius:12px;line-height:1.55}
+#salary-summary h2{font-size:1rem;margin:0 0 4px;line-height:1.5}
+#salary-summary p{font-size:.85rem;margin:2px 0;line-height:1.55}
+#salary-summary small{display:block;font-size:.75rem;margin-top:4px}
+#salary-summary[hidden]{display:none}
