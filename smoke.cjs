@@ -30,7 +30,7 @@ async function test(){
     await p.reload()
     await p.waitForSelector('.mark')
     assert.equal(await p.locator('#company').inputValue(),'داده ورزی سداد')
-    await p.click('#toggle')
+    assert.equal(await p.getAttribute('#toggle','aria-expanded'),'false')
     await p.click('#activeFilters button')
     assert.equal(await p.locator('article').count(),jobs.length)
     await p.locator('#q').fill('ریکت تهران')
