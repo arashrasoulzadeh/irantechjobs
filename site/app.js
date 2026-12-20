@@ -146,7 +146,7 @@ function showComparison(){
     const tr=add(add(table,'thead'),'tr');add(tr,'th','معیار')
     for(const j of selected){
       const th=add(tr,'th');link(th,{url:'jobs/'+j.id+'/'},j.title)
-      const remove=add(th,'button','حذف','compare-remove');remove.type='button';remove.onclick=()=>{comparison.delete(j.id);refresh();render(true)}
+      const remove=add(th,'button','حذف','compare-remove');remove.type='button';remove.onclick=()=>{comparison.delete(j.id);refresh();render()}
     }
     const body=add(table,'tbody')
     for(const [label,get] of [['شرکت',j=>j.company],['حقوق',j=>j.salary?.raw],['شهر',j=>j.location],['شیوه کار',j=>j.mode],['سطح',j=>j.level],['مهارت‌ها',j=>j.primary],['کامل بودن اطلاعات',j=>num(completeness(j))+' از ۶']]){
@@ -188,7 +188,7 @@ function render(keep=false){
   const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
   const tech=$('tech').value,level=$('level').value,floor=$('floor').value
   chips()
-  const enabled=[company,tech,pay,remote,city,source,level,floor].filter(Boolean).length
+  const enabled=[company,tech,pay,remote,city,source,level,floor].filter(Boolean).length+Number(mySkills.size>0)
   $('applied').textContent=enabled?num(enabled):''
   $('reset').hidden=!(enabled||sort!=='recent'||q||active||only)
   const params=new URLSearchParams()
@@ -205,7 +205,7 @@ function render(keep=false){
   const floors=Array.from($('floor').options,o=>o.value).filter(Boolean)
   const {ranked,counts}=JobSearch.facets(jobs,
     {company,companyGroup:j=>topCompanies.has(j.company)?j.company:otherCompany,tech,city,level,floor,source,role:active,pay,remote,saved:only,marks},
-    floors,j=>JobSearch.score(index.get(j),terms))
+    floors,j=>mySkills.size&&!(j.primary||[]).some(s=>mySkills.has(s))?0:JobSearch.score(index.get(j),terms))
   showCounts(counts)
   $('sort').options[0].text=terms.length?'مرتبط‌ترین‌ها':'جدیدترین‌ها'
   sync('sort')
@@ -265,7 +265,7 @@ function render(keep=false){
     const available=[...new Set(jobs.flatMap(j=>j.primary||[]))].sort()
     const save=()=>{try{localStorage.setItem('itj.skills',JSON.stringify([...mySkills]))}catch{};refresh();render(true)}
     function refresh(){
-      heading.textContent='مهارت‌های من'+(mySkills.size?' · '+num(mySkills.size):'')
+      heading.textContent='فیلتر مهارت‌های من'+(mySkills.size?' · '+num(mySkills.size):'')
       selected.replaceChildren()
       for(const skill of mySkills){
         const chip=add(selected,'button',skill+' ×','skill-chip');chip.type='button';chip.setAttribute('aria-label','حذف '+skill)
@@ -281,6 +281,7 @@ function render(keep=false){
       }
       if(!matches.length)add(choices,'small','مهارتی پیدا نشد')
     }
+    skillPanel.addEventListener('skills-reset',refresh)
     search.oninput=refresh
     refresh()
   }
@@ -422,6 +423,8 @@ async function start(){
   let searchTimer
   $('q').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),150)}
   $('reset').onclick=()=>{
+    mySkills.clear();try{localStorage.removeItem('itj.skills')}catch{}
+    $('skill-match')?.dispatchEvent(new Event('skills-reset'))
     for(const key of filters){
       const el=$(key)
       if(el.type==='checkbox')el.checked=false
