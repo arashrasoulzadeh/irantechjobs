@@ -247,7 +247,7 @@
 | 2026-11-27 | [برنامه‌نویس بک‌اند (Backend Developer)](./jobvision-1599307/r00002.md) | [ 2 ](./jobvision-1599307/) |
 | 2026-11-27 | [برنامه نویس Full-Stack](./jobvision-1599067/r00002.md) | [ 2 ](./jobvision-1599067/) |
 | 2026-11-25 | [Front-End Developer](./jobvision-1629117/r00001.md) | [ 1 ](./jobvision-1629117/) |
-| 2026-11-25 | [مدیر محصول](./jobvision-1628601/r00002.md) | [ 2 ](./jobvision-1628601/) |
+| 2026-11-25 | [مدیر محصول](./jobvision-1628601/r00003.md) | [ 3 ](./jobvision-1628601/) |
 | 2026-11-25 | [توسعه‌دهنده Front-End (React/Next.js)](./jobvision-1628052/r00002.md) | [ 2 ](./jobvision-1628052/) |
 | 2026-11-25 | [دستیار مدیر محصول](./jobvision-1598216/r00002.md) | [ 2 ](./jobvision-1598216/) |
 | 2026-11-24 | [DevOps Engineer](./jobvision-1627672/r00002.md) | [ 2 ](./jobvision-1627672/) |
