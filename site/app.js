@@ -34,7 +34,54 @@ const searches={jobinja:'https://jobinja.ir/jobs',jobvision:'https://jobvision.i
 const domains={jobinja:'jobinja.ir',jobvision:'jobvision.ir',irantalent:'irantalent.com',linkedin:'linkedin.com'}
 const num=n=>n.toLocaleString('fa-IR')
 const date=(s,time=false)=>new Date(s).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',year:'numeric',month:'long',day:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{})})
-const norm=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s-]/g,'')
+const pickerKeys=['company','tech','city','level','floor','source']
+const filters=['q',...pickerKeys,'sort','pay','remote']
+const jq=window.jQuery
+const index=new Map()
+function sync(key){
+  if(jq?.fn.select2)jq($(key)).trigger('change.select2')
+}
+function enhance(){
+  if(!jq?.fn.select2)return
+  for(const key of [...pickerKeys,'sort']){
+    const el=$(key),label=el.labels[0].textContent
+    const config={
+      width:'100%',dir:'rtl',theme:'iran',minimumResultsForSearch:['floor','sort'].includes(key)?Infinity:0,
+      language:{noResults:()=> 'نتیجه‌ای پیدا نشد',removeAllItems:()=> 'حذف انتخاب',search:()=> 'جست‌وجو'},
+      matcher:(p,item)=>!p.term||JobSearch.matches(item.text,p.term)?item:null,
+      templateResult:item=>{
+        if(!item.id||!item.element?.dataset.count)return item.text
+        const line=add(document.createDocumentFragment(),'div','','choice')
+        add(line,'bdi',item.text)
+        add(line,'span',num(Number(item.element.dataset.count)))
+        return jq(line)
+      }
+    }
+    if(key!=='sort')Object.assign(config,{placeholder:el.options[0].text,allowClear:true})
+    jq(el).select2(config).on('change',()=>render()).on('select2:open',()=>{
+      const input=document.querySelector('.select2-container--open .select2-search__field')
+      if(input){
+        input.placeholder='جست‌وجوی '+label
+        input.setAttribute('aria-label',input.placeholder)
+        input.focus()
+      }
+    })
+    el.nextElementSibling.querySelector('.select2-selection').setAttribute('aria-label',label)
+  }
+}
+function chips(){
+  const target=$('activeFilters')
+  target.replaceChildren()
+  if(!$('refine').hidden)return
+  for(const k of [...pickerKeys,'pay','remote']){
+    const el=$(k),check=el.type==='checkbox'
+    if(check?!el.checked:!el.value)continue
+    const value=check?el.labels[0].textContent:el.selectedOptions[0].text
+    const chip=add(target,'button',value+' ×')
+    chip.setAttribute('aria-label','حذف '+value)
+    chip.onclick=()=>{if(check)el.checked=false;else el.value='';sync(k);render()}
+  }
+}
 let jobs=[],active='',only=false,marks=new Set()
 try{marks=new Set(JSON.parse(localStorage.getItem('itj.marks')||'[]'))}catch{}
 function add(parent,tag,txt='',cls=''){
@@ -59,16 +106,17 @@ function link(parent,j,text,cls){
 }
 function render(keep=false){
   if(keep!==true)page=1
-  const q=norm($('q').value),city=$('city').value,source=$('source').value
+  const q=$('q').value.trim(),terms=JobSearch.words(q),company=$('company').value,city=$('city').value,source=$('source').value
   $('saved').setAttribute('aria-pressed',only)
   $('total').textContent=num(jobs.filter(j=>marks.has(j.url)).length)
   const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
   const tech=$('tech').value,level=$('level').value,floor=Number($('floor').value)
-  const enabled=[tech,pay,remote,city,source,level,floor].filter(Boolean).length
+  chips()
+  const enabled=[company,tech,pay,remote,city,source,level,floor].filter(Boolean).length
   $('applied').textContent=enabled?num(enabled):''
   $('reset').hidden=!(enabled||sort!=='recent'||q||active||only)
   const params=new URLSearchParams()
-  for(const key of ['q','tech','level','floor','source','city','sort','pay','remote']){
+  for(const key of filters){
     const el=$(key)
     const value=el.type==='checkbox'?(el.checked?'1':''):el.value
     if(value&&value!=='recent')params.set(key,value)
@@ -79,8 +127,18 @@ function render(keep=false){
 
   $('reset').style.display=$('reset').hidden?'none':'flex'
   for(const btn of $('roles').children)btn.setAttribute('aria-pressed',btn.value===active)
-  const rows=jobs.filter(j=>(!tech||j.primary?.includes(tech))&&(!level||level===j.level)&&(!floor||j.salary?.minToman>=floor*1e6)&&(!pay||j.salary)&&(!remote||j.remote||j.mode==='ترکیبی')&&(!active||active===j.type)&&(!city||city===j.location)&&(!source||source===j.source)&&(!only||marks.has(j.url))&&norm([j.title,j.company,...(j.skills||[]),labels[j.type],j.type].join(' ')).includes(q))
-  if(sort==='salary')rows.sort((a,b)=>(b.salary?.minToman||0)-(a.salary?.minToman||0))
+  const ranked=[]
+  for(const j of jobs){
+    if(company&&company!==j.company||tech&&!j.primary?.includes(tech)||level&&level!==j.level)continue
+    if(floor&&!(j.salary?.minToman>=floor*1e6)||pay&&!j.salary||remote&&!j.remote&&j.mode!=='ترکیبی')continue
+    if(active&&active!==j.type||city&&city!==j.location||source&&source!==j.source||only&&!marks.has(j.url))continue
+    const score=JobSearch.score(index.get(j),terms)
+    if(score)ranked.push({j,score})
+  }
+  $('sort').options[0].text=terms.length?'مرتبط‌ترین‌ها':'جدیدترین‌ها'
+  sync('sort')
+  ranked.sort((a,b)=>(sort==='salary'?(b.j.salary?.minToman||0)-(a.j.salary?.minToman||0):0)||b.score-a.score)
+  const rows=ranked.map(entry=>entry.j)
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
@@ -126,6 +184,16 @@ async function start(){
     const u=new URL(j.url)
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000
   })
+  const companies=new Map()
+  for(const job of jobs){
+    index.set(job,JobSearch.index(job))
+    if(job.company)companies.set(job.company,(companies.get(job.company)||0)+1)
+  }
+  for(const [company,count] of [...companies].sort(([a],[b])=>a.localeCompare(b,'fa'))){
+    const option=new Option(company,company)
+    option.dataset.count=count
+    $('company').add(option)
+  }
   $('updated').textContent=date(data.now,true)
   $('updated').dateTime=data.now
   for(const [key,name] of Object.entries(names)){
@@ -144,7 +212,7 @@ async function start(){
   for(const v of [...new Set(jobs.flatMap(j=>j.primary||[]))].sort())$('tech').add(new Option(v,v))
   for(const v of [...new Set(jobs.map(j=>j.level).filter(Boolean))])$('level').add(new Option(v,v))
   const params=new URLSearchParams(location.search)
-  for(const key of ['q','tech','level','floor','source','city','sort','pay','remote']){
+  for(const key of filters){
     const el=$(key)
     if(!params.has(key))continue
     if(el.type==='checkbox')el.checked=params.get(key)==='1'
@@ -154,14 +222,26 @@ async function start(){
   only=params.has('saved')
   function expand(show){
     $('refine').hidden=!show
+    chips()
     $('toggle').setAttribute('aria-expanded',show)
   }
-  expand(innerWidth>700||['tech','city','source','floor','level','pay','remote'].some(k=>params.has(k)))
+  expand(innerWidth>720)
+  enhance()
   $('toggle').onclick=()=>expand($('refine').hidden)
-  $('tech').onchange=$('level').onchange=$('floor').onchange=render
+  if(!jq?.fn.select2)for(const key of [...pickerKeys,'sort'])$(key).onchange=render
   $('saved').onclick=()=>{only=!only;render()}
-  $('pay').onchange=$('remote').onchange=$('sort').onchange=$('q').oninput=$('source').onchange=$('city').onchange=render
-  $('reset').onclick=()=>{$('pay').checked=$('remote').checked=false;$('sort').value='recent';active=$('tech').value=$('level').value=$('floor').value=$('city').value=$('source').value=$('q').value='';only=false;render()}
+  $('pay').onchange=$('remote').onchange=$('q').oninput=render
+  $('reset').onclick=()=>{
+    for(const key of filters){
+      const el=$(key)
+      if(el.type==='checkbox')el.checked=false
+      else el.value=key==='sort'?'recent':''
+      if(el.tagName==='SELECT')sync(key)
+    }
+    active=''
+    only=false
+    render()
+  }
   render(true)
   if(location.hash==='#results')$('results').scrollIntoView()
 }

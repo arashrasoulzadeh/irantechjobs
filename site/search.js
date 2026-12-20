@@ -1,0 +1,86 @@
+const JobSearch=(()=>{
+  function normalize(value){
+    return String(value??'').normalize('NFKC').toLowerCase()
+      .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا')
+      .replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15))
+      .replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[\u200c\u200d]/g,' ')
+      .replace(/[^a-z0-9\u0621-\u06ff+#]+/g,' ').trim().replace(/\s+/g,' ')
+  }
+  const synonyms={
+    frontend:['front end','فرانت اند','فرانت','فرانتند'],backend:['back end','بک اند','بکند'],
+    fullstack:['full stack','فول استک'],devops:['dev ops','دواپس','دو اپس'],
+    qa:['کیو ای','تست','تضمین کیفیت','testing','tester'],data:['داده','دیتا'],ai:['هوش مصنوعی','artificial intelligence'],
+    mobile:['موبایل','کلاینت موبایل'],lead:['tech lead','تک لید','راهبر فنی'],product:['محصول','پروداکت'],
+    senior:['ارشد','سینیور','sr'],junior:['جونیور','تازه کار','jr'],midlevel:['mid level','میانی','میدل'],
+    intern:['کاراموز','کار اموز','internship'],remote:['دورکاری','دور کاری','ریموت'],hybrid:['ترکیبی','هیبرید'],onsite:['حضوری','on site'],
+    react:['reactjs','react js','ری اکت','ریکت'],native:['نیتیو'],nextjs:['next js','نکست','نکست جی اس'],
+    nodejs:['node js','نود جی اس','نود'],vue:['vue js','vuejs','ویو جی اس'],angular:['انگولار'],
+    golang:['go','گولنگ','گو لنگ'],python:['پایتون'],php:['پی اچ پی'],typescript:['تایپ اسکریپت','ts'],
+    javascript:['جاوا اسکریپت','جاوااسکریپت','js'],java:['جاوا'],dotnet:['دات نت','net'], 'c#':['سی شارپ','c sharp'],
+    flutter:['فلاتر'],android:['اندروید'],ios:['ای او اس'],kotlin:['کاتلین'],swift:['سویفت'],django:['جنگو'],laravel:['لاراول'],
+    docker:['داکر'],kubernetes:['k8s','کوبرنتیز'],sql:['اس کیو ال'],
+    tehran:['تهران'],karaj:['کرج'],isfahan:['اصفهان','esfahan'],shiraz:['شیراز'],mashhad:['مشهد'],tabriz:['تبریز'],
+    snapp:['اسنپ'],tapsi:['تپسی'],digikala:['دیجی کالا','دیجیکالا'],azki:['ازکی'],wallex:['والکس'],sadad:['سداد']
+  }
+  const aliases=new Map()
+  for(const [key,values] of Object.entries(synonyms)){
+    for(const word of [key,...values]){
+      const normal=normalize(word)
+      aliases.set(normal,key)
+      aliases.set(normal.replaceAll(' ',''),key)
+    }
+  }
+  function words(value){
+    const tokens=normalize(value).split(' ').filter(Boolean),out=[]
+    for(let i=0;i<tokens.length;){
+      let end=Math.min(i+3,tokens.length),word
+      while(end>i){
+        word=aliases.get(tokens.slice(i,end).join(' '))
+        if(word)break
+        end--
+      }
+      if(word){out.push(word);i=end}
+      else out.push(tokens[i++])
+    }
+    return out
+  }
+  // One insertion, deletion, substitution or adjacent transposition on long words.
+  function near(a,b){
+    if(Math.min(a.length,b.length)<4||Math.max(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false
+    if(a.length>b.length)return near(b,a)
+    let i=0
+    while(i<a.length&&a[i]===b[i])i++
+    if(a.length!==b.length)return a.slice(i)===b.slice(i+1)
+    return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
+  }
+  function field(text,weight){
+    const tokens=words(text)
+    return {tokens,joined:tokens.join(''),weight}
+  }
+  const roles={front:'frontend',back:'backend',full:'fullstack'}
+  function index(j){
+    return [
+      field(j.title,12),field(j.company,11),field(j.primary?.join(' '),10),
+      field(roles[j.type]||j.type,9),field(j.skills?.join(' '),8),
+      field([j.location,j.district,j.level,j.mode,j.remote?'remote':'',j.contract,j.employment].join(' '),7)
+    ]
+  }
+  function score(fields,terms){
+    let total=0
+    for(const term of terms){
+      let best=0
+      for(const {tokens,joined,weight} of fields){
+        if(tokens.includes(term))best=Math.max(best,weight*10)
+        else if(term.length>=2&&term!=='java'&&tokens.some(t=>t.startsWith(term)))best=Math.max(best,weight*6)
+        else if(term.length>=3&&!['java','sql','net'].includes(term)&&joined.includes(term))best=Math.max(best,weight*4)
+        else if(term.length>=4&&tokens.some(t=>near(t,term)))best=Math.max(best,weight)
+      }
+      if(!best)return 0
+      total+=best
+    }
+    return total||1
+  }
+  const matches=(value,q)=>!!score([field(value,1)],words(q))
+  return {index,score,words,matches,normalize}
+})()
+if(typeof module!=='undefined')module.exports=JobSearch

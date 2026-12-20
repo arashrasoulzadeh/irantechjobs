@@ -101,3 +101,17 @@ test('source age is only a calendar estimate in Tehran',()=>{
   assert.equal(estimate('۱۵ روز پیش',seen),'2026-12-06')
   assert.equal(estimate('About a month ago',seen),null)
 })
+const search=require('./site/search.js')
+test('multi-field Persian and English search, typos and role synonyms',()=>{
+  const entry=search.index({title:'Senior Front-End Engineer',company:'تپسی‌شاپ',location:'تهران',type:'front',primary:['React'],mode:'دورکاری'})
+  for(const q of ['react تهران ارشد','تپسي senior','تهران فرانت اند ریکت','Tehran remOte','React تپسی','raect','ری‌اکت','Reactjs','ری اکت ریموت']){
+    assert.ok(search.score(entry,search.words(q)),q)
+  }
+  assert.equal(search.score(entry,search.words('ریکت شیراز')),0)
+  assert.ok(search.matches('شرکت گسترش فناوری','فناوري شركت'))
+  assert.ok(search.matches('Golang','گو لنگ'))
+  assert.ok(search.matches('موبایل140','موبایل۱۴۰'))
+  assert.equal(search.matches('JavaScript','Java'),false)
+  const title=search.index({title:'React Developer'})
+  assert.ok(search.score(title,['react'])>search.score(entry,['react']))
+})

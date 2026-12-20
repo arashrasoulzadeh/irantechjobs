@@ -34,7 +34,7 @@ for(let n=1;n<=pages;n++){
   const adjacent=[[n-1,'prev','قبلی'],[n+1,'next','بعدی']].filter(([i])=>i>0&&i<=pages)
   const pager=adjacent.map(([i,rel,label])=>'<a rel="'+rel+'" href="'+(prefix+pagePath(i)||'./')+'">'+label+'</a>').join('')
   const index=fs.readFileSync('site/index.html','utf8')
-    .replace(/(src|href)="(style.css|icons.js|app.js|charts\/)/g,'$1="'+prefix+'$2')
+    .replace(/(src|href)="(style.css|icons.js|app.js|search.js|vendor\/|charts\/)/g,'$1="'+prefix+'$2')
     .replace('class="brand" href="./"', 'class="brand" href="'+(prefix||'./')+'"')
     .replace('src="./logo.svg"', 'src="'+prefix+'logo.svg"')
     .replace('<body>', '<body data-page="'+n+'" data-period="'+period+'" data-offset="'+offset+'">')

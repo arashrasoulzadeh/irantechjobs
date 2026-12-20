@@ -27,7 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright-core@1.56.1
+      - run: npm install --no-save playwright-core@1.56.1 jquery@3.7.1 select2@4.1.0-rc.0
+      - run: node vendor.cjs
       - run: node --test test.cjs
       - run: node smoke.cjs
       - uses: actions/cache/restore@v4

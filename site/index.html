@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ایران تک جابز | فرصت‌های شغلی فناوری</title>
+<link rel="stylesheet" href="vendor/select2.min.css">
 <link rel="stylesheet" href="style.css?v=4">
 <body>
 <header><nav><a class="brand" href="./" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="./logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a>
@@ -26,23 +27,26 @@
 <details><summary id="status">وضعیت منابع</summary><div id="sources"></div></details></div>
 </section>
 <div class="panel">
-<div class="searchline"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="جست‌وجوی عنوان، شرکت یا مهارت" aria-label="جست‌وجو"></label>
+<div class="searchline"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="عنوان، شرکت، شهر یا مهارت…" maxlength="120" autocomplete="off" aria-label="جست‌وجوی شغل"></label>
 <button id="toggle" aria-expanded="true" aria-controls="refine"><svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>فیلترها <span id="applied"></span></button></div>
 <div id="roles" aria-label="حوزهٔ شغلی"></div>
 <div id="refine">
 <div class="pickers">
-<label>فناوری اصلی<select id="tech"><option value="">همهٔ فناوری‌ها</option></select></label>
-<label>شهر<select id="city"><option value="">همهٔ شهرها</option></select></label>
-<label>سطح شغلی<select id="level"><option value="">همهٔ سطوح</option></select></label>
-<label>منبع<select id="source"><option value="">همهٔ منابع</option></select></label>
-<label>کف حقوق اعلامی<select id="floor"><option value="">همهٔ مبلغ‌ها</option><option value="30">از ۳۰ میلیون تومان</option><option value="50">از ۵۰ میلیون تومان</option><option value="70">از ۷۰ میلیون تومان</option><option value="100">از ۱۰۰ میلیون تومان</option></select></label>
+<div><label for="company">شرکت</label><select id="company"><option value="">همهٔ شرکت‌ها</option></select></div>
+<div><label for="tech">فناوری اصلی</label><select id="tech"><option value="">همهٔ فناوری‌ها</option></select></div>
+<div><label for="city">شهر</label><select id="city"><option value="">همهٔ شهرها</option></select></div>
+<div><label for="level">سطح شغلی</label><select id="level"><option value="">همهٔ سطوح</option></select></div>
+<div><label for="floor">حداقل حقوق اعلامی</label><select id="floor"><option value="">همهٔ مبالغ</option><option value="30">۳۰ میلیون تومان</option><option value="50">۵۰ میلیون تومان</option><option value="70">۷۰ میلیون تومان</option><option value="100">۱۰۰ میلیون تومان</option></select></div>
+<div><label for="source">منبع آگهی</label><select id="source"><option value="">همهٔ منابع</option></select></div>
 </div>
 <div class="checks"><label><input type="checkbox" id="pay">حقوق مشخص</label><label><input type="checkbox" id="remote">دورکاری یا ترکیبی</label></div>
-</div></div>
-<div class="bar" id="results"><b id="count" aria-live="polite"></b><button id="reset">پاک کردن فیلترها</button><select aria-label="ترتیب نتایج" id="sort"><option value="recent">جدیدترین‌ها</option><option value="salary">بیشترین کف حقوق</option></select></div>
+</div>
+<div id="activeFilters" aria-label="فیلترهای انتخابی"></div>
+</div>
+<div class="bar" id="results"><b id="count" aria-live="polite"></b><button id="reset" hidden>پاک کردن همه</button><div class="ordering"><label for="sort">مرتب‌سازی</label><select id="sort"><option value="recent">جدیدترین‌ها</option><option value="salary">بیشترین کف حقوق</option></select></div></div>
 <div id="list">در حال دریافت آگهی‌ها…</div>
 <nav id="pager" aria-label="صفحه‌بندی"></nav>
 <footer><a href="trends.json">داده‌های آماری</a>زمان‌ها به وقت تهران است. فعال بودن فرصت را در سایت اصلی بررسی کنید. <a href="https://github.com/arashrasoulzadeh/irantechjobs">GitHub ↗</a></footer>
 </main>
-<script src="icons.js"></script><script src="app.js?v=4"></script>
+<script src="vendor/jquery.min.js"></script><script src="vendor/select2.min.js"></script><script src="search.js"></script><script src="icons.js"></script><script src="app.js?v=4"></script>
 </body></html>
