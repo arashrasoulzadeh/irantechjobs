@@ -1,4 +1,4 @@
-# jobvision · 375
+# jobvision · 376
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
@@ -47,7 +47,7 @@
 | 2026-12-16 | [کارشناس تست و تضمین کیفیت نرم‌افزار (QA)](./jobvision-1664079/r00002.md) | [ 2 ](./jobvision-1664079/) |
 | 2026-12-16 | [کارشناس هوش مصنوعی](./jobvision-1645952/r00002.md) | [ 2 ](./jobvision-1645952/) |
 | 2026-12-16 | [Senior Machine Learning Engineer (AI Engineer)](./jobvision-1645823/r00002.md) | [ 2 ](./jobvision-1645823/) |
-| 2026-12-16 | [توسعه‌دهنده فرانت‌اند (React)](./jobvision-1663879/r00002.md) | [ 2 ](./jobvision-1663879/) |
+| 2026-12-16 | [توسعه‌دهنده فرانت‌اند (React)](./jobvision-1663879/r00003.md) | [ 3 ](./jobvision-1663879/) |
 | 2026-12-16 | [Senior Data Engineer](./jobvision-1654329/r00002.md) | [ 2 ](./jobvision-1654329/) |
 | 2026-12-16 | [دستیار مدیر محصول (APM)](./jobvision-1663646/r00002.md) | [ 2 ](./jobvision-1663646/) |
 | 2026-12-16 | [Senior Data Scientist](./jobvision-1663588/r00001.md) | [ 1 ](./jobvision-1663588/) |
@@ -87,6 +87,7 @@
 | 2026-12-14 | [مدیر محصول (Product Manager)](./jobvision-1641829/r00002.md) | [ 2 ](./jobvision-1641829/) |
 | 2026-12-14 | [Senior Backend Developer (Node.js)](./jobvision-1659151/r00002.md) | [ 2 ](./jobvision-1659151/) |
 | 2026-12-14 | [DevOps Engineer](./jobvision-1626565/r00002.md) | [ 2 ](./jobvision-1626565/) |
+| 2026-12-14 | [مهندس داده](./jobvision-1626480/r00001.md) | [ 1 ](./jobvision-1626480/) |
 | 2026-12-14 | [مهندس توسعه نرم‌افزار با هوش مصنوعی (AI-Assisted Software Engineer)](./jobvision-1626709/r00002.md) | [ 2 ](./jobvision-1626709/) |
 | 2026-12-14 | [Senior Data Scientist](./jobvision-1499604/r00002.md) | [ 2 ](./jobvision-1499604/) |
 | 2026-12-14 | [توسعه دهنده فول استک (Full Stack Developer)](./jobvision-1658165/r00002.md) | [ 2 ](./jobvision-1658165/) |
