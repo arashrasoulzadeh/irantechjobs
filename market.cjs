@@ -60,6 +60,11 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const popular=[...group(all,j=>j.primary||[])].sort((a,b)=>b[1].length-a[1].length).slice(0,12).map(x=>x[0])
  write('skill-trends.json',JSON.stringify({now,weeks:series.map(([week,counts])=>({week,skills:Object.fromEntries(counts)}))}))
  page('skill-trends/','ترند تاریخی تکنولوژی‌ها','<p>تعداد آگهی‌های اولین‌بار مشاهده‌شده در هر هفته؛ بر اساس آخرین نسخهٔ مهارت‌های آرشیو. هفتهٔ جاری ممکن است ناقص باشد.</p><div class="plot" style="overflow-x:auto"><table><thead><tr><th>مهارت</th>'+series.map(([w])=>'<th dir="ltr">'+w+'</th>').join('')+'</tr></thead><tbody>'+popular.map(s=>'<tr><th>'+esc(s)+'</th>'+series.map(([,m])=>'<td>'+fa(m.get(s)||0)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>')
- page('market/','مرجع بازار کار فناوری','<div class="plots">'+[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها'],['feeds','RSS'],['health','سلامت منابع'],['weekly','گزارش هفتگی'],['charts','نمودارها'],['salaries','تحلیل حقوق'],['skill-trends','ترند تکنولوژی‌ها']].map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
+ const normalize=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const duplicates=group(jobs,j=>j.company&&j.title&&j.location?[JSON.stringify([normalize(j.company),normalize(j.title),normalize(j.location)])]:[])
+ const matches=[...duplicates.values()].filter(rows=>new Set(rows.map(j=>j.source)).size>1)
+ write('possible-duplicates.json',JSON.stringify({now,groups:matches.map(rows=>rows.map(j=>({id:j.id,source:j.source,title:j.title,company:j.company,url:j.url})))}))
+ page('duplicates/','آگهی‌های احتمالاً تکراری','<p>تطابق عنوان، شرکت و شهر در چند منبع. موارد احتمالی هستند و هیچ آگهی به صورت خودکار حذف نمی‌شود.</p>'+ (matches.map(rows=>'<div class="plot"><h2>'+esc(rows[0].title)+' · '+esc(rows[0].company)+'</h2>'+rows.map(j=>'<p><a href="'+esc(base+link(j))+'">'+esc(j.source)+' · '+esc(j.title)+'</a></p>').join('')+'</div>').join('')||'<p>تطابقی پیدا نشد.</p>'))
+ page('market/','مرجع بازار کار فناوری','<div class="plots">'+[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها'],['feeds','RSS'],['health','سلامت منابع'],['weekly','گزارش هفتگی'],['charts','نمودارها'],['salaries','تحلیل حقوق'],['skill-trends','ترند تکنولوژی‌ها'],['duplicates','آگهی‌های احتمالاً تکراری']].map(([k,v])=>'<a class="plot" href="../'+k+'/"><h2>'+v+'</h2></a>').join('')+'</div>')
  return paths
 }
