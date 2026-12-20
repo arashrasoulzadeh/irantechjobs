@@ -5,7 +5,7 @@ const names={jobinja:'جابینجا',jobvision:'جاب‌ویژن',irantalent:'
 const searches={jobinja:'https://jobinja.ir/jobs',jobvision:'https://jobvision.ir/jobs',irantalent:'https://www.irantalent.com/en/jobs',linkedin:'https://www.linkedin.com/jobs/search/?location=Iran'}
 const domains={jobinja:'jobinja.ir',jobvision:'jobvision.ir',irantalent:'irantalent.com',linkedin:'linkedin.com'}
 const num=n=>n.toLocaleString('fa-IR')
-const date=(s,time=false)=>new Date(s).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',month:'long',day:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{})})
+const date=(s,time=false)=>new Date(s).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',year:'numeric',month:'long',day:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{})})
 const norm=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s-]/g,'')
 let jobs=[],active='',only=false,marks=new Set()
 try{marks=new Set(JSON.parse(localStorage.getItem('itj.marks')||'[]'))}catch{}
@@ -19,7 +19,7 @@ function add(parent,tag,txt='',cls=''){
 function link(parent,j,text,cls){
   const a=add(parent,'a',text,cls)
   a.href=j.url
-  a.target='_blank'
+  if(!j.url.startsWith('jobs/'))a.target='_blank'
   a.rel='noopener noreferrer'
   a.dir='auto'
 }
@@ -27,10 +27,12 @@ function render(){
   const q=norm($('q').value),city=$('city').value,source=$('source').value
   $('saved').setAttribute('aria-pressed',only)
   $('total').textContent=num(jobs.filter(j=>marks.has(j.url)).length)
-  $('reset').hidden=!(q||city||source||active||only)
+  const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
+  $('reset').hidden=!(pay||remote||sort!=='recent'||q||city||source||active||only)
   $('reset').style.display=$('reset').hidden?'none':'flex'
   for(const btn of $('roles').children)btn.setAttribute('aria-pressed',btn.value===active)
-  const rows=jobs.filter(j=>(!active||active===j.type)&&(!city||city===j.location)&&(!source||source===j.source)&&(!only||marks.has(j.url))&&norm([j.title,j.company,labels[j.type],j.type].join(' ')).includes(q))
+  const rows=jobs.filter(j=>(!pay||j.salary)&&(!remote||j.remote||j.mode==='ترکیبی')&&(!active||active===j.type)&&(!city||city===j.location)&&(!source||source===j.source)&&(!only||marks.has(j.url))&&norm([j.title,j.company,...(j.skills||[]),labels[j.type],j.type].join(' ')).includes(q))
+  if(sort==='salary')rows.sort((a,b)=>(b.salary?.minToman||0)-(a.salary?.minToman||0))
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
@@ -40,11 +42,16 @@ function render(){
     icon.dir='ltr'
     icon.setAttribute('aria-hidden','true')
     const info=add(row,'div','','info')
-    link(info,j,j.title)
+    const detail={url:'jobs/'+j.id+'/'}
+    link(info,detail,j.title)
     const meta=add(info,'div','','meta')
-    for(const t of [j.company,j.location,j.remote?'دورکاری':'',labels[j.type]])if(t)add(meta,'span',t)
-    add(row,'small',names[j.source]+' · '+date(j.seen))
-    link(row,j,'مشاهده آگهی ↖','open')
+    for(const t of [j.company,j.location,j.mode,j.level,labels[j.type]])if(t)add(meta,'span',t)
+    const tags=add(info,'div','','tags')
+    if(j.salary)add(tags,'span',j.salary.raw,'pay')
+    for(const skill of (j.skills||[]).slice(0,4))add(tags,'span',skill)
+    const sourceInfo=add(row,'small',names[j.source])
+    add(sourceInfo,'time','مشاهده '+date(j.seen)).dateTime=j.seen
+    link(row,detail,'جزئیات ←','open')
     const b=add(row,'button','','mark')
     b.append($('saved').firstElementChild.cloneNode(true))
     b.setAttribute('aria-label','نشان کردن '+j.title)
@@ -63,7 +70,8 @@ async function start(){
     const u=new URL(j.url)
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000
   })
-  $('status').textContent='آخرین بررسی '+date(data.now,true)+'  ·  وضعیت منابع'
+  $('updated').textContent=date(data.now,true)
+  $('updated').dateTime=data.now
   for(const [key,name] of Object.entries(names)){
     const s=data.status[key]
     const line=add($('sources'),'div')
@@ -78,8 +86,17 @@ async function start(){
     b.onclick=()=>{active=key;render()}
   }
   $('saved').onclick=()=>{only=!only;render()}
-  $('q').oninput=$('source').onchange=$('city').onchange=render
-  $('reset').onclick=()=>{active=$('city').value=$('source').value=$('q').value='';only=false;render()}
+  $('pay').onchange=$('remote').onchange=$('sort').onchange=$('q').oninput=$('source').onchange=$('city').onchange=render
+  $('reset').onclick=()=>{$('pay').checked=$('remote').checked=false;$('sort').value='recent';active=$('city').value=$('source').value=$('q').value='';only=false;render()}
   render()
 }
-start().catch(e=>{console.error(e);$('list').textContent='دریافت آگهی‌ها ناموفق بود. صفحه را دوباره بارگذاری کنید.'})
+function countdown(){
+  const now=Date.now(),period=6*3600000,offset=17*60000
+  const next=(Math.floor((now-offset)/period)+1)*period+offset
+  const left=Math.ceil((next-now)/1000)
+  $('timer').textContent=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(n=>num(n).padStart(2,'۰')).join(':')
+  $('timer').title='زمان برنامه‌ریزی‌شده '+date(next,true)
+}
+countdown()
+setInterval(countdown,1000)
+start().catch(e=>{console.error(e);if(!$('list').children.length)$('list').textContent='دریافت آگهی‌ها ناموفق بود. صفحه را دوباره بارگذاری کنید.'})

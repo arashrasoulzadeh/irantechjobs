@@ -1,7 +1,8 @@
 const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
 const {role,extract,parse,sources}=require('./collect.cjs')
-const jobs=require('./seed.json').map(j=>({...j,type:role(j.title),seen:new Date().toISOString()}))
+const {id}=require('./fields.cjs')
+const jobs=require('./seed.json').map(j=>({...j,id:id(j),type:role(j.title),seen:new Date().toISOString()}))
 async function test(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
@@ -19,6 +20,8 @@ async function test(){
       await p.setViewportSize({width,height:820})
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
+    assert.ok((await p.locator('#timer').innerText()).includes(':'))
+    assert.match(await p.locator('article .open').first().getAttribute('href'),/^jobs/)
     await p.locator('#q').fill('React')
     assert.equal(await p.locator('article').count(),1)
     await p.locator('.mark').click()

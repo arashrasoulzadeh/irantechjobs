@@ -1,3 +1,4 @@
+const {fields,id,enrich}=require('./fields.cjs')
 const fs = require('node:fs')
 const {chromium} = require('playwright-core')
 const terms = ['frontend','backend','devops','product manager','QA','React','تست نرم افزار','مدیر محصول']
@@ -35,7 +36,7 @@ function parse(source,row) {
   if(source==='linkedin'&&!/\biran\b/i.test(info)) return
   if(!place&&!/\biran\b|ایران/i.test(info)&&!(/دورکار|remote/i.test(info)&&source==='jobinja')) return
   const company=(row.company||(source==='jobvision'?'':lines.find(x=>!x.includes(title)&&!title.includes(x)&&!x.includes(place||'ایران')))||'').split('|')[0].trim().slice(0,95)
-  return {source,title,company,location:place||'ایران',remote:/دور\s*کار|\bremote\b/i.test(info),url:u.origin+u.pathname,type}
+  return {...fields(title,row.lines,place),source,title,company,location:place||'ایران',remote:/دور\s*کار|\bremote\b/i.test(info),url:u.origin+u.pathname,type}
 }
 // Runs inside the public listing page. Stop climbing at a multi-job container.
 function extract(pattern) {
@@ -113,15 +114,31 @@ function merge(previous,fresh,now){
 async function main(){
   const now=new Date().toISOString()
   let previous=require('./seed.json').map(j=>({...j,type:role(j.title)}))
-  try{previous=JSON.parse(fs.readFileSync('previous.json')).jobs||previous}catch{}
+  if(fs.existsSync('previous.json'))previous=JSON.parse(fs.readFileSync('previous.json')).jobs
+  const prior=new Map(previous.map(j=>[id(j),j]))
   let results=[]
   if(!process.argv.includes('--offline')){
     const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
-    try{results=await Promise.all(Object.keys(sources).map(s=>collect(browser,s,now)))}finally{await browser.close()}
+    try{results=await Promise.all(Object.keys(sources).map(async s=>{
+      const r=await collect(browser,s,now)
+      if(!r.reason && ['jobvision','irantalent'].includes(s))await enrich(browser,r.jobs,prior,now)
+      return r
+    }))}finally{await browser.close()}
   }
   console.log('Roles',JSON.stringify(Object.fromEntries(['front','back','devops','product','qa'].map(t=>[t,results.flatMap(r=>r.jobs).filter(j=>j.type===t).length]))))
   const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length}]))
-  const jobs=merge(previous,results.flatMap(r=>r.jobs),now)
+  const fresh=results.flatMap(r=>r.jobs)
+  for(const j of fresh){
+    const key=id(j),old=prior.get(key)
+    if(old?.detailsAt&&!j.detailsAt)j.skills=[...new Set([...(old.skills||[]),...j.skills])]
+    prior.set(key,{...old,...j,first:old?.first||old?.seen||j.seen})
+  }
+  const all=[...prior.values()].map(j=>({...j,id:id(j),first:j.first||j.seen}))
+  const jobs=all.filter(j=>Date.parse(now)-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.parse(now))).sort((a,b)=>b.first.localeCompare(a.first))
+  console.log('Salary',jobs.filter(j=>j.salary).length,'skills',jobs.filter(j=>j.skills?.length).length)
+  fs.mkdirSync('snapshot',{recursive:true})
+  fs.writeFileSync('snapshot/archive.json',JSON.stringify({now,status,jobs:all},null,1))
+  fs.writeFileSync('snapshot/observations.ndjson',fresh.map(j=>JSON.stringify({...j,id:id(j)})).join('\n')+'\n')
   console.log('Published listings',jobs.length)
   fs.writeFileSync('site/jobs.json',JSON.stringify({now,status,jobs}))
 }

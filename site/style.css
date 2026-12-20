@@ -57,3 +57,35 @@ article{display:grid;grid-template-columns:39px 1fr auto;gap:12px;padding:15px}
 .open{grid-area:2/2/3/4;justify-self:end;padding:6px 10px;font-size:12px}
 }
 #sources a{color:#08776b}
+.timing,.options,.tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timing{font-size:13px;color:#b1d5d6;margin-bottom:12px}
+.timing time{color:white;margin-right:5px}
+#timer{display:inline-block;background:#134f51;color:#9af7d5;letter-spacing:1px;border-radius:6px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.options{margin:18px 0;padding:12px 0;border-bottom:1px solid #dfe7ea;font-size:14px;color:#405665}
+.options label{flex:none;gap:6px;cursor:pointer}
+.options input{width:17px;height:17px;accent-color:#08776b}
+.options select{margin-right:auto;background:none;border:0;width:auto;padding:3px}
+.tags:empty{display:none}
+.tags{margin-top:10px;gap:6px}
+.tags span{font-size:12px;background:#f2f5f8;color:#496072;padding:3px 9px;border-radius:7px;unicode-bidi:isolate}
+.tags .pay{background:#e2f6ec;color:#096540;font-size:13px;font-weight:700}
+small time{display:block;color:#637687;font-size:12px;margin-top:3px}
+.single{display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:start;padding:36px 0}
+.single article,.single aside{display:block;padding:28px;background:white;border-radius:18px;overflow-wrap:anywhere;min-width:0}
+.single h1{font-size:26px;margin:12px 0;text-align:right}
+.single p{color:#486272}
+.single h2{font-size:18px;margin:0 0 12px}
+.single aside a{display:block;padding:14px 0;border-top:1px solid #e6eaed}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+dt{font-size:13px;color:#637687}
+dd{margin:4px 0;text-align:right;font-weight:700}
+.apply{display:block;text-align:center;padding:12px;border-radius:12px;background:#08776b;color:white}
+.apply:hover{background:#07564d;color:white}
+@media(max-width:850px){
+.single{grid-template-columns:1fr}.single article{padding:18px}
+.options label{border:0}.options select{margin-right:0}
+.timing{flex-direction:column;align-items:start;gap:4px;font-size:12px}
+.art{opacity:.35}
+.options{gap:8px;font-size:13px}
+footer{flex-wrap:wrap}
+}

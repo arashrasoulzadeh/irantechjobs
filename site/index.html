@@ -21,16 +21,18 @@
 <path stroke="#acf0dc" stroke-width="2" fill="none" d="M270 50q7 0 11 6q3-6 10-6m-43-15q5 0 8 4q3-4 8-4"/>
 </svg>
 <div class="intro"><h1>فرصت‌های شغلی <em>تک در ایران</em></h1>
+<div class="timing"><span>آخرین به‌روزرسانی <time id="updated">زمان بررسی</time></span><span title="برنامهٔ اجرای گیت‌هاب به وقت تهران، زمان انتشار ممکن است کمی دیرتر باشد">تا اجرای بعدی <b id="timer" dir="ltr">--:--:--</b></span></div>
 <details><summary id="status">وضعیت منابع</summary><div id="sources"></div></details></div>
 <div class="filters">
-<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="جست‌وجوی عنوان شغلی یا شرکت" aria-label="جست‌وجو"></label>
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="جست‌وجوی عنوان، شرکت یا مهارت" aria-label="جست‌وجو"></label>
 <select id="city" aria-label="شهر"><option value="">همهٔ شهرها</option></select>
 <select id="source" aria-label="منبع"><option value="">همه منابع</option></select>
 </div></section>
 <div id="roles"></div>
+<div class="options"><label><input type="checkbox" id="pay"> فقط با حقوق مشخص</label><label><input type="checkbox" id="remote"> امکان دورکاری</label><select aria-label="ترتیب نتایج" id="sort"><option value="recent">تازه‌ترین آگهی‌های یافت‌شده</option><option value="salary">بیشترین کف حقوق</option></select></div>
 <div class="bar"><b id="count" aria-live="polite"></b><button id="reset">پاک کردن فیلترها</button></div>
 <div id="list">در حال دریافت آگهی‌ها…</div>
-<footer>تاریخ‌ها زمان مشاهدهٔ آگهی هستند. فعال بودن فرصت را در سایت اصلی بررسی کنید. <a href="https://github.com/arashrasoulzadeh/irantechjobs">GitHub ↗</a></footer>
+<footer><a href="trends.json">داده‌های آماری</a>زمان‌ها به وقت تهران است. فعال بودن فرصت را در سایت اصلی بررسی کنید. <a href="https://github.com/arashrasoulzadeh/irantechjobs">GitHub ↗</a></footer>
 </main>
 <script src="app.js"></script>
 </body></html>

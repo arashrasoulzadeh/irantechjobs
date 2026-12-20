@@ -12,28 +12,77 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/configure-pages@v5
+        id: pages
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-save playwright-core@1.56.1
       - run: node --test test.cjs
       - run: node smoke.cjs
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: previous.json
           key: jobs-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: jobs-v2-
+      - name: Restore persistent archive when available
+        run: |
+          if git rev-parse --verify --quiet origin/history; then
+            git show origin/history:archive.json > previous.json
+            git show origin/history:trends.json > previous-trends.json
+          fi
       - run: node collect.cjs
-      - run: cp site/jobs.json previous.json
+      - run: node build.cjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snapshot
+          path: snapshot/
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
+  archive:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Switch to data branch
+        run: |
+          if git rev-parse --verify --quiet origin/history; then
+            git switch -c history origin/history
+          else
+            git switch --orphan history
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: snapshot
+          path: incoming
+      - name: Save observations and time series
+        run: |
+          mkdir -p runs
+          mv incoming/archive.json incoming/trends.json .
+          gzip -c incoming/observations.ndjson > "runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.ndjson.gz"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add archive.json trends.json runs
+          git commit -m "Archive observation ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
+          git push origin HEAD:history
   publish:
     needs: collect
     runs-on: ubuntu-latest

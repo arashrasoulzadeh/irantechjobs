@@ -27,3 +27,19 @@ test('use Jobvision slug even when a promoted label appears first',()=>{
 test('remote outside Iran is excluded',()=>{
   assert.equal(parse('irantalent',{url:'https://www.irantalent.com/en/job/devops/123',lines:['DevOps Engineer','Acme','Melbourne','remote']}),undefined)
 })
+const {salary,fields,id}=require('./fields.cjs')
+test('salary handles Persian, English, ranges and missing values',()=>{
+  assert.equal(salary('۴۰ تا ۶۵ میلیون تومان').maxToman,65000000)
+  assert.equal(salary('35 - 45 Million Toman').minToman,35000000)
+  assert.equal(salary('حداقل ۵۰ میلیون تومان').maxToman,null)
+  assert.equal(salary('۴۰۰٬۰۰۰٬۰۰۰ ریال').minToman,40000000)
+  assert.equal(salary('حقوق توافقی'),null)
+  assert.equal(salary('تا ۶۰ میلیون تومان').minToman,null)
+})
+test('metadata and stable permalinks',()=>{
+  const f=fields('Senior React Developer',['تهران ، ونک','امکان دورکاری','۲ روز پیش'],'تهران')
+  assert.equal(f.level,'ارشد')
+  assert.equal(f.district,'ونک')
+  assert.deepEqual(f.skills,['React'])
+  assert.equal(id({source:'jobvision',url:'https://jobvision.ir/jobs/123/title'}),'jobvision-123')
+})
