@@ -7,7 +7,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  function page(path,title,body){
    fs.mkdirSync('dist/'+path,{recursive:true})
    const prefix='../'.repeat(path.split('/').filter(Boolean).length)
-   finish(path+'index.html','<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+head(title,title+' | ایران تک جابز',base+path,{'@type':'CollectionPage',name:title,dateModified:now})+'<link rel="stylesheet" href="'+prefix+'style.css"></head><body><header><nav><a href="'+prefix+'">ایران تک جابز</a><a href="'+prefix+'market/">بازار کار</a></nav></header><main class="dash"><h1>'+esc(title)+'</h1>'+body+'</main></body></html>')
+   finish(path+'index.html','<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+head(title,title+' | ایران تک جابز',base+path,{'@type':'CollectionPage',name:title,dateModified:now})+'<link rel="stylesheet" href="'+prefix+'style.css"></head><body><header><nav><a class="brand" href="'+prefix+'"><img src="'+prefix+'logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a href="'+prefix+'market/">بازار کار</a></nav></header><main class="dash"><h1>'+esc(title)+'</h1>'+body+'</main></body></html>')
    paths.push(path)
  }
  const cards=rows=>rows.map(j=>'<article><div class="info"><a href="'+esc(base+link(j))+'">'+esc(j.title)+'</a><div class="meta">'+esc([j.company,j.location,j.salary?.raw].filter(Boolean).join(' · '))+'</div></div></article>').join('')
