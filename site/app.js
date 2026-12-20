@@ -388,9 +388,10 @@ async function start(){
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
   })
   for(const job of jobs)index.set(job,JobSearch.index(job))
-  const overview=add(document.createDocumentFragment(),'div','','market-kpis home-kpis')
+  const overview=$('home-overview')||add(document.createDocumentFragment(),'div','','market-kpis home-kpis')
+  overview.replaceChildren();overview.removeAttribute('aria-busy')
   for(const [label,value] of [['فرصت فعال',jobs.length],['شرکت فعال',new Set(jobs.map(j=>j.company).filter(Boolean)).size],['حقوق اعلام‌شده',jobs.filter(j=>j.salary?.raw).length],['دورکاری یا ترکیبی',jobs.filter(j=>j.remote||j.mode==='ترکیبی').length]]){const item=add(overview,'div');add(item,'b',num(value));add(item,'span',label)}
-  document.querySelector('.panel').before(overview)
+  if(!overview.isConnected)document.querySelector('.panel').before(overview)
   const companyCounts=new Map()
   for(const j of jobs)if(j.company)companyCounts.set(j.company,(companyCounts.get(j.company)||0)+1)
   topCompanies=new Set([...companyCounts].sort((a,b)=>b[1]-a[1]||collator.compare(a[0],b[0])).slice(0,15).map(([name])=>name))
@@ -406,6 +407,7 @@ async function start(){
     $('source').add(new Option(name,key))
   }
   for(const c of [...new Set(jobs.map(j=>j.location))].sort())$('city').add(new Option(c,c))
+  $('roles').replaceChildren();$('roles').removeAttribute('aria-busy')
   for(const [key,title] of Object.entries({'':'همه فرصت‌ها',...labels})){
     const b=add($('roles'),'button',title)
     add(b,'span','','qty')
@@ -451,7 +453,8 @@ async function start(){
     render()
   }
   render(true)
-  requestAnimationFrame(()=>setTimeout(()=>{if(jq?.fn.select2){for(const key of [...pickerKeys,'sort'])$(key).onchange=null;enhance()}},0))
+  if(jq?.fn.select2){for(const key of [...pickerKeys,'sort'])$(key).onchange=null;enhance()}
+  $('list').removeAttribute('aria-busy');document.body.classList.remove('is-loading')
   if(location.hash==='#results')$('results').scrollIntoView()
 }
 function countdown(){
@@ -464,7 +467,7 @@ function countdown(){
 }
 countdown()
 setInterval(countdown,1000)
-start().catch(e=>{console.error(e);if(!$('list').children.length)$('list').textContent='دریافت آگهی‌ها ناموفق بود. صفحه را دوباره بارگذاری کنید.'})
+start().catch(e=>{console.error(e);document.body.classList.remove('is-loading');$('list').removeAttribute('aria-busy');$('list').textContent='دریافت آگهی‌ها ناموفق بود. صفحه را دوباره بارگذاری کنید.'})
 window.addEventListener('pageshow',e=>{
   if(e.persisted){
     try{marks=new Set(JSON.parse(localStorage.getItem('itj.marks')||'[]'))}catch{}
