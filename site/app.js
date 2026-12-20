@@ -171,6 +171,37 @@ function render(keep=false){
   ranked.sort((a,b)=>(sort==='salary'?(b.j.salary?.minToman||0)-(a.j.salary?.minToman||0):0)||b.score-a.score)
   const rows=ranked.map(entry=>entry.j)
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
+  let summary=$('salary-summary')
+  if(!summary){
+    summary=document.createElement('div')
+    summary.id='salary-summary'
+    summary.className='plot'
+    summary.setAttribute('aria-live','polite')
+    $('results').after(summary)
+  }
+  summary.hidden=!active
+  summary.replaceChildren()
+  if(active){
+    add(summary,'h2','حقوق اعلام‌شده · '+labels[active])
+    const groups=new Map()
+    for(const j of rows){
+      const s=j.salary
+      if(!s)continue
+      const bounds=[s.minToman,s.maxToman].filter(v=>Number.isFinite(v)&&v>0)
+      if(!bounds.length)continue
+      const key=s.period||'نامشخص'
+      if(!groups.has(key))groups.set(key,[])
+      groups.get(key).push(bounds)
+    }
+    const disclosed=[...groups.values()].reduce((n,g)=>n+g.length,0)
+    add(summary,'p',num(disclosed)+' از '+num(rows.length)+' آگهی دارای مبلغ قابل مقایسه')
+    const fmt=v=>(v/1e6).toLocaleString('fa-IR',{maximumFractionDigits:2})
+    for(const [period,group] of groups){
+      const values=group.flat()
+      add(summary,'p',fmt(Math.min(...values))+' تا '+fmt(Math.max(...values))+' میلیون تومان · دوره: '+period+' · '+num(group.length)+' آگهی')
+    }
+    add(summary,'small',disclosed?'بازهٔ مبالغ اعلام‌شده، نه برآورد حقوق بازار؛ سقف‌های نامشخص تخمین زده نشده‌اند.':'مبلغ قابل مقایسه‌ای برای این فیلترها ثبت نشده است.')
+  }
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
   const total=Math.ceil(rows.length/pageSize)
