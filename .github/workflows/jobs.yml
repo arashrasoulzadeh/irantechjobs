@@ -2,7 +2,7 @@ name: Iran Tech Jobs
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 * * * *'
   push:
     branches: [main]
 permissions:
@@ -12,6 +12,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    outputs:
+      collected: ${{ steps.collected.outputs.value }}
     permissions:
       contents: read
       pages: read
@@ -54,14 +56,20 @@ jobs:
           else
             echo new > snapshot-base
           fi
-      - run: node collect.cjs
-      - run: mv snapshot-base snapshot/base
+      - name: Collect only on schedule, manual run, or initial bootstrap
+        if: github.event_name != 'push' || hashFiles('jobs/state.md') == ''
+        run: node collect.cjs
+      - id: collected
+        run: |
+          if test -f snapshot/observations.ndjson; then echo 'value=true' >> "$GITHUB_OUTPUT"; else echo 'value=false' >> "$GITHUB_OUTPUT"; fi
+      - run: mkdir -p snapshot && mv snapshot-base snapshot/base
       - run: node build.cjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - run: node mcp-test.cjs
       - run: node check.cjs --browser
       - uses: actions/upload-artifact@v4
+        if: hashFiles('snapshot/observations.ndjson') != ''
         with:
           name: snapshot
           path: snapshot/
@@ -71,6 +79,7 @@ jobs:
           path: dist
   archive:
     needs: collect
+    if: github.event_name != 'push' || needs.collect.outputs.collected == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -105,7 +114,8 @@ jobs:
           git commit -m "Archive observation ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
           git push origin HEAD:history
   publish:
-    needs: archive
+    needs: [collect, archive]
+    if: always() && needs.collect.result == 'success' && (needs.archive.result == 'success' || needs.archive.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       pages: write
