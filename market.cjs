@@ -18,15 +18,22 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
    return '<div class="plot data-graph"><h2>'+esc(title)+'</h2>'+ (rows.length?rows.map(([name,n])=>'<div class="graph-row"><span dir="auto">'+esc(name)+'</span><b>'+fa(Math.round(n*10)/10)+' '+esc(unit)+'</b><div class="graph-track"><i style="width:'+100*n/max+'%"></i></div></div>').join(''):'<p>داده کافی نیست.</p>')+'</div>'
  }
  const roleGraph=rows=>graph('توزیع حوزه‌های شغلی',[...group(rows,j=>[labels[j.type]])].map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]))
+ const kpis=rows=>'<div class="market-kpis">'+[['فرصت',rows.length],['شرکت',new Set(rows.map(j=>j.company).filter(Boolean)).size],['حقوق اعلام‌شده',rows.filter(j=>j.salary?.raw).length],['دورکاری یا ترکیبی',rows.filter(j=>j.remote||j.mode==='ترکیبی').length]].map(([label,n])=>'<div><b>'+fa(n)+'</b><span>'+label+'</span></div>').join('')+'</div>'
+ const spark=rows=>{
+   const counts=Array(8).fill(0),end=Date.parse(now)
+   for(const j of rows){const age=end-Date.parse(j.first);if(age>=0&&age<56*86400000)counts[7-Math.floor(age/(7*86400000))]++}
+   const max=Math.max(1,...counts)
+   return '<svg class="market-spark" viewBox="0 0 100 30" role="img" aria-label="'+esc('اولین مشاهده در هشت بازه هفت روزه: '+counts.join('، '))+'"><polyline points="'+counts.map((n,i)=>(i*14)+','+(28-26*n/max)).join(' ')+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
+ }
  const sections=[['companies','شرکت‌ها',j=>[j.company]],['cities','شهرها',j=>[j.location]],['skills','تکنولوژی‌ها',j=>j.primary||[]]]
  for(const [key,title,fn] of sections){
    const current=group(jobs,fn),history=group(all,fn)
    const entries=[...current].sort((a,b)=>b[1].length-a[1].length)
    for(const [name,rows] of entries){
      const path=key+'/'+slug(name)+'/'
-     page(path,name,'<p>'+fa(rows.length)+' فرصت فعال · '+fa(history.get(name)?.length||0)+' آگهی در آرشیو</p>'+roleGraph(rows)+cards(rows))
+     page(path,name,'<p>'+fa(rows.length)+' فرصت فعال · '+fa(history.get(name)?.length||0)+' آگهی در آرشیو</p>'+kpis(rows)+roleGraph(rows)+cards(rows))
    }
-   page(key+'/',title,graph('بیشترین فرصت فعال',entries.map(([name,rows])=>[name,rows.length]))+'<div class="plots">'+entries.map(([name,rows])=>'<a class="plot" href="'+slug(name)+'/"><h2>'+esc(name)+'</h2><p>'+fa(rows.length)+' فرصت فعال</p></a>').join('')+'</div>')
+   page(key+'/',title,graph('بیشترین فرصت فعال',entries.map(([name,rows])=>[name,rows.length]))+'<div class="plots">'+entries.map(([name,rows])=>'<a class="plot" href="'+slug(name)+'/"><h2>'+esc(name)+'</h2><p>'+fa(rows.length)+' فرصت فعال</p>'+spark(history.get(name)||[])+'</a>').join('')+'</div>')
  }
  fs.mkdirSync('dist/feeds',{recursive:true})
  for(const [key,title] of Object.entries(labels)){
@@ -140,6 +147,11 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  for(const [key,rows] of reportGroups){const path='reports/'+key+'/';addGraph(path,roleGraph(rows));const x=bodies.get(path);page(path,x.title,x.body)}
  addGraph('health/',graph('آگهی‌های دریافت‌شده در آخرین اجرا',Object.entries(status||{}).map(([k,v])=>[k,Number(v?.count)||0])))
  for(const path of ['health/']){const x=bodies.get(path);if(x)page(path,x.title,x.body)}
+ const previousWeek=all.filter(j=>Date.parse(j.first)>=since-7*86400000&&Date.parse(j.first)<since)
+ const insights=[fa(recent.length)+' آگهی در هفت روز اخیر برای اولین بار مشاهده شده است.']
+ if(previousWeek.length>=10)insights.push('تغییر تعداد اولین مشاهده نسبت به هفت روز قبل: '+fa(Math.round((recent.length-previousWeek.length)*100/previousWeek.length))+'٪؛ پوشش منابع ممکن است تغییر کرده باشد.')
+ const leading=top[0];if(leading)insights.push('پرتکرارترین مهارت اصلی در آگهی‌های تازه: '+leading[0]+' ('+fa(leading[1].length)+' آگهی).')
+ const insightHtml='<div class="plot market-insights"><h2>خلاصه هفت روز اخیر</h2>'+insights.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>'
  const mergeGroups=[
  ['compensation/','حقوق و مسیر شغلی',['salaries/','salary-gap/','career/']],
  ['demand/','مهارت و تقاضا',['skill-opportunity/','skill-trends/','roadmap/']],
@@ -156,8 +168,8 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  ['گزارش‌ها و داده',[['reports','آرشیو گزارش‌ها'],['weekly','هفت روز اخیر'],['data','دانلود داده']]]
  ]
  const navGroup=(title,items)=>'<div class="plot market-group"><h2>'+esc(title)+'</h2>'+items.map(([k,v])=>'<a href="../'+k+'/">'+esc(v)+' <span aria-hidden="true">←</span></a>').join('')+'</div>'
- page('analysis/','تحلیل بازار کار','<div class="plots">'+sectionsUI.map(([title,items])=>navGroup(title,items)).join('')+'</div><p><a href="../analysis.json">JSON تحلیل‌ها</a> · <a href="../reports/index.json">فهرست گزارش‌ها</a></p>')
- page('market/','بازار کار فناوری','<div class="plots">'+[
+ page('analysis/','تحلیل بازار کار',kpis(jobs)+insightHtml+'<div class="plots">'+sectionsUI.map(([title,items])=>navGroup(title,items)).join('')+'</div><p><a href="../analysis.json">JSON تحلیل‌ها</a> · <a href="../reports/index.json">فهرست گزارش‌ها</a></p>')
+ page('market/','بازار کار فناوری',kpis(jobs)+insightHtml+'<div class="plots">'+[
  ['تحلیل و گزارش',[['analysis','تحلیل بازار کار'],['reports','گزارش‌های هفتگی و ماهانه']]],
  ['جست‌وجو در بازار',[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها']]],
  ['داده و منابع',[['data','دانلود داده'],['feeds','RSS'],['health','سلامت منابع'],['duplicates','آگهی‌های احتمالاً تکراری']]]
