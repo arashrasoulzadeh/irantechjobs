@@ -61,7 +61,7 @@ const JobSearch=(()=>{
   function index(j){
     return [
       field(j.title,12),field(j.company,11),field(j.primary?.join(' '),10),
-      field(roles[j.type]||j.type,9),field(j.skills?.join(' '),8),
+      field(roles[j.type]||j.type,9),field(j.skills?.join(' '),8),field([...(j.tags||[]),...(j.benefits||[]),j.industry,j.education,j.requirements].join(' '),5),
       field([j.location,j.district,j.level,j.mode,j.remote?'remote':'',j.contract,j.employment].join(' '),7)
     ]
   }
