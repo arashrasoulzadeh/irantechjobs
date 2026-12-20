@@ -21,7 +21,7 @@ async function test(){
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
     assert.ok((await p.locator('#timer').innerText()).includes(':'))
-    assert.match(await p.locator('article .open').first().getAttribute('href'),/^jobs/)
+    assert.equal(await p.locator('article .open').first().getAttribute('href'),'https://test.invalid/jobs/'+jobs[0].id+'/')
     await p.locator('#q').fill('React')
     assert.equal(await p.locator('article').count(),1)
     await p.locator('.mark').click()

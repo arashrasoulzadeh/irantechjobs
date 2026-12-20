@@ -14,6 +14,8 @@ async function check(){
   assert.ok(fs.readFileSync('dist/data/index.html','utf8').includes('mcp.mjs'))
   assert.ok(fs.statSync('dist/jobs.csv').size>100)
   assert.ok(home.includes('app.js?v='+require('./dist/version.json').version))
+  const download=fs.readFileSync('dist/data/index.html','utf8')
+  assert.ok(download.includes('utm_campaign=github')&&download.includes('آرش رسول‌زاده'))
   const ids=new Set()
   for(const j of history.jobs){
     assert.ok(!ids.has(j.id))
