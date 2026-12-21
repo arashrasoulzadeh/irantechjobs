@@ -435,3 +435,5 @@ body>header>nav{display:flex!important;flex-wrap:nowrap;align-items:center;justi
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
 :focus-visible{outline:2px solid #16877d;outline-offset:3px}
+
+.fact-tag{display:inline-flex;align-items:center;margin:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-decoration:none}.fact-tag:hover,.fact-tag:focus-visible{text-decoration:underline}

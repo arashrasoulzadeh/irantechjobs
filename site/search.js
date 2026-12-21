@@ -117,6 +117,12 @@ const JobSearch=(()=>{
     }
     return {rest:rest.trim(),labels,test:j=>rules.every(fn=>fn(j))}
   }
-  return {index,score,words,matches,normalize,facets,intent}
+  function extraMatches(j,filters){
+    const day=x=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Tehran'}):'unknown'
+    const contract=j.contract||({'full time':'تمام‌وقت','part time':'پاره‌وقت','intern':'کارآموزی','contractor':'قراردادی'}[j.employment?.toLowerCase().replace(/[-_]/g,' ')]||j.employment)
+    const values={salaryStatus:j.salary?.raw?'disclosed':'unknown',mode:j.mode,contract,industry:j.industry,education:j.education,requirements:j.requirements,district:j.district,benefit:j.benefits||[],postedDay:day(j.posted||j.estimatedPosted),expiresDay:day(j.expires),firstDay:day(j.first),seenDay:day(j.seen)}
+    return [...filters].every(([k,v])=>Object.hasOwn(values,k)&&[].concat(values[k]??[]).some(x=>normalize(x)===normalize(v)))
+  }
+  return {index,score,words,matches,normalize,facets,intent,extraMatches}
 })()
 if(typeof module!=='undefined')module.exports=JobSearch

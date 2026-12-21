@@ -36,6 +36,9 @@ const num=n=>n.toLocaleString('fa-IR')
 const date=(s,time=false)=>new Date(s).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',year:'numeric',month:'long',day:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{})})
 const pickerKeys=['company','tech','city','level','floor','source']
 const filters=['q',...pickerKeys,'sort','pay','remote']
+const extraKeys={salaryStatus:'حقوق',mode:'شیوه کار',contract:'همکاری',industry:'صنعت',education:'تحصیلات',requirements:'سابقه',district:'محله',benefit:'مزایا',postedDay:'انتشار',expiresDay:'مهلت',firstDay:'اولین مشاهده',seenDay:'آخرین مشاهده'}
+const extraFilters=new URLSearchParams(location.search)
+for(const k of [...extraFilters.keys()])if(!Object.hasOwn(extraKeys,k))extraFilters.delete(k)
 const jq=window.jQuery
 const index=new Map()
 let searchWorker=null,workerRequest=0,workerScores=null,workerQuery=null
@@ -116,6 +119,7 @@ function enhance(){
 function chips(){
   const target=$('activeFilters')
   target.replaceChildren()
+  for(const [k,v] of extraFilters){const chip=add(target,'button',extraKeys[k]+': '+(k==='salaryStatus'?(v==='unknown'?'اعلام نشده':'اعلام شده'):k.endsWith('Day')&&v!=='unknown'?date(v+'T12:00:00Z'):v)+' ×');chip.onclick=()=>{extraFilters.delete(k);render()}}
   if(!$('refine').hidden)return
   for(const k of [...pickerKeys,'pay','remote']){
     const el=$(k),check=el.type==='checkbox'
@@ -191,10 +195,10 @@ function render(keep=false){
   const pay=$('pay').checked,remote=$('remote').checked,sort=$('sort').value
   const tech=$('tech').value,level=$('level').value,floor=$('floor').value
   chips()
-  const enabled=[company,tech,pay,remote,city,source,level,floor].filter(Boolean).length+Number(mySkills.size>0)
+  const enabled=[company,tech,pay,remote,city,source,level,floor].filter(Boolean).length+Number(mySkills.size>0)+extraFilters.size
   $('applied').textContent=enabled?num(enabled):''
   $('reset').hidden=!(enabled||sort!=='recent'||q||active||only)
-  const params=new URLSearchParams()
+  const params=new URLSearchParams(extraFilters)
   for(const key of filters){
     const el=$(key)
     const value=el.type==='checkbox'?(el.checked?'1':''):el.value
@@ -210,7 +214,7 @@ function render(keep=false){
   const {ranked,counts}=JobSearch.facets(jobs,
     {company,companyGroup:j=>topCompanies.has(j.company)?j.company:otherCompany,tech,city,level,floor,source,role:active,pay,remote,saved:only,marks},
     floors,j=>{
-      if(!intent.test(j))return 0
+      if(!intent.test(j)||!JobSearch.extraMatches(j,extraFilters))return 0
       if(mySkills.size&&!(j.primary||[]).some(s=>mySkills.has(s)))return 0
       for(const command of commands){
         if(command.toLowerCase()==='remote'&&!j.remote&&j.mode!=='ترکیبی')return 0
@@ -480,6 +484,7 @@ async function start(){
   let searchTimer
   $('q').oninput=()=>{clearTimeout(searchTimer);workerRequest++;workerScores=null;searchTimer=setTimeout(()=>backgroundSearch($('q').value.trim()),150)}
   $('reset').onclick=()=>{
+    for(const k of [...extraFilters.keys()])extraFilters.delete(k)
     mySkills.clear();try{localStorage.removeItem('itj.skills')}catch{}
     $('skill-match')?.dispatchEvent(new Event('skills-reset'))
     for(const key of filters){
