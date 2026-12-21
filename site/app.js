@@ -498,7 +498,15 @@ async function start(){
     render()
   }
   render(true)
-  if(jq?.fn.select2){for(const key of [...pickerKeys,'sort'])$(key).onchange=null;enhance()}
+  // Keep native controls usable until the user requests advanced filters.
+  let enhanced=false
+  const enhanceOnDemand=()=>{
+    if(enhanced||!jq?.fn.select2)return
+    enhanced=true
+    for(const key of [...pickerKeys,'sort'])$(key).onchange=null
+    enhance()
+  }
+  $('toggle').addEventListener('click',enhanceOnDemand,{once:true})
   $('list').removeAttribute('aria-busy');document.body.classList.remove('is-loading')
   if(location.hash==='#results')$('results').scrollIntoView()
 }
