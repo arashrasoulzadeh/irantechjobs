@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>`+match)
+    html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><script>try{var t=localStorage.getItem("itj.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>').replace('</body>','<script defer src="'+prefix+'global.js?v='+version+'"></script></body>')
     write(path,html)
   }
   return finish
