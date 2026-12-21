@@ -80,12 +80,15 @@ async function check(){
       await p.waitForSelector('.mark')
       assert.equal(new URL(p.url()).pathname,'/page/2/')
       assert.ok(await p.locator('#list .badge svg').count())
-      await p.waitForSelector('#select2-sort-container')
+      await p.waitForSelector('#sort')
+      assert.equal(await p.locator('#select2-sort-container').count(),0)
       await p.click('#pager [rel=prev]')
       await p.waitForSelector('.mark')
     }
-    await p.waitForSelector('#select2-sort-container')
+    await p.waitForSelector('#sort')
+    assert.equal(await p.locator('#select2-sort-container').count(),0)
     await p.click('#toggle')
+    await p.waitForSelector('#select2-sort-container')
     await p.waitForSelector('#pay')
     assert.equal(await p.locator('.pickers .select2').count(),6)
     for(const width of [320,375,768,1280]){
