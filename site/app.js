@@ -367,7 +367,7 @@ function render(keep=false){
     if(j.company)add(meta,'span',j.company,'job-company')
     for(const t of [j.location,j.mode,j.level,j.contract])if(t)add(meta,'span',t)
     const tags=add(info,'div','','tags')
-    const salary=add(info,'div','','job-salary')
+    const salary=add(tags,'span','','job-salary')
     if(j.salary?.raw)add(salary,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
     else add(salary,'span','حقوق اعلام نشده','salary-unknown')
     add(tags,'span',labels[j.type]||j.type,'mini-badge context-badge')

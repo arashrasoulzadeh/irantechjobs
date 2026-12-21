@@ -1,0 +1,26 @@
+name: UI premerge checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['ui/**']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.56.1 jquery@3.7.1 select2@4.1.0-rc.0 vazirmatn@33.0.3
+      - run: node vendor.cjs
+      - run: node --test test.cjs
+      - run: node smoke.cjs
+      - run: |
+          git fetch origin history
+          git archive origin/history jobs | tar -x
+      - run: node build.cjs
+      - run: node check.cjs --browser
+      - run: node ui-regression.cjs
