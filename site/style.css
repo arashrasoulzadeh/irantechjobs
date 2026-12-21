@@ -514,3 +514,27 @@ html[data-theme=dark] .badge:has(.job-single-logo){background:#e8edf3;box-shadow
 :is(html[data-theme=dark],html[data-theme=system-dark]) .jobs-results #list .job-card-v2 .info>a{color:var(--dark-text,#dcebf2)}
 :is(html[data-theme=dark],html[data-theme=system-dark]) .jobs-results #list .job-card-v2 .tags .context-badge{background:#293b49;color:#dcebf2}
 @media(max-width:720px){.jobs-results #list .job-card-v2{grid-template-columns:36px minmax(0,1fr) 32px;padding:12px;gap:8px}.jobs-results #list .job-card-v2>.info{grid-row:1}.jobs-results #list .job-card-v2 .info>a{font-size:15px}.search-sidebar #roles{display:flex;flex-wrap:wrap}.search-sidebar #roles button{width:auto}}
+
+/* One document scroll; compact RTL cards with a dedicated footer row. */
+.jobs-workspace>.search-sidebar{position:relative;top:auto;max-height:none;overflow:visible;overscroll-behavior:auto;margin:0;padding:16px;align-self:start;box-shadow:none}
+.jobs-results #list .job-card-v2{grid-template-columns:48px minmax(0,1fr) 38px;grid-template-rows:auto auto;gap:8px 12px;padding:14px;margin-bottom:10px}
+.jobs-results #list .job-card-v2>.badge{grid-column:1;grid-row:1}
+.jobs-results #list .job-card-v2>.info{grid-column:2;grid-row:1;min-width:0}
+.jobs-results #list .job-card-v2 .info>a{text-align:right;line-height:1.5}
+.jobs-results #list .job-card-v2>.mark{grid-column:3;grid-row:1}
+.jobs-results #list .job-card-v2>.open{grid-column:2/4;grid-row:2;justify-self:end;align-self:center;font-size:12px;padding:7px 12px}
+.jobs-results #list .job-card-v2>.open:after{content:none}
+.jobs-results #list .job-card-v2>small{grid-column:1/3;grid-row:2;justify-self:start;align-self:center;text-align:right;display:flex;flex-wrap:wrap;gap:4px 8px;max-width:calc(100% - 135px);font-size:11px}
+.jobs-results #list .job-card-v2>small time{display:inline}
+.jobs-results #list .job-card-v2 .meta{margin:4px 0}
+.jobs-results #list .job-card-v2 .tags{margin:4px 0}
+.jobs-results #list .job-card-v2 .job-salary{margin:4px 0}
+.jobs-results #list .job-card-v2 .job-quality{margin-top:3px}
+.search-sidebar #roles button:first-child{min-height:40px;padding:8px;display:flex;align-items:center;justify-content:space-between}
+@media(max-width:720px){
+.jobs-workspace>.search-sidebar{padding:12px}
+.jobs-results #list .job-card-v2{grid-template-columns:36px minmax(0,1fr) 32px;padding:12px;gap:8px}
+.jobs-results #list .job-card-v2>.open{grid-column:3;grid-row:2;font-size:0;padding:7px}
+.jobs-results #list .job-card-v2>.open:after{content:'←';font-size:15px}
+.jobs-results #list .job-card-v2>small{max-width:none;grid-column:1/3}
+}
