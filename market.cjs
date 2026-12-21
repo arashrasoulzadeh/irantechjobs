@@ -181,6 +181,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
    for(const k of items){const x=bodies.get(k);page(k,x.title,'<p><a href="../'+path+'#'+k.slice(0,-1)+'">مشاهده تحلیل در داشبورد یکپارچه ←</a></p>'+x.body)}
  }
  const intel=require('./intelligence.cjs').intelligence(jobs,all,now)
+ fs.mkdirSync('dist/intelligence',{recursive:true})
  write('intelligence/data.json',JSON.stringify(intel))
  page('intelligence/','هوش بازار کار','<p>بر اساس اولین مشاهده و نسخه فعلی آرشیو؛ تغییر پوشش منابع بر نتایج اثر دارد. <a href="data.json">داده JSON</a></p><h2>هوش استخدام شرکت‌ها</h2>'+table(['شرکت','فعال','تازه در ۷ روز','آرشیو','دارای تغییر'],intel.companies.slice(0,30).map(x=>[x.name,fa(x.active),fa(x.recent),fa(x.archived),fa(x.revised)]))+'<h2>رادار تغییر تقاضا</h2><p>مقایسه دو بازه هفت روزه؛ حداقل ۵ نمونه قبلی و ۲۰ آگهی کل در هر بازه. تغییر تعداد، نه پیش‌بینی.</p>'+table(['مهارت','قبلی','فعلی','تغییر درصد'],intel.radar.slice(0,30).map(x=>[x.skill,fa(x.before),fa(x.current),fa(x.change)]))+'<h2>مقایسه حقوق مشابه</h2><p>میانه حد پایین حقوق اعلام‌شده به تومان، حداقل ۵ نمونه در گروه همسان تخصص، شهر، سطح و دوره پرداخت.</p>'+table(['تخصص / شهر / سطح / دوره','نمونه','میانه تومان'],intel.salary.map(x=>[x.group.join(' / '),fa(x.n),fa(x.median)])))
  const sectionsUI=[
