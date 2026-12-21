@@ -52,7 +52,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const knownPeriod=j=>!!j.salary?.period&&!/^(unknown|unspecified|نامشخص|none)$/i.test(String(j.salary.period).trim())
  const salaryRows=[]
  for(const [dimension,fn] of [['حوزه',j=>labels[j.type]],['سطح',j=>j.level],['شهر',j=>j.location]]){
-   const groups=group(jobs,j=>knownPeriod(j)&&Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0&&fn(j)?[JSON.stringify([fn(j),j.salary.period])]:[])
+   const groups=group(jobs,j=>Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0&&fn(j)?[JSON.stringify([fn(j),knownPeriod(j)?j.salary.period:''])]:[])
    for(const [key,rows] of groups){
      const [name,period]=JSON.parse(key)
      const values=rows.map(j=>j.salary.minToman)
@@ -61,7 +61,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  }
  const money=n=>(n/1e6).toLocaleString('fa-IR',{maximumFractionDigits:2})
  write('salary-stats.json',JSON.stringify({now,metric:'disclosed salary lower bounds',groups:salaryRows}))
- page('salaries/','تحلیل حقوق','<p>میانه و بازهٔ کف حقوق اعلام‌شده، به میلیون تومان. دوره‌های پرداخت جدا هستند؛ آگهی‌های بدون دوره پرداخت از تحلیل حذف شده‌اند؛ میانه گروه‌های کمتر از سه نمونه نمایش داده نمی‌شود.</p>'+['حوزه','سطح','شهر'].map(d=>'<div class="plot"><h2>'+d+'</h2><div style="overflow-x:auto"><table><thead><tr><th>گروه</th><th>دوره</th><th>تعداد</th><th>کمینه</th><th>میانه</th><th>بیشینه</th></tr></thead><tbody>'+salaryRows.filter(x=>x.dimension===d).sort((a,b)=>b.n-a.n).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.period)+'</td><td>'+fa(x.n)+'</td><td>'+money(x.min)+'</td><td>'+(x.n<3?'نمونه ناکافی':money(x.median))+'</td><td>'+money(x.max)+'</td></tr>').join('')+'</tbody></table></div></div>').join(''))
+ page('salaries/','تحلیل حقوق','<p>میانه و بازهٔ کف حقوق اعلام‌شده، به میلیون تومان. دوره‌های پرداخت جدا هستند؛ دوره خالی یعنی دوره پرداخت اعلام نشده و این نمونه‌ها جداگانه محاسبه شده‌اند؛ میانه گروه‌های کمتر از سه نمونه نمایش داده نمی‌شود.</p>'+['حوزه','سطح','شهر'].map(d=>'<div class="plot"><h2>'+d+'</h2><div style="overflow-x:auto"><table><thead><tr><th>گروه</th><th>دوره</th><th>تعداد</th><th>کمینه</th><th>میانه</th><th>بیشینه</th></tr></thead><tbody>'+salaryRows.filter(x=>x.dimension===d).sort((a,b)=>b.n-a.n).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.period||'—')+'</td><td>'+fa(x.n)+'</td><td>'+money(x.min)+'</td><td>'+(x.n<3?'نمونه ناکافی':money(x.median))+'</td><td>'+money(x.max)+'</td></tr>').join('')+'</tbody></table></div></div>').join(''))
  const weeks=new Map()
  for(const j of all){
    const t=Date.parse(j.first)
@@ -114,12 +114,12 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  page('lifetime/','مدت مشاهده آگهی‌ها','<p>فاصله اولین و آخرین مشاهده برای آگهی‌های غیرفعال که دست‌کم هفت روز مشاهده نشده‌اند؛ نه زمان واقعی بسته شدن یا استخدام.</p>'+table(['حوزه','نمونه','میانه روز'],lifetime.map(x=>[x.name,fa(x.n),x.medianDays===null?'—':fa(Math.round(x.medianDays*10)/10)])))
  const gaps=[]
  for(const [dimension,fn] of [['سطح',j=>[j.level]],['شهر',j=>[j.location]],['مهارت',j=>j.primary||[]],['شیوه کار',j=>[j.mode]]]){
-   const buckets=group(jobs,j=>knownPeriod(j)&&Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0?fn(j).filter(Boolean).map(v=>JSON.stringify([j.type,j.salary.period,v])):[])
+   const buckets=group(jobs,j=>Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0?fn(j).filter(Boolean).map(v=>JSON.stringify([j.type,knownPeriod(j)?j.salary.period:'',v])):[])
    for(const [key,rows] of buckets){const [role,period,value]=JSON.parse(key);gaps.push({dimension,role,period,value,n:rows.length,medianToman:rows.length>=3?median(rows.map(j=>j.salary.minToman)):null})}
  }
  gaps.sort((a,b)=>a.dimension.localeCompare(b.dimension)||a.role.localeCompare(b.role)||a.period.localeCompare(b.period)||b.medianToman-a.medianToman)
- page('salary-gap/','مقایسه شکاف حقوقی','<p>میانه کف حقوق به میلیون تومان؛ گروه‌های کم‌نمونه نمایش داده می‌شوند ولی میانه آن‌ها گزارش نمی‌شود. مقایسه فقط در حوزه و دوره پرداخت یکسان معتبر است.</p>'+table(['معیار','حوزه','دوره','گروه','نمونه','میانه'],gaps.map(x=>[x.dimension,labels[x.role],x.period,x.value,fa(x.n),x.medianToman===null?'نمونه ناکافی':money(x.medianToman)])))
- const datasets={schemaVersion:1,generatedAt:now,skillCombinations:combinations,listingObservationDuration:lifetime,salaryGroups:gaps,methodology:{salary:'Disclosed lower bounds in tomans, grouped by pay period; median requires minimum 3 observations; unknown periods excluded.',duration:'First to last observation, inactive listings unseen for at least 7 days.',skills:'Co-occurrence of extracted primary skills in active listings.'}}
+ page('salary-gap/','مقایسه شکاف حقوقی','<p>میانه کف حقوق به میلیون تومان؛ گروه‌های کم‌نمونه نمایش داده می‌شوند ولی میانه آن‌ها گزارش نمی‌شود. مقایسه فقط در حوزه و دوره پرداخت یکسان معتبر است.</p>'+table(['معیار','حوزه','دوره','گروه','نمونه','میانه'],gaps.map(x=>[x.dimension,labels[x.role],x.period||'—',x.value,fa(x.n),x.medianToman===null?'نمونه ناکافی':money(x.medianToman)])))
+ const datasets={schemaVersion:1,generatedAt:now,skillCombinations:combinations,listingObservationDuration:lifetime,salaryGroups:gaps,methodology:{salary:'Disclosed lower bounds in tomans, grouped by pay period; median requires minimum 3 observations; unknown periods grouped separately, not assumed monthly.',duration:'First to last observation, inactive listings unseen for at least 7 days.',skills:'Co-occurrence of extracted primary skills in active listings.'}}
  write('analysis.json',JSON.stringify(datasets,null,2))
  const reportLinks=[]
  const reportGroups=new Map()
@@ -127,10 +127,10 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const counts=(rows,fn)=>[...group(rows,fn)].map(([name,items])=>({name,count:items.length})).sort((a,b)=>b.count-a.count)
  for(const [key,rows] of [...reportGroups].sort((a,b)=>b[0].localeCompare(a[0]))){
    const path='reports/'+key+'/',weekly=key.startsWith('weekly/'),date=key.split('/')[1],start=Date.parse(date+(weekly?'':'-01')),stop=weekly?start+weekMs:Date.UTC(new Date(start).getUTCFullYear(),new Date(start).getUTCMonth()+1,1)
-   const salary=Object.entries(labels).flatMap(([role,name])=>[...group(rows.filter(j=>j.type===role&&knownPeriod(j)&&Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0),j=>[j.salary.period])].map(([period,items])=>({role,name,period,n:items.length,medianToman:items.length>=3?median(items.map(j=>j.salary.minToman)):null})))
+   const salary=Object.entries(labels).flatMap(([role,name])=>[...group(rows.filter(j=>j.type===role&&Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0),j=>[knownPeriod(j)?j.salary.period:'\u00a0'])].map(([period,items])=>({role,name,period,n:items.length,medianToman:items.length>=3?median(items.map(j=>j.salary.minToman)):null})))
    const report={schemaVersion:1,generatedAt:now,periodStart:new Date(start).toISOString(),periodEndExclusive:new Date(stop).toISOString(),partial:end<stop,count:rows.length,roles:counts(rows,j=>[labels[j.type]]),skills:counts(rows,j=>j.primary||[]),companies:counts(rows,j=>[j.company]),remoteOrHybrid:rows.filter(j=>j.remote||j.mode==='ترکیبی').length,junior:rows.filter(j=>/junior|جونیور|مبتدی/i.test(j.level||'')).length,salary,methodology:'Grouped by first observation UTC; latest archived listing fields, not frozen historical snapshots. Source coverage varies.'}
    const title=(weekly?'گزارش هفتگی ':'گزارش ماهانه ')+date
-   page(path,title,'<p>'+fa(rows.length)+' آگهی اولین‌بار مشاهده‌شده · '+(report.partial?'بازه هنوز کامل نیست':'بازه پایان یافته')+'</p><p>بر اساس آخرین نسخه آرشیو؛ پوشش منابع متغیر است.</p><p><a href="report.json">JSON</a> · <a href="report.md">Markdown</a></p>'+[['حوزه‌ها',report.roles],['مهارت‌ها',report.skills],['شرکت‌ها',report.companies]].map(([label,items])=>'<h2>'+label+'</h2>'+table(['عنوان','تعداد'],items.slice(0,20).map(x=>[x.name,fa(x.count)]))).join('')+'<p>دورکاری یا ترکیبی: '+fa(report.remoteOrHybrid)+' · جونیور: '+fa(report.junior)+'</p>'+table(['حوزه','دوره حقوق','نمونه','میانه میلیون تومان'],salary.map(x=>[x.name,x.period,fa(x.n),x.medianToman===null?'—':money(x.medianToman)])))
+   page(path,title,'<p>'+fa(rows.length)+' آگهی اولین‌بار مشاهده‌شده · '+(report.partial?'بازه هنوز کامل نیست':'بازه پایان یافته')+'</p><p>بر اساس آخرین نسخه آرشیو؛ پوشش منابع متغیر است.</p><p><a href="report.json">JSON</a> · <a href="report.md">Markdown</a></p>'+[['حوزه‌ها',report.roles],['مهارت‌ها',report.skills],['شرکت‌ها',report.companies]].map(([label,items])=>'<h2>'+label+'</h2>'+table(['عنوان','تعداد'],items.slice(0,20).map(x=>[x.name,fa(x.count)]))).join('')+'<p>دورکاری یا ترکیبی: '+fa(report.remoteOrHybrid)+' · جونیور: '+fa(report.junior)+'</p>'+table(['حوزه','دوره حقوق','نمونه','میانه میلیون تومان'],salary.map(x=>[x.name,x.period.trim()||'—',fa(x.n),x.medianToman===null?'—':money(x.medianToman)])))
    write(path+'report.json',JSON.stringify(report,null,2))
    write(path+'report.md','# '+title+'\n\n'+report.methodology+'\n\n```json\n'+JSON.stringify(report,null,2)+'\n```\n')
    reportLinks.push({path,title,count:rows.length,partial:report.partial})
