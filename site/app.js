@@ -120,7 +120,6 @@ function chips(){
   const target=$('activeFilters')
   target.replaceChildren()
   for(const [k,v] of extraFilters){const chip=add(target,'button',extraKeys[k]+': '+(k==='salaryStatus'?(v==='unknown'?'اعلام نشده':'اعلام شده'):k.endsWith('Day')&&v!=='unknown'?date(v+'T12:00:00Z'):v)+' ×');chip.onclick=()=>{extraFilters.delete(k);render()}}
-  if(!$('refine').hidden)return
   for(const k of [...pickerKeys,'pay','remote']){
     const el=$(k),check=el.type==='checkbox'
     if(check?!el.checked:!el.value)continue
@@ -365,11 +364,14 @@ function render(keep=false){
     const detail={url:'jobs/'+j.id+'/'}
     link(info,detail,j.title)
     const meta=add(info,'div','','meta')
-    for(const t of [j.company,j.location])if(t)add(meta,'span',t)
+    if(j.company)add(meta,'span',j.company,'job-company')
+    for(const t of [j.location,j.mode,j.level,j.contract])if(t)add(meta,'span',t)
     const tags=add(info,'div','','tags')
-    if(j.salary?.raw)add(tags,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
-    for(const t of [j.mode,j.level,labels[j.type]])if(t)add(tags,'span',t,'mini-badge context-badge')
-    for(const skill of (j.primary||[]).slice(0,3))add(tags,'span',skill,'mini-badge tech-badge')
+    const salary=add(info,'div','','job-salary')
+    if(j.salary?.raw)add(salary,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
+    else add(salary,'span','حقوق اعلام نشده','salary-unknown')
+    add(tags,'span',labels[j.type]||j.type,'mini-badge context-badge')
+    for(const skill of (j.primary||[]).slice(0,4))add(tags,'span',skill,'mini-badge tech-badge')
     const required=[...new Set(j.primary||[])]
     if(mySkills.size&&required.length){
       const matched=required.filter(s=>mySkills.has(s)),missing=required.filter(s=>!mySkills.has(s))
@@ -411,7 +413,7 @@ function render(keep=false){
     status.onchange=()=>{if(status.value)applications[j.id]=status.value;else delete applications[j.id];try{localStorage.setItem('itj.applications',JSON.stringify(applications))}catch{}}
     const sourceInfo=add(row,'small',names[j.source])
     add(sourceInfo,'time',j.posted?'انتشار '+date(j.posted):j.estimatedPosted?'انتشار تقریبی '+date(j.estimatedPosted):'مشاهده '+date(j.seen)).dateTime=j.posted||j.estimatedPosted||j.seen
-    link(row,detail,'صفحهٔ شغل ←','open')
+    link(row,detail,'مشاهده جزئیات ←','open')
     const b=add(row,'button','','mark')
     b.append($('saved').firstElementChild.cloneNode(true))
     b.setAttribute('aria-label','نشان کردن '+j.title)
@@ -491,7 +493,7 @@ async function start(){
     chips()
     $('toggle').setAttribute('aria-expanded',show)
   }
-  expand(false)
+  expand(matchMedia('(min-width: 1000px)').matches)
   // Render native controls first; enhance after the initial paint.
   $('toggle').onclick=()=>expand($('refine').hidden)
   for(const key of [...pickerKeys,'sort'])$(key).onchange=render
@@ -524,6 +526,7 @@ async function start(){
   }
   if(jq?.fn.select2){$('sort').onchange=null;enhance(['sort'])}
   $('toggle').addEventListener('click',enhanceOnDemand,{once:true})
+  if(!$('refine').hidden)requestAnimationFrame(enhanceOnDemand)
   $('list').removeAttribute('aria-busy');document.body.classList.remove('is-loading')
   if(location.hash==='#results')$('results').scrollIntoView()
 }

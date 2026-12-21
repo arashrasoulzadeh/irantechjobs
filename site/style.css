@@ -450,3 +450,50 @@ button.update-notice:focus-visible{outline:2px solid #fff;outline-offset:2px;box
 .badge:has(.job-single-logo),html[data-theme=dark] .badge:has(.job-single-logo){background:#f8fafc;color:#334155;box-shadow:inset 0 0 0 1px #dce3eb}
 html[data-theme=dark] .badge:has(.job-single-logo){background:#e8edf3;box-shadow:inset 0 0 0 1px #bfcbd8}
 .badge .job-single-logo .job-symbol,html[data-theme=dark] .badge .job-single-logo .job-symbol{color:#475569}
+
+/* Search workspace and job cards — shared responsive layout. */
+.jobs-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.jobs-results{min-width:0}
+.search-sidebar{min-width:0;margin:0}
+.filter-heading{font-size:17px;margin:0 0 14px;font-weight:800}
+.search-sidebar #activeFilters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.search-sidebar #activeFilters:empty{display:none}
+.search-sidebar #activeFilters button{font-size:11px;border-radius:20px;padding:5px 9px}
+#list .job-card-v2{border:1px solid #dce5e9;border-radius:16px;padding:18px;gap:10px 14px;box-shadow:0 2px 6px #173a4b08;margin-bottom:12px}
+#list .job-card-v2 .info>a{font-size:18px;line-height:1.55}
+#list .job-card-v2 .meta{flex-wrap:wrap;gap:5px 12px;margin:6px 0;color:#526675}
+#list .job-card-v2 .job-company{font-weight:750;color:#183b42}
+#list .job-card-v2 .job-salary{margin:8px 0}
+#list .job-card-v2 .job-salary .pay{display:inline-block;background:#def5e9;color:#17634c;border-radius:9px;padding:5px 10px;font-size:13px;font-weight:750}
+.salary-unknown{font-size:12px;color:#64748b}
+#list .job-card-v2 .tags .tech-badge{background:#edf3f7;border:0;border-radius:20px;padding:4px 10px;color:#294657}
+#list .job-card-v2>.open{background:#08776b;color:white;border:1px solid #08776b;border-radius:9px;padding:9px 12px}
+#list .job-card-v2>.open:hover{background:#06665c;color:white}
+#list .job-card-v2>.mark{border-radius:9px}
+#list .job-card-v2 .job-quality{font-size:11px}
+@media(min-width:1000px){
+.jobs-workspace{grid-template-columns: minmax(250px,290px) minmax(0,1fr);gap:20px}
+.search-sidebar{position:sticky;top:88px;max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain;padding:16px;box-sizing:border-box}
+.search-sidebar .searchline{display:flex;flex-wrap:wrap;gap:8px}
+.search-sidebar .searchline label{flex:1 1 100%;min-width:0}
+.search-sidebar #toggle{width:100%;justify-content:center}
+.search-sidebar #roles{display:flex;flex-wrap:wrap;overflow:visible;gap:5px}
+.search-sidebar #roles button{font-size:11px;padding:6px 8px}
+.search-sidebar .pickers{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.search-sidebar .pickers>div{min-width:0}
+.search-sidebar .pickers select,.search-sidebar .select2-container{width:100%!important}
+.search-sidebar .checks{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.jobs-results .bar{flex-wrap:wrap}
+}
+@media(max-width:720px){
+#list .job-card-v2{padding:12px;gap:8px}
+#list .job-card-v2 .info>a{font-size:15px}
+#list .job-card-v2>.open{font-size:0;padding:7px}
+#list .job-card-v2 .job-salary .pay{font-size:12px}
+.filter-heading{font-size:15px}
+}
+:is(html[data-theme=dark],html[data-theme=system-dark]) #list .job-card-v2{border-color:var(--dark-line,#344552)}
+:is(html[data-theme=dark],html[data-theme=system-dark]) #list .job-card-v2 :is(.meta,.job-company,.salary-unknown){color:var(--dark-text,#d8e5eb)}
+:is(html[data-theme=dark],html[data-theme=system-dark]) #list .job-card-v2 .tags .tech-badge{background:#293b49;color:#dcebf2}
+:is(html[data-theme=dark],html[data-theme=system-dark]) #list .job-card-v2 .job-salary .pay{background:#193f37;color:#a6e8cd}
+:is(html[data-theme=dark],html[data-theme=system-dark]) #list .job-card-v2>.open{background:#08776b;color:white}
