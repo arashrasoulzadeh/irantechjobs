@@ -334,6 +334,11 @@ function render(keep=false){
     clear.onclick=()=>{try{localStorage.removeItem('itj.feed');refresh();$('tool-status').textContent='فید حذف شد'}catch{}}
     refresh()
   }
+  if(!tools.querySelector('.export-group')){
+    const groups=[['دانلود نتایج',['export-jobs','export-snapshot','export-rss']],['فیلترهای ذخیره‌شده',['save-filter','restore-filter']],['فید شخصی',['personal-feed','open-feed','clear-feed']],['مقایسه',['compare-jobs']]]
+    for(const [label,ids] of groups){const group=add(tools,'div','','export-group');add(group,'div',label,'export-group-label');const actions=add(group,'div','','export-actions');for(const id of ids){const el=$(id);if(el)actions.append(el)}}
+    tools.append($('tool-status'))
+  }
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
   const total=Math.ceil(rows.length/pageSize)
