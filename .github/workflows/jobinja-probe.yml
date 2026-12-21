@@ -6,15 +6,17 @@ on:
         description: Use an approved self-hosted Jobinja runner
         type: boolean
         default: false
+  schedule:
+    - cron: '43 6 * * *'
   push:
     branches: [main]
-    paths: ['collect.cjs','jobinja-probe.cjs','.github/workflows/jobinja-probe.yml']
+    paths: ['collect.cjs','jobinja-feed.cjs','jobinja-probe.cjs','.github/workflows/jobinja-probe.yml']
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ${{ inputs.authorized_runner && 'jobinja-authorized' || 'ubuntu-latest' }}
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,3 +24,11 @@ jobs:
           node-version: 22
       - run: npm install --no-save playwright-core@1.56.1
       - run: node jobinja-probe.cjs
+        env:
+          JOBINJA_APPROVED_FEED_URL: ${{ secrets.JOBINJA_APPROVED_FEED_URL }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jobinja-probe-report
+          path: jobinja-probe-report.json
+          if-no-files-found: warn
