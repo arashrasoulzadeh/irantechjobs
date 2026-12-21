@@ -1,4 +1,4 @@
-# jobvision · 504
+# jobvision · 505
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
@@ -391,6 +391,7 @@
 | 2026-11-17 | [برنامه نویس Back-End (Node.js)](./jobvision-1616997/r00002.md) | [ 2 ](./jobvision-1616997/) |
 | 2026-11-17 | [کارشناس ارشد BI (هوش تجاری)](./jobvision-1587232/r00002.md) | [ 2 ](./jobvision-1587232/) |
 | 2026-11-17 | [برنامه نویس ارشد Back-End (Node.js)](./jobvision-1615931/r00002.md) | [ 2 ](./jobvision-1615931/) |
+| حدود 2026-11-17 | [Product Manager](./jobvision-1587291/r00001.md) | [ 1 ](./jobvision-1587291/) |
 | 2026-11-16 | [Python Backend Developer (Django)](./jobvision-1615290/r00001.md) | [ 1 ](./jobvision-1615290/) |
 | 2026-11-16 | [Senior QA Engineer (Manual, API & Backend Testing)](./jobvision-1586040/r00001.md) | [ 1 ](./jobvision-1586040/) |
 | 2026-11-16 | [DevOps Engineer](./jobvision-1615250/r00002.md) | [ 2 ](./jobvision-1615250/) |
