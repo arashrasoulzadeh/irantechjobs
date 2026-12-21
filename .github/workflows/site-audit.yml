@@ -27,6 +27,21 @@ jobs:
             if [ "$page" != home ]; then suffix="$page/"; fi
             npx lighthouse "https://meetarash.ir/irantechjobs/$suffix" --chrome-flags="--headless --no-sandbox" --output=json --output-path="reports/$page.json" --only-categories=performance,accessibility,best-practices,seo
           done
+      - name: Summarize measured scores and failed audits
+        if: always()
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs')
+          const lines=['## Lighthouse results','| Page | Performance | Accessibility | Best practices | SEO |','|---|---:|---:|---:|---:|']
+          const details=[]
+          for(const file of fs.readdirSync('reports').filter(x=>x.endsWith('.json'))){
+            const r=JSON.parse(fs.readFileSync('reports/'+file))
+            lines.push('| '+file+' | '+['performance','accessibility','best-practices','seo'].map(k=>Math.round((r.categories?.[k]?.score??0)*100)).join(' | ')+' |')
+            details.push('### '+file,...Object.values(r.audits||{}).filter(a=>typeof a.score==='number'&&a.score<0.9&&a.scoreDisplayMode!=='informative').map(a=>'- '+a.id+': '+a.title+' ('+(a.displayValue||a.score)+')'))
+          }
+          const summary=[...lines,...details].join('\n')
+          console.log(summary);fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n')
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
