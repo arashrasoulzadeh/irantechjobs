@@ -413,7 +413,8 @@ function render(keep=false){
     status.onchange=()=>{if(status.value)applications[j.id]=status.value;else delete applications[j.id];try{localStorage.setItem('itj.applications',JSON.stringify(applications))}catch{}}
     const sourceInfo=add(row,'small',names[j.source])
     add(sourceInfo,'time',j.posted?'انتشار '+date(j.posted):j.estimatedPosted?'انتشار تقریبی '+date(j.estimatedPosted):'مشاهده '+date(j.seen)).dateTime=j.posted||j.estimatedPosted||j.seen
-    link(row,detail,'مشاهده جزئیات ←','open').setAttribute('aria-label','مشاهده جزئیات '+j.title)
+    link(row,detail,'مشاهده جزئیات ←','open')
+    row.querySelector('.open').setAttribute('aria-label','مشاهده جزئیات '+j.title)
     const b=add(row,'button','','mark')
     b.append($('saved').firstElementChild.cloneNode(true))
     b.setAttribute('aria-label','نشان کردن '+j.title)
