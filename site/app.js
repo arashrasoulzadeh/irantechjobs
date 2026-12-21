@@ -353,7 +353,7 @@ function render(keep=false){
     const row=add($('list'),'article','','job-card-v2')
     row.onclick=e=>{if(!e.target.closest('button,a,select,details,summary')&&!getSelection().toString())row.querySelector('.open').click()}
     const icon=add(row,'div','','badge '+j.type)
-    icon.innerHTML=jobIcon(j.type)
+    icon.innerHTML=jobIcon(j)
     icon.dir='ltr'
     icon.setAttribute('aria-hidden','true')
     const info=add(row,'div','','info')
