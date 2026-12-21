@@ -87,9 +87,9 @@ function showCounts(counts){
   }
   $('total').textContent=counts.saved.get(true)?num(counts.saved.get(true)):''
 }
-function enhance(){
+function enhance(keys){
   if(!jq?.fn.select2)return
-  for(const key of [...pickerKeys,'sort']){
+  for(const key of keys){
     const el=$(key),label=el.labels[0].textContent
     const config={
       width:'100%',dir:'rtl',theme:'iran',minimumResultsForSearch:['floor','sort'].includes(key)?Infinity:0,
@@ -503,9 +503,10 @@ async function start(){
   const enhanceOnDemand=()=>{
     if(enhanced||!jq?.fn.select2)return
     enhanced=true
-    for(const key of [...pickerKeys,'sort'])$(key).onchange=null
-    enhance()
+    for(const key of pickerKeys)$(key).onchange=null
+    enhance(pickerKeys)
   }
+  if(jq?.fn.select2){$('sort').onchange=null;enhance(['sort'])}
   $('toggle').addEventListener('click',enhanceOnDemand,{once:true})
   $('list').removeAttribute('aria-busy');document.body.classList.remove('is-loading')
   if(location.hash==='#results')$('results').scrollIntoView()
