@@ -2,11 +2,11 @@
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
+| 2026-12-21 | [برنامه‌نویس Full Stack (PHP / Laravel)](./jobvision-1669185/r00002.md) | [ 2 ](./jobvision-1669185/) |
 | 2026-12-21 | [DevOps Engineer](./jobvision-1669181/r00002.md) | [ 2 ](./jobvision-1669181/) |
 | 2026-12-21 | [مدیر محصول سخت‌افزار](./jobvision-1668658/r00002.md) | [ 2 ](./jobvision-1668658/) |
 | 2026-12-21 | [Business Data Analyst Specialist](./jobvision-1668767/r00001.md) | [ 1 ](./jobvision-1668767/) |
 | 2026-12-21 | [QA Lead](./jobvision-1668761/r00001.md) | [ 1 ](./jobvision-1668761/) |
-| حدود 2026-12-21 | [برنامه‌نویس Full Stack (PHP / Laravel)](./jobvision-1669185/r00001.md) | [ 1 ](./jobvision-1669185/) |
 | 2026-12-20 | [توسعه‌دهنده بک‌اند (PHP / Laravel)](./jobvision-1636814/r00002.md) | [ 2 ](./jobvision-1636814/) |
 | 2026-12-20 | [Android Developer](./jobvision-1668590/r00002.md) | [ 2 ](./jobvision-1668590/) |
 | 2026-12-20 | [مهندس داده (Data Engineer)](./jobvision-1668589/r00002.md) | [ 2 ](./jobvision-1668589/) |
