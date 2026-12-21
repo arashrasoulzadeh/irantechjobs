@@ -9,8 +9,8 @@
 | 2026-12-16 | [Technical Product Manager](./irantalent-189480/r00002.md) | [ 2 ](./irantalent-189480/) |
 | 2026-12-16 | [Quality Assurance Professional](./irantalent-189475/r00002.md) | [ 2 ](./irantalent-189475/) |
 | 2026-12-16 | [Senior Front-End Developer (Angular)](./irantalent-189466/r00001.md) | [ 1 ](./irantalent-189466/) |
-| 2026-12-15 | [Product Management Intern](./irantalent-189432/r00002.md) | [ 2 ](./irantalent-189432/) |
-| 2026-12-15 | [Product Manager](./irantalent-189427/r00001.md) | [ 1 ](./irantalent-189427/) |
+| 2026-12-15 | [Product Management Intern](./irantalent-189432/r00003.md) | [ 3 ](./irantalent-189432/) |
+| 2026-12-15 | [Product Manager](./irantalent-189427/r00002.md) | [ 2 ](./irantalent-189427/) |
 | 2026-12-15 | [Product Manager](./irantalent-189393/r00001.md) | [ 1 ](./irantalent-189393/) |
 | 2026-12-14 | [Data Engineer](./irantalent-189350/r00002.md) | [ 2 ](./irantalent-189350/) |
 | 2026-12-13 | [Data Analyst](./irantalent-189110/r00002.md) | [ 2 ](./irantalent-189110/) |
@@ -35,7 +35,7 @@
 | 2026-11-03 | [Product Manager](./irantalent-186491/r00002.md) | [ 2 ](./irantalent-186491/) |
 | 2026-11-02 | [VP of Quality Assurance](./irantalent-186398/r00002.md) | [ 2 ](./irantalent-186398/) |
 | 2026-11-01 | [Machine Learning Engineer   Audio & Music AI](./irantalent-185918/r00002.md) | [ 2 ](./irantalent-185918/) |
-| 2026-11-01 | [Technical Product Manager](./irantalent-186213/r00002.md) | [ 2 ](./irantalent-186213/) |
+| 2026-11-01 | [Technical Product Manager](./irantalent-186213/r00003.md) | [ 3 ](./irantalent-186213/) |
 | 2026-10-31 | [Backend Game Developer (.NET)](./irantalent-186186/r00002.md) | [ 2 ](./irantalent-186186/) |
 | 2026-10-31 | [Product Designer](./irantalent-186172/r00002.md) | [ 2 ](./irantalent-186172/) |
 | 2026-10-31 | [Quality Assurance Expert](./irantalent-186168/r00002.md) | [ 2 ](./irantalent-186168/) |
