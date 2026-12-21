@@ -22,6 +22,10 @@ async function main(){
  const p=spawnSync(process.execPath,['reports/live-mcp.mjs'],{input:calls.map(([name,args],id)=>JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',params:{name,arguments:args}})).join('\n')+'\n',encoding:'utf8',timeout:90000,env})
  assert.equal(p.status,0,p.stderr);const results=p.stdout.trim().split('\n').map(JSON.parse);assert.equal(results.length,calls.length)
  for(const x of results)assert.ok(!x.error&&!x.result?.isError,JSON.stringify(x))
+ const remoteStats=JSON.parse(results[0].result.content[0].text)
+ assert.equal(remoteStats.now,stats.generatedAt)
+ assert.equal(remoteStats.count,stats.active)
+ assert.equal(remoteStats.withSalary,stats.salaryDisclosed)
  const remoteReport=JSON.parse(results.at(-1).result.content[0].text).report
  assert.equal(remoteReport.count,report.count)
  assert.equal(remoteReport.periodStart,report.periodStart)

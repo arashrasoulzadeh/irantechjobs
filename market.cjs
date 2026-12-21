@@ -184,6 +184,14 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  fs.mkdirSync('dist/intelligence',{recursive:true})
  write('intelligence/data.json',JSON.stringify(intel))
  page('intelligence/','هوش بازار کار','<p>بر اساس اولین مشاهده و نسخه فعلی آرشیو؛ تغییر پوشش منابع بر نتایج اثر دارد. <a href="data.json">داده JSON</a></p><h2>هوش استخدام شرکت‌ها</h2>'+table(['شرکت','فعال','تازه در ۷ روز','آرشیو','دارای تغییر'],intel.companies.slice(0,30).map(x=>[x.name,fa(x.active),fa(x.recent),fa(x.archived),fa(x.revised)]))+'<h2>رادار تغییر تقاضا</h2><p>مقایسه دو بازه هفت روزه؛ حداقل ۵ نمونه قبلی و ۲۰ آگهی کل در هر بازه. تغییر تعداد، نه پیش‌بینی.</p>'+table(['مهارت','قبلی','فعلی','تغییر درصد'],intel.radar.slice(0,30).map(x=>[x.skill,fa(x.before),fa(x.current),fa(x.change)]))+'<h2>مقایسه حقوق مشابه</h2><p>میانه حد پایین حقوق اعلام‌شده به تومان، حداقل ۵ نمونه در گروه همسان تخصص، شهر، سطح و دوره پرداخت.</p>'+table(['تخصص / شهر / سطح / دوره','نمونه','میانه تومان'],intel.salary.map(x=>[x.group.join(' / '),fa(x.n),fa(x.median)])))
+ const topics=[['python','بازار کار Python',j=>(j.primary||[]).some(s=>entityKey('skill',s)==='python')],['react','بازار کار React',j=>(j.primary||[]).some(s=>entityKey('skill',s)==='react')],['backend','بازار کار Backend',j=>j.type==='back'],['frontend','بازار کار Frontend',j=>j.type==='front'],['remote','استخدام دورکار فناوری',j=>j.remote||j.mode==='دورکاری'],['salary','حقوق پیشنهادی فناوری',j=>!!j.salary?.raw]]
+ for(const [key,title,filter] of topics){
+   const rows=jobs.filter(filter),path='insights/'+key+'/'
+   const sources=[...group(rows,j=>[j.source])].map(([name,v])=>[name,fa(v.length)])
+   page(path,title,'<p>در تصویر داده '+esc(now)+'، '+fa(rows.length)+' آگهی از '+fa(jobs.length)+' آگهی فعال مشاهده‌شده با این موضوع مرتبط است؛ نه سرشماری بازار.</p>'+kpis(rows)+table(['منبع','تعداد'],sources)+roleGraph(rows)+'<p>حقوق پیشنهادی آگهی معادل دریافتی کارکنان نیست. <a href="../../methodology/">روش‌شناسی</a> · <a href="../../data/jobs.json">داده خام</a> · <a href="../../intelligence/">تحلیل حقوق</a></p>'+cards(rows.slice(0,20)))
+   write(path+'evidence.json',JSON.stringify({generatedAt:now,count:rows.length,population:jobs.length,jobIds:rows.map(j=>j.id),sources:Object.fromEntries([...group(rows,j=>[j.source])].map(([n,v])=>[n,v.length]))}))
+ }
+ page('insights/','گزارش‌های تخصصی بازار فناوری','<div class="plots">'+topics.map(([key,title])=>'<a class="plot" href="'+key+'/">'+esc(title)+'</a>').join('')+'</div>')
  const sectionsUI=[
  ['حقوق و مسیر شغلی',[['compensation','داشبورد حقوق و مسیر شغلی']]],
  ['مهارت و تقاضا',[['demand','داشبورد مهارت‌ها']]],
@@ -193,7 +201,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const navGroup=(title,items)=>'<div class="plot market-group"><h2>'+esc(title)+'</h2>'+items.map(([k,v])=>'<a href="../'+k+'/">'+esc(v)+' <span aria-hidden="true">←</span></a>').join('')+'</div>'
  page('analysis/','تحلیل بازار کار',kpis(jobs)+insightHtml+'<div class="plots">'+sectionsUI.map(([title,items])=>navGroup(title,items)).join('')+'</div><p><a href="../analysis.json">JSON تحلیل‌ها</a> · <a href="../reports/index.json">فهرست گزارش‌ها</a></p>')
  page('market/','بازار کار فناوری',kpis(jobs)+insightHtml+'<div class="plots">'+[
- ['تحلیل و گزارش',[['intelligence','هوش بازار کار'],['analysis','تحلیل بازار کار'],['reports','گزارش‌های هفتگی و ماهانه']]],
+ ['تحلیل و گزارش',[['insights','گزارش‌های تخصصی'],['intelligence','هوش بازار کار'],['analysis','تحلیل بازار کار'],['reports','گزارش‌های هفتگی و ماهانه']]],
  ['جست‌وجو در بازار',[['companies','شرکت‌ها'],['cities','شهرها'],['skills','تکنولوژی‌ها']]],
  ['داده و منابع',[['data','دانلود داده'],['feeds','RSS'],['health','سلامت منابع'],['duplicates','آگهی‌های احتمالاً تکراری']]]
  ].map(([title,items])=>navGroup(title,items)).join('')+'</div>')

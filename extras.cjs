@@ -21,7 +21,7 @@ function extras({base,jobs,all,head,now,write,esc,link}){
   const version=Date.now().toString()
   write('version.json',JSON.stringify({version,updated:now}))
   write('jobs.csv',csv(jobs))
-  write('archive.json',JSON.stringify({now,jobs:all}))
+  write('archive.json',JSON.stringify({now,jobs:all,activeIds:jobs.map(j=>j.id)}))
   fs.copyFileSync('mcp.mjs','dist/mcp.mjs')
   fs.mkdirSync('dist/data',{recursive:true})
   const files=[
@@ -42,7 +42,7 @@ function extras({base,jobs,all,head,now,write,esc,link}){
 <p>مقدار خالی یعنی اطلاعات در دسترس نیست. دورهٔ حقوق را پیش از مقایسه بررسی کنید. تاریخ تقریبی در estimatedPosted از تاریخ منبع در posted جداست.</p>
 <div class="plot" id="mcp"><h2>اتصال به سرور MCP</h2><p>سرور فقط‌خواندنی را با Node.js نسخهٔ ۲۲ یا بالاتر روی دستگاه خود اجرا کنید. فایل را دانلود کنید و مسیر کامل آن را جایگزین مسیر نمونه در تنظیمات کلاینت سازگار با stdio کنید.</p>
 <a class="open" download href="../mcp.mjs?v=${version}">دانلود mcp.mjs ↓</a> <a class="open" href="${repo}/blob/main/mcp.mjs">بررسی کد ↗</a>
-<pre dir="ltr">${esc(config)}</pre><p>ابزارهای search_jobs، get_job و job_stats از آرشیو عمومی گیت‌هاب می‌خوانند. عبارت جست‌وجو روی دستگاه شما می‌ماند. برای کار آفلاین متغیر IRANTECHJOBS_FILE را به مسیر فایل archive.json تنظیم کنید.</p></div>
+<pre dir="ltr">${esc(config)}</pre><p>هشت ابزار MCP از آرشیو منتشرشده همین سایت می‌خوانند؛ اتصال محلی stdio لازم است. عبارت جست‌وجو روی دستگاه شما می‌ماند. برای کار آفلاین متغیر IRANTECHJOBS_FILE را به مسیر فایل archive.json تنظیم کنید.</p></div>
 <div class="resources"><a href="../llms.txt">llms.txt</a><a href="../llms-full.txt">llms-full.txt</a><a href="../methodology/">روش‌شناسی و مجموعه داده‌ها</a><a href="../findings/">یافته‌های بازار</a><a href="../data/schema.json">JSON Schema</a><a href="../feed.xml">RSS</a><a href="${repo}/tree/history/jobs">نسخه‌های Markdown</a></div>
 </main></body></html>`)
   write('feed.xml','<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ایران تک جابز</title><link>'+esc(base)+'</link><description>آخرین فرصت‌های فناوری ایران</description>'+jobs.slice(0,50).map(j=>'<item><guid>'+esc(base+link(j))+'</guid><link>'+esc(base+link(j))+'</link><title>'+esc([j.title,j.company].filter(Boolean).join(' · '))+'</title><description>'+esc([j.location,j.summary,j.salary?.raw].filter(Boolean).join(' · '))+'</description>'+(j.posted?'<pubDate>'+new Date(j.posted).toUTCString()+'</pubDate>':'')+'</item>').join('')+'</channel></rss>')

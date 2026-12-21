@@ -2,7 +2,7 @@
 // Iran Tech Jobs • read-only MCP stdio server. Node.js 22+, no installation.
 import {createInterface} from 'node:readline'
 import {readFile} from 'node:fs/promises'
-const source='https://raw.githubusercontent.com/arashrasoulzadeh/irantechjobs/history/archive.json'
+const source='https://meetarash.ir/irantechjobs/archive.json'
 const string={type:'string',maxLength:200}
 function tool(name,description,properties,required=[]){
   return {name,description,inputSchema:{type:'object',properties,required,additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:true}}
@@ -20,23 +20,24 @@ const tools=[
   tool('get_entity','Find observed jobs for a normalized company, city or skill',{kind:{enum:['company','skill','city']},name:string,limit:{type:'integer',minimum:1,maximum:30}},['kind','name']),
   tool('get_report','Read published weekly or monthly report JSON',{period:{enum:['weekly','monthly']},date:string},['period','date'])
 ]
-let snapshot,loaded=0
+let snapshot,loaded=0,activeIds=new Set()
 async function data(){
   if(snapshot&&Date.now()-loaded<300000)return snapshot
   const file=process.env.IRANTECHJOBS_FILE
   if(file)snapshot=JSON.parse(await readFile(file,'utf8'))
   else{
     const response=await fetch(source,{signal:AbortSignal.timeout(20000),redirect:'error'})
-    if(!response.ok)throw Error('GitHub returned '+response.status)
+    if(!response.ok)throw Error('Archive returned '+response.status)
     snapshot=await response.json()
   }
   if(!Array.isArray(snapshot.jobs)){snapshot=null;throw Error('Invalid snapshot')}
+  activeIds=new Set(snapshot.activeIds||[])
   loaded=Date.now()
   return snapshot
 }
 function entityKey(kind,value){const s=String(value??'').normalize('NFKC').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,' ').trim().toLowerCase();const aliases={city:{tehran:'تهران',shiraz:'شیراز',isfahan:'اصفهان',esfahan:'اصفهان',mashhad:'مشهد',tabriz:'تبریز',karaj:'کرج'},skill:{'nodejs':'node.js','node js':'node.js','reactjs':'react','react.js':'react','javascript':'javascript','js':'javascript','typescript':'typescript','ts':'typescript','postgres':'postgresql','postgresql':'postgresql','c sharp':'c#','dotnet':'.net'}};return Object.hasOwn(aliases[kind]||{},s)?aliases[kind][s]:s}
 const norm=v=>String(v||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s-]/g,'')
-const active=j=>!j.unrelated&&Date.now()-Date.parse(j.seen)<604800000&&(!j.expires||Date.parse(j.expires)>Date.now())
+const active=j=>Array.isArray(snapshot.activeIds)?activeIds.has(j.id):!j.unrelated&&Date.parse(snapshot.now)-Date.parse(j.seen)<604800000&&(!j.expires||Date.parse(j.expires)>Date.parse(snapshot.now))
 function reference(j){
   return {id:j.id,title:j.title,company:j.company,city:j.location,role:j.type,primary:j.primary,salary:j.salary,posted:j.posted,estimatedPosted:j.estimatedPosted,active:active(j),sourceUrl:j.url,markdown:'https://github.com/arashrasoulzadeh/irantechjobs/blob/history/jobs/'+j.source+'/'+j.id+'/r'+String(j.revision).padStart(5,'0')+'.md'}
 }
@@ -56,7 +57,7 @@ async function run(name,args){
   if(name==='job_stats'){
     const rows=jobs.filter(active)
     const tally=k=>Object.fromEntries([...new Set(rows.map(j=>j[k]))].map(v=>[v,rows.filter(j=>j[k]===v).length]))
-    return {now,count:rows.length,withSalary:rows.filter(j=>j.salary).length,roles:tally('type'),sources:tally('source')}
+    return {now,count:rows.length,withSalary:rows.filter(j=>j.salary?.raw).length,roles:tally('type'),sources:tally('source')}
   }
   const rows=jobs.filter(j=>(args.archived||active(j))&&(!args.role||j.type===args.role)&&(!args.city||norm(j.location)===norm(args.city))&&(!args.remote||j.remote||j.mode==='ترکیبی')&&(!args.minToman||j.salary?.minToman>=args.minToman)&&norm([j.title,j.company,...(j.skills||[])].join(' ')).includes(norm(args.query)))
   rows.sort((a,b)=>b.first.localeCompare(a.first))
