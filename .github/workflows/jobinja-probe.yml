@@ -1,6 +1,11 @@
 name: Jobinja live crawl probe
 on:
   workflow_dispatch:
+    inputs:
+      authorized_runner:
+        description: Use an approved self-hosted Jobinja runner
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['collect.cjs','jobinja-probe.cjs','.github/workflows/jobinja-probe.yml']
@@ -8,7 +13,7 @@ permissions:
   contents: read
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.authorized_runner && 'jobinja-authorized' || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

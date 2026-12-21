@@ -1,0 +1,3 @@
+# Jobinja access incident
+
+Live probe 50771234742, job 156674172229, returned HTTP 200 with a security challenge, zero links and zero matches on Azure eastus2. This is not a successful crawl. Do not bypass the challenge or falsify freshness. Request an approved feed/API or explicit crawler access from Jobinja. Once authorized, register a trusted dedicated runner with label jobinja-authorized and manually run the probe with authorized_runner enabled. A positive extraction count is required before claiming recovery. The normal production collector still runs on GitHub-hosted infrastructure; production integration must follow successful authorized testing. Do not use an untrusted runner.
