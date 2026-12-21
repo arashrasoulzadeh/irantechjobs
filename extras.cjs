@@ -28,6 +28,9 @@ function extras({base,jobs,all,head,now,write,esc,link}){
     ['jobs.json','آگهی‌های فعال','JSON',jobs.length.toLocaleString('fa-IR')+' موقعیت با تاریخ‌ها، مهارت‌ها و اطلاعات منبع'],
     ['jobs.csv','جدول آگهی‌های فعال','CSV','مناسب اکسل، با مبالغ به تومان و تاریخ‌های جداگانه'],
     ['archive.json','آرشیو آگهی‌ها','JSON','آخرین نسخهٔ '+all.length.toLocaleString('fa-IR')+' آگهی، شامل موارد خارج از فهرست'],
+    ['data-quality.json','کیفیت داده','JSON','پرچم‌های اعتبارسنجی آرشیو'],
+    ['analysis.json','تحلیل بازار','JSON','داده‌های ساختاریافته تحلیل'],
+    ['reports/index.json','فهرست گزارش‌ها','JSON','گزارش‌های هفتگی و ماهانه'],
     ['trends.json','تاریخچهٔ آماری','JSON','تعداد آگهی‌ها، حقوق اعلام‌شده و وضعیت منابع در هر اجرا']
   ]
   const schema={'@type':'Dataset',name:'Iran Tech Jobs',inLanguage:['fa','en'],description:'Public technology job listings in Iran with source links, dates and disclosed salaries.',dateModified:now,url:base+'data/',creator:{'@type':'Person',name:'Arash Rasoulzadeh',url:'https://meetarash.ir/'},distribution:files.map(([path,name,format])=>({'@type':'DataDownload',name,contentUrl:base+path,encodingFormat:format==='CSV'?'text/csv':'application/json'}))}
@@ -102,6 +105,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>`+match)
     html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><script>try{var t=localStorage.getItem("itj.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>').replace('</body>','<script defer src="'+prefix+'global.js?v='+version+'"></script></body>')
+    if(!html.includes('class="export-menu"')&&!/^page\//.test(path)&&path!=='index.html'){const links='<details class="export-menu"><summary>دریافت و ذخیره</summary><a href="'+prefix+'feed.xml">RSS کل آگهی‌ها</a> · <a href="'+prefix+'jobs.json">JSON</a> · <a href="'+prefix+'llms.txt">راهنمای AI</a></details>';html=html.replace('</main>',links+'</main>')}
     write(path,html)
   }
   return finish
