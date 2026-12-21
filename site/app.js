@@ -130,6 +130,7 @@ let jobs=[],active='',only=false,marks=new Set()
 const comparison=new Set()
 let mySkills=new Set()
 try{mySkills=new Set(JSON.parse(localStorage.getItem('itj.skills')||'[]'))}catch{}
+if(new URLSearchParams(location.search).has('skills'))mySkills=new Set(new URLSearchParams(location.search).get('skills').split(',').filter(Boolean))
 let applications={}
 try{applications=JSON.parse(localStorage.getItem('itj.applications')||'{}')||{}}catch{}
 function showComparison(){
@@ -200,6 +201,7 @@ function render(keep=false){
     if(value&&value!=='recent')params.set(key,value)
   }
   if(active)params.set('role',active)
+  if(mySkills.size)params.set('skills',[...mySkills].join(','))
   if(only)params.set('saved','1')
 
 
@@ -269,7 +271,7 @@ function render(keep=false){
   if(!skillPanel){
     skillPanel=add(document.createDocumentFragment(),'details','','skill-match')
     skillPanel.id='skill-match'
-    $('results').before(skillPanel)
+    $('refine').append(skillPanel)
     const heading=add(skillPanel,'summary','مهارت‌های من')
     const body=add(skillPanel,'div','','skill-picker-body')
     const selected=add(body,'div','','skill-selected')
@@ -300,6 +302,11 @@ function render(keep=false){
     refresh()
   }
   const tools=$('job-tools')
+  if(!tools.parentElement.matches('details')){const menu=add(document.createDocumentFragment(),'details','','export-menu');add(menu,'summary','ذخیره و دریافت نتایج');tools.before(menu);menu.append(tools)}
+  let snapshot=$('export-snapshot');if(!snapshot){snapshot=add(tools,'button','JSON / AI');snapshot.id='export-snapshot'}
+  snapshot.onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),filters:Object.fromEntries(params),count:rows.length,jobs:rows},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='filtered-jobs.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+  let rss=$('export-rss');if(!rss){rss=add(tools,'button','RSS نتایج ↓');rss.id='export-rss'}
+  rss.onclick=()=>{const xml=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');const body='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Iran Tech Jobs filtered snapshot</title><link>'+xml(location.href)+'</link><description>Filtered snapshot</description>'+rows.map(j=>'<item><title>'+xml(j.title)+'</title><link>'+xml(new URL('jobs/'+j.id+'/',root).href)+'</link><guid>'+xml(j.id)+'</guid><description>'+xml([j.company,j.location,j.salary?.raw].filter(Boolean).join(' · '))+'</description></item>').join('')+'</channel></rss>';const u=URL.createObjectURL(new Blob([body],{type:'application/rss+xml'}));const a=document.createElement('a');a.href=u;a.download='filtered-jobs.xml';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
   const csv=$('export-jobs'),save=$('save-filter'),restore=$('restore-filter'),compare=$('compare-jobs')
   tools.hidden=false
   csv.disabled=!rows.length
