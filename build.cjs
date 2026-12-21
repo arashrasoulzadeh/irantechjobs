@@ -18,7 +18,9 @@ function head(title,description,url,schema){
   return '<title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')+'</script>'
 }
 fs.cpSync('site','dist',{recursive:true,filter:file=>file!=='site/jobs.json'})
-write('jobs.json',JSON.stringify({now,status,jobs}))
+const sourceHistory={}
+for(const run of [...(trends||[]),{now,status}].sort((a,b)=>Date.parse(a.now)-Date.parse(b.now))){for(const [key,s] of Object.entries(run.status||{})){const h=sourceHistory[key]||={};if(s.count>0)h.lastUpdate=run.now;if(s.reason){h.lastError={at:run.now,reason:s.reason}}}}
+write('jobs.json',JSON.stringify({now,status,sourceHistory,jobs}))
 write('data-quality.json',JSON.stringify({now,total:all.length,issues}))
 const {extras,icon}=require('./extras.cjs')
 const finish=extras({base,jobs,all,head,now,write,esc,link})
