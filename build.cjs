@@ -3,6 +3,7 @@ const {createStore,active:visible}=require('./markdown.cjs')
 const {now,jobs:all,status,trends}=createStore().load()
 if(!now)throw Error('Missing jobs/state.md')
 const jobs=visible(all,now)
+const issues=all.flatMap(j=>{const flags=[];const s=j.salary;if(s&&((s.minToman!=null&&(!Number.isFinite(s.minToman)||s.minToman<=0))||(s.maxToman!=null&&(!Number.isFinite(s.maxToman)||s.maxToman<=0))||(s.minToman!=null&&s.maxToman!=null&&s.minToman>s.maxToman)))flags.push('salary-range');if(!Number.isFinite(Date.parse(j.first))||Date.parse(j.first)>Date.parse(j.seen))flags.push('observation-date');if(!j.title||!j.location)flags.push('missing-core');return flags.length?[{id:j.id,flags}]:[]})
 fs.mkdirSync('snapshot',{recursive:true})
 fs.writeFileSync('snapshot/archive.json',JSON.stringify({now,status,jobs:all},null,1))
 const base=(process.env.SITE_URL||'https://meetarash.ir/irantechjobs').replace(/^http:/,'https:').replace(/\/+$/,'')+'/'
@@ -18,6 +19,7 @@ function head(title,description,url,schema){
 }
 fs.cpSync('site','dist',{recursive:true,filter:file=>file!=='site/jobs.json'})
 write('jobs.json',JSON.stringify({now,status,jobs}))
+write('data-quality.json',JSON.stringify({now,total:all.length,issues}))
 const {extras,icon}=require('./extras.cjs')
 const finish=extras({base,jobs,all,head,now,write,esc,link})
 const pageSize=20
