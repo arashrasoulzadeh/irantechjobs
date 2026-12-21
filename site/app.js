@@ -436,7 +436,13 @@ async function start(){
     const s=data.status[key]
     const line=add($('sources'),'div')
     link(line,{url:searches[key]},name+' ↖')
-    line.append(' — '+(!s?'بررسی نشده':s.count?num(s.count)+' آگهی در این اجرا':s.reason==='429'?'محدودیت درخواست':s.reason==='challenge'?'نیازمند بررسی امنیتی':s.pages?'بدون تطابق':'دریافت ناموفق'))
+    line.className='source-status-row'
+    const h=data.sourceHistory?.[key]||{}
+    const error=h.lastError||(s?.reason?{at:data.now,reason:s.reason}:null)
+    const reason={'429':'محدودیت درخواست','403':'عدم دسترسی','401':'نیاز به ورود','999':'محدودیت دسترسی',challenge:'بررسی امنیتی',timeout:'پایان مهلت'}
+    const fmt=t=>t?new Date(t).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'
+    add(line,'span','آخرین دریافت: '+fmt(h.lastUpdate||(s?.count?data.now:null)),'source-last-update')
+    add(line,'span','آخرین خطا: '+(error?((reason[error.reason]||error.reason)+' · '+fmt(error.at)):'—'),'source-last-error')
     $('source').add(new Option(name,key))
   }
   for(const c of [...new Set(jobs.map(j=>j.location))].sort())$('city').add(new Option(c,c))
