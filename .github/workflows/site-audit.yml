@@ -1,12 +1,17 @@
 name: Deployed accessibility and performance
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Iran Tech Jobs']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '35 5 * * 1'
 permissions:
   contents: read
 jobs:
   audit:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
