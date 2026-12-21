@@ -373,8 +373,7 @@ function render(keep=false){
       if(missing.length)fit.title='مهارت‌های دیگر: '+missing.join('، ')
     }
     const changes=add(info,'div','','job-changes')
-    const norm=s=>String(s||'').normalize('NFKC').toLowerCase().trim()
-    const copies=jobs.filter(x=>x.source!==j.source&&j.company&&norm(x.company)===norm(j.company)&&norm(x.title)===norm(j.title)&&norm(x.location)===norm(j.location))
+    const copies=j.company?(duplicateIndex.get(duplicateKey(j))||[]).filter(x=>x.source!==j.source):[]
     if(copies.length){const sources=add(info,'details','','job-quality');add(sources,'summary','نسخه‌های احتمالی در منابع دیگر');for(const x of copies)link(sources,{url:'jobs/'+x.id+'/'},names[x.source])}
     const age=Date.now()-Date.parse(j.first)
     if(age>=0&&age<86400000)add(changes,'span','تازه مشاهده شده')
@@ -411,6 +410,8 @@ function render(keep=false){
     }
   }
 }
+const duplicateIndex=new Map()
+const duplicateKey=j=>JSON.stringify([j.company,j.title,j.location].map(s=>String(s||'').normalize('NFKC').toLowerCase().trim()))
 async function start(){
   const response=await fetch(new URL('jobs.json?v='+(document.body.dataset.build||'current'),root),{cache:'default'})
   if(!response.ok)throw new Error('Jobs HTTP '+response.status)
@@ -419,7 +420,7 @@ async function start(){
     const u=new URL(j.url)
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
   })
-  for(const job of jobs)index.set(job,JobSearch.index(job))
+  for(const job of jobs){index.set(job,JobSearch.index(job));const k=duplicateKey(job);if(!duplicateIndex.has(k))duplicateIndex.set(k,[]);duplicateIndex.get(k).push(job)}
   try{searchWorker=new Worker(new URL('search-worker.js?v='+(document.body.dataset.build||'current'),root));searchWorker.onmessage=e=>{if(e.data.id!==workerRequest)return;workerScores=new Map(jobs.map((j,i)=>[j,e.data.scores[i]]));workerQuery=$('q').value.trim();render()};searchWorker.onerror=()=>{searchWorker.terminate();searchWorker=null;render()};searchWorker.postMessage({type:'init',jobs})}catch{}
   const overview=$('home-overview')||add(document.createDocumentFragment(),'div','','market-kpis home-kpis')
   overview.replaceChildren();overview.removeAttribute('aria-busy')

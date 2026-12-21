@@ -59,17 +59,20 @@ function extras({base,jobs,all,head,now,write,esc,link}){
       .replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="icon" type="image/svg+xml" sizes="any" href="'+prefix+'logo.svg?v='+version+'"><meta name="theme-color" content="#045451"><meta name="author" content="Arash Rasoulzadeh"><link rel="alternate" type="application/rss+xml" href="'+prefix+'feed.xml"><link rel="alternate" type="application/json" href="'+prefix+'jobs.json">')
     html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="manifest" href="'+prefix+'manifest.webmanifest">')
     html=html.replace('</body>','<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("'+prefix+'sw.js").catch(()=>{});</script></body>')
-    html=html.replace(/<\/head>|(?=<body\b)/i,match=>`<script async src="https://www.googletagmanager.com/gtag/js?id=G-D1BLT7J7G5"></script>
+    html=html.replace(/<\/head>|(?=<body\b)/i,match=>`
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-D1BLT7J7G5',{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
 </script>
-<script defer src="https://cdn.jsdelivr.net/gh/arashrasoulzadeh/eye@cdn/eye.min.js"></script>
+
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-  if(window.Eye)try{Eye.init({endpoint:'https://eye-api.meetarash.ir',tenant:'998297a30daccf322fbdbd58b849b012',apiKey:'8d3a8ac2418148298ad1a97adca931e7',autoTrack:{pageView:true,clicks:true,scrollDepth:true,fieldChanges:true,outboundLinks:true,copyText:false,search:false}});}catch(e){console.warn('Eye initialization failed');}
+  function initEye(){if(window.Eye)try{Eye.init({endpoint:'https://eye-api.meetarash.ir',tenant:'998297a30daccf322fbdbd58b849b012',apiKey:'8d3a8ac2418148298ad1a97adca931e7',autoTrack:{pageView:true,clicks:true,scrollDepth:true,fieldChanges:true,outboundLinks:true,copyText:false,search:false}});}catch(e){console.warn('Eye initialization failed');}}
+  function loadAnalytics(){if(loadAnalytics.started)return;loadAnalytics.started=true;const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-D1BLT7J7G5';document.head.append(ga);const eye=document.createElement('script');eye.async=true;eye.src='https://cdn.jsdelivr.net/gh/arashrasoulzadeh/eye@cdn/eye.min.js';eye.onload=initEye;document.head.append(eye)}
+  window.addEventListener('load',function(){setTimeout(loadAnalytics,5000)},{once:true});
+  for(const event of ['pointerdown','keydown'])window.addEventListener(event,loadAnalytics,{once:true,passive:true});
   function trackEvent(name,props){
     gtag('event',name,props);
     try{window.Eye?.track(name,props);}catch(e){}
