@@ -22,7 +22,7 @@ Object.assign(shapes,{
  briefcase:'M3 7h18v14H3ZM8 7V3h8v4M3 12h18m-11 0v3h4v-3'
 })
 
-// Role glyph + technology monogram. No external assets or inferred skills.
+// One technology logo or one role glyph; never combine them.
 const technologies=[
  ['Python',/\bpython\b|پایتون/i,'Py'],['React',/\breact(?:\.js)?\b|ریکت/i,'Rx'],['TypeScript',/\btypescript\b/i,'TS'],['JavaScript',/\bjavascript\b|جاوااسکریپت/i,'JS'],['Node.js',/\bnode(?:\.js|js)\b/i,'N'],['Java',/\bjava\b|جاوا(?!اسکریپت)/i,'J'],['C#',/c#|\.net\b|dotnet/i,'C#'],['C++',/c\+\+/i,'C++'],['Go',/\bgolang\b|^go$/i,'Go'],['Rust',/\brust\b/i,'Rs'],['PHP',/\bphp\b/i,'PHP'],['Laravel',/\blaravel\b/i,'Lv'],['Django',/\bdjango\b/i,'Dj'],['Vue',/\bvue(?:\.js)?\b/i,'V'],['Angular',/\bangular\b/i,'A'],['Flutter',/\bflutter\b|فلاتر/i,'Fl'],['Kotlin',/\bkotlin\b/i,'Kt'],['Swift',/\bswift\b/i,'Sw'],['Android',/\bandroid\b|اندروید/i,'An'],['iOS',/\bios\b/i,'iOS'],['Docker',/\bdocker\b/i,'D'],['Kubernetes',/\bkubernetes\b|\bk8s\b/i,'K8'],['Linux',/\blinux\b|لینوکس/i,'Lx'],['SQL',/\bsql\b|postgresql|mysql/i,'SQL'],['Figma',/\bfigma\b/i,'Fg'],['AWS',/\baws\b/i,'AWS'],['Azure',/\bazure\b/i,'Az'],['TensorFlow',/\btensorflow\b/i,'TF'],['PyTorch',/\bpytorch\b/i,'PT'],['Selenium',/\bselenium\b/i,'Se'],['Playwright',/\bplaywright\b/i,'PW']
 ]
@@ -33,9 +33,9 @@ function jobIcon(job){
  const key=/security|امنیت/i.test(title)?'security':/ui.?ux|ux.?ui|طراح رابط|طراح تجربه/i.test(title)?'design':/network|شبکه/i.test(title)?'network':/support|پشتیبانی/i.test(title)?'support':/database|dba|پایگاه داده/i.test(title)?'database':/cloud|ابر/i.test(title)?'cloud':Object.hasOwn(shapes,type)?type:'briefcase'
  const tech=[title,...primary].map(s=>technologies.find(t=>t[1].test(String(s)))).find(Boolean)
  const start='<svg class="job-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
- if(!tech)return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
- const ids={'C#':'csharp','C++':'cplusplus','Node.js':'nodejs','Go':'go','SQL':'postgresql','AWS':'amazonwebservices','iOS':'apple'}
+ if(!tech||tech[0]==='SQL')return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
+ const ids={'C#':'csharp','C++':'cplusplus','Node.js':'nodejs','Go':'go','AWS':'amazonwebservices','iOS':'apple'}
  const id=ids[tech[0]]||tech[0].toLowerCase()
- return '<span class="job-icon-stack" aria-hidden="true">'+start+'<g transform="translate(3 3) scale(1.05)"><path d="'+shapes[key]+'"/></g></svg><span class="job-tech-logo"><i class="devicon-'+id+'-plain colored"></i></span></span>'
+ return '<span class="job-single-logo" aria-hidden="true">'+start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg><i class="devicon-'+id+'-plain colored"></i></span>'
 }
 if(typeof module!=='undefined')module.exports=jobIcon
