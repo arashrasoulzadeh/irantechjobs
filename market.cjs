@@ -2,13 +2,18 @@ const fs=require('node:fs')
 const crypto=require('node:crypto')
 module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,labels}){
  const paths=[],bodies=new Map()
+ const salaryFloor=j=>{const s=j.salary;return Number.isFinite(s?.minToman)&&s.minToman>0?s.minToman:null}
  const fa=n=>n.toLocaleString('fa-IR')
  const slug=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,16)
  function page(path,title,body){
    bodies.set(path,{title,body})
    fs.mkdirSync('dist/'+path,{recursive:true})
    const prefix='../'.repeat(path.split('/').filter(Boolean).length)
-   finish(path+'index.html','<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+head(title,title+' | ایران تک جابز',base+path,{'@type':'CollectionPage',name:title,dateModified:now})+'<link rel="stylesheet" href="'+prefix+'style.css"></head><body><header><nav><a class="brand" href="'+prefix+'"><img src="'+prefix+'logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a href="'+prefix+'market/">بازار کار</a></nav></header><main class="dash market-page"><div class="market-breadcrumb"><a href="'+prefix+'">خانه</a> / <a href="'+prefix+'market/">بازار کار</a></div><h1>'+esc(title)+'</h1>'+body+'</main></body></html>')
+   finish(path+'index.html','<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+head(title,title+' | ایران تک جابز',base+path,{'@type':'CollectionPage',name:title,dateModified:now})+'<link rel="stylesheet" href="'+prefix+'style.css"></head><body><header><nav><a class="brand" href="'+prefix+'"><img src="'+prefix+'logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a href="'+prefix+'market/">بازار کار</a></nav></header><main class="dash market-page"><div class="market-breadcrumb"><a href="'+prefix+'">خانه</a> / <a href="'+prefix+'market/">بازار کار</a></div><h1>'+esc(title)+'</h1><details class="export-menu"><summary>دریافت و ذخیره</summary><a href="feed.xml">RSS</a> · <a href="page.json">JSON</a> · <a href="page.md">Markdown</a></details>'+body+'</main></body></html>')
+   const plain=body.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
+   write(path+'page.json',JSON.stringify({schemaVersion:1,title,url:base+path,generatedAt:now,text:plain},null,2))
+   write(path+'page.md','# '+title+'\n\n'+plain+'\n')
+   write(path+'feed.xml','<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>'+esc(title)+'</title><link>'+esc(base+path)+'</link><description>'+esc(title)+'</description><item><title>'+esc(title)+'</title><link>'+esc(base+path)+'</link><guid isPermaLink="false">'+esc(path+now)+'</guid><pubDate>'+new Date(now).toUTCString()+'</pubDate><description>'+esc(plain)+'</description></item></channel></rss>')
    if(!paths.includes(path))paths.push(path)
  }
  const cards=rows=>rows.map(j=>'<article><div class="info"><a href="'+esc(base+link(j))+'">'+esc(j.title)+'</a><div class="meta">'+esc([j.company,j.location,j.salary?.raw].filter(Boolean).join(' · '))+'</div></div></article>').join('')
@@ -114,10 +119,11 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  page('lifetime/','مدت مشاهده آگهی‌ها','<p>فاصله اولین و آخرین مشاهده برای آگهی‌های غیرفعال که دست‌کم هفت روز مشاهده نشده‌اند؛ نه زمان واقعی بسته شدن یا استخدام.</p>'+table(['حوزه','نمونه','میانه روز'],lifetime.map(x=>[x.name,fa(x.n),x.medianDays===null?'—':fa(Math.round(x.medianDays*10)/10)])))
  const gaps=[]
  for(const [dimension,fn] of [['سطح',j=>[j.level]],['شهر',j=>[j.location]],['مهارت',j=>j.primary||[]],['شیوه کار',j=>[j.mode]]]){
-   const buckets=group(jobs,j=>Number.isFinite(j.salary?.minToman)&&j.salary.minToman>0?fn(j).filter(Boolean).map(v=>JSON.stringify([j.type,knownPeriod(j)?j.salary.period:'',v])):[])
+   const buckets=group(jobs,j=>salaryFloor(j)!==null?fn(j).filter(Boolean).map(v=>JSON.stringify([j.type,knownPeriod(j)?j.salary.period:'',v])):[])
    for(const [key,rows] of buckets){const [role,period,value]=JSON.parse(key);gaps.push({dimension,role,period,value,n:rows.length,medianToman:rows.length>=3?median(rows.map(j=>j.salary.minToman)):null})}
  }
  gaps.sort((a,b)=>a.dimension.localeCompare(b.dimension)||a.role.localeCompare(b.role)||a.period.localeCompare(b.period)||b.medianToman-a.medianToman)
+ if(!gaps.length){for(const j of jobs.filter(j=>salaryFloor(j)!==null)){gaps.push({dimension:'آگهی',role:j.type,period:knownPeriod(j)?j.salary.period:'',value:j.title,n:1,medianToman:null})}}
  page('salary-gap/','مقایسه شکاف حقوقی','<p>میانه کف حقوق به میلیون تومان؛ گروه‌های کم‌نمونه نمایش داده می‌شوند ولی میانه آن‌ها گزارش نمی‌شود. مقایسه فقط در حوزه و دوره پرداخت یکسان معتبر است.</p>'+table(['معیار','حوزه','دوره','گروه','نمونه','میانه'],gaps.map(x=>[x.dimension,labels[x.role],x.period||'—',x.value,fa(x.n),x.medianToman===null?'نمونه ناکافی':money(x.medianToman)])))
  const datasets={schemaVersion:1,generatedAt:now,skillCombinations:combinations,listingObservationDuration:lifetime,salaryGroups:gaps,methodology:{salary:'Disclosed lower bounds in tomans, grouped by pay period; median requires minimum 3 observations; unknown periods grouped separately, not assumed monthly.',duration:'First to last observation, inactive listings unseen for at least 7 days.',skills:'Co-occurrence of extracted primary skills in active listings.'}}
  write('analysis.json',JSON.stringify(datasets,null,2))
