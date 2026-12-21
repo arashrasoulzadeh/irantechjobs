@@ -43,6 +43,7 @@ jobs:
           if git rev-parse --verify --quiet origin/history; then
             if git cat-file -e origin/history:jobs/state.md 2>/dev/null; then
               git archive origin/history jobs | tar -x
+              if git cat-file -e origin/history:frozen-reports 2>/dev/null; then git archive origin/history frozen-reports | tar -x; fi
             else
               mkdir -p legacy
               git show origin/history:trends.json > previous-trends.json
@@ -66,6 +67,7 @@ jobs:
       - run: node build.cjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - run: node freeze-reports.cjs
       - run: node authority-check.cjs
       - run: node mcp-test.cjs
       - run: node check.cjs --browser
@@ -120,11 +122,14 @@ jobs:
           if git diff --name-only -- jobs | grep -Eq '/r[0-9]+[.]md$'; then
             echo "Existing revisions cannot be changed"; exit 1
           fi
+          if test -d incoming/frozen-reports; then mkdir -p frozen-reports; cp -rn incoming/frozen-reports/. frozen-reports/; fi
+          if git diff --name-only -- frozen-reports | grep -q .; then echo 'Frozen reports changed'; exit 1; fi
           mv incoming/archive.json incoming/trends.json .
           gzip -c incoming/observations.ndjson > "runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.ndjson.gz"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add archive.json trends.json runs jobs
+          if test -d frozen-reports; then git add frozen-reports; fi
           git commit -m "Archive observation ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
           git push origin HEAD:history
   publish:
