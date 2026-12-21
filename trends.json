@@ -1295,5 +1295,71 @@
    "product": 62,
    "qa": 44
   }
+ },
+ {
+  "now": "2026-12-21T13:14:50.918Z",
+  "status": {
+   "telegram": {
+    "reason": "no matching tech posts",
+    "pages": 4,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 200,
+    "rawCards": 80,
+    "rejected": 80
+   },
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 9,
+    "count": 46,
+    "attempted": 24,
+    "lastHttp": 404,
+    "rawCards": 82,
+    "rejected": 28
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 25,
+    "count": 373,
+    "attempted": 28,
+    "lastHttp": 200,
+    "rawCards": 725,
+    "rejected": 189
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 546,
+  "observed": 414,
+  "newJobs": 4,
+  "paid": 84,
+  "roles": {
+   "front": 51,
+   "back": 71,
+   "mobile": 25,
+   "lead": 18,
+   "data": 70,
+   "full": 11,
+   "ai": 40,
+   "devops": 31,
+   "product": 58,
+   "qa": 39
+  }
  }
 ]
