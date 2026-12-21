@@ -439,3 +439,9 @@ body>header>nav{display:flex!important;flex-wrap:nowrap;align-items:center;justi
 .fact-tag{display:inline-flex;align-items:center;margin:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-decoration:none}.fact-tag:hover,.fact-tag:focus-visible{text-decoration:underline}
 
 .update-notice{position:fixed;inset-inline-end:16px;bottom:16px;z-index:1000;padding:10px 16px;border-radius:12px;background:#08776b;color:white;box-shadow:0 3px 14px #0003}
+
+/* Keep the update action readable in every interaction state and theme. */
+button.update-notice,button.update-notice:hover,button.update-notice:focus,button.update-notice:active{background:#08776b;color:#fff;border:1px solid #08776b;text-decoration:none;opacity:1}
+button.update-notice:hover{background:#06665c;border-color:#06665c}
+button.update-notice:active{background:#05574e;border-color:#05574e}
+button.update-notice:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #08776b,0 3px 14px #0003}
