@@ -17,3 +17,7 @@ fs.mkdirSync('snapshot',{recursive:true});fs.writeFileSync('snapshot/quality-rep
 
 assert.equal(data.count,data.jobs.length)
 for(const j of data.jobs){assert.equal(typeof j.id,'string');assert.equal(typeof j.title,'string');assert.ok(/^https?:\/\//.test(j.url));assert.ok(Array.isArray(j.skillKeys));assert.equal(new Set(j.skillKeys).size,j.skillKeys.length)}
+
+const stats=read('data/statistics.json');assert.equal(stats.active,data.jobs.length);assert.equal(stats.salaryDisclosed,data.jobs.filter(j=>j.salary?.raw).length)
+const findings=read('data/findings.json');for(const f of findings.results){assert.equal(f.value,f.jobIds.length);assert.equal(f.n,data.jobs.length)}
+for(const j of data.jobs){assert.ok(j.companyKey===null||typeof j.companyKey==='string');assert.ok(j.cityKey===null||typeof j.cityKey==='string')}

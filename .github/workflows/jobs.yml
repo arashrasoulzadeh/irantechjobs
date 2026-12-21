@@ -66,6 +66,7 @@ jobs:
       - run: node build.cjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - run: node authority-check.cjs
       - run: node mcp-test.cjs
       - run: node check.cjs --browser
       - run: node quality-check.cjs
@@ -79,6 +80,7 @@ jobs:
             snapshot/quality-report.json
             snapshot/link-report.json
             snapshot/citation-benchmark.json
+            snapshot/report-manifest.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: hashFiles('snapshot/observations.ndjson') != ''

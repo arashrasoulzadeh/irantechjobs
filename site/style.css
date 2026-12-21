@@ -433,3 +433,6 @@ body>header>nav{display:flex!important;flex-wrap:nowrap;align-items:center;justi
 .job-single-logo{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;position:relative}.job-single-logo>svg,.job-single-logo>i{grid-area:1/1}.job-single-logo>i{font-size:30px;line-height:1;font-style:normal;background:transparent}.job-single-logo:has(i[class^=devicon-])>svg{visibility:hidden}.job-single-logo>i{display:block}@media(max-width:720px){.job-single-logo{width:32px;height:32px}.job-single-logo>i{font-size:27px}}
 
 #roles button[aria-pressed="true"] .qty{background:#246b64;color:#fff}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+:focus-visible{outline:2px solid #16877d;outline-offset:3px}

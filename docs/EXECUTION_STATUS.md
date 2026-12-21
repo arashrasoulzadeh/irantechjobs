@@ -1,0 +1,3 @@
+# Remaining execution and evidence
+
+CI now verifies aggregate totals against job records, emits cross-source duplicate candidates without merging distinct vacancies, and records SHA-256 report manifests for reproducibility. Manifests are CI artifacts, not permanent immutable historical reports. Reduced-motion and focus styles are added. Live MCP network retrieval, host-root robots, independent AI citations, field CWV and screen-reader testing are not verified. Do not treat successful workflow execution as evidence of search indexing. Review link and Lighthouse artifacts and fix actual findings before declaring completion.
