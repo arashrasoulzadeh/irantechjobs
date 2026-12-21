@@ -145,6 +145,10 @@ async function main(){
           if(blocked)return {source:s,pages:0,jobs:[],reason:blocked}
         }
       }
+      if(s==='jobinja'&&process.env.JOBINJA_APPROVED_FEED_URL){
+        try{return await require('./jobinja-feed.cjs').approvedJobinjaFeed(process.env.JOBINJA_APPROVED_FEED_URL,parse,now)}
+        catch{console.warn('Jobinja approved feed unavailable');return {source:s,jobs:[],pages:0,reason:'approved feed unavailable'}}
+      }
       const r=await collect(browser,s,now)
       if((!r.reason||r.reason==='timeout') && ['jobvision','irantalent'].includes(s))await enrich(browser,r.jobs,prior,now)
       return r

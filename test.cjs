@@ -151,3 +151,10 @@ test('normalized entity aliases',()=>{
  const {entityKey}=require('./entity-key.cjs')
  assert.equal(entityKey('city','Tehran'),'تهران');assert.equal(entityKey('skill','ReactJS'),'react');assert.equal(entityKey('company','  شركت  نمونه '),'شرکت نمونه')
 })
+
+test('approved Jobinja feed validates source and active records',async()=>{
+ const {approvedJobinjaFeed}=require('./jobinja-feed.cjs')
+ const row={url:'https://jobinja.ir/companies/acme/jobs/abc',title:'QA Engineer',company:'Acme',location:'تهران',active:true}
+ const r=await approvedJobinjaFeed('https://example.org/approved',parse,'2026-12-21T00:00:00Z',async()=>({ok:true,status:200,json:async()=>({jobs:[row,row,{...row,active:false},{...row,url:'https://example.org/companies/acme/jobs/abc'}]})}))
+ assert.equal(r.jobs.length,1);assert.equal(r.rejected,2);assert.equal(r.jobs[0].source,'jobinja')
+})

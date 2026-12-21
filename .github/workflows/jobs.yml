@@ -60,6 +60,8 @@ jobs:
       - name: Collect only on schedule, manual run, or initial bootstrap
         if: github.event_name != 'push' || hashFiles('jobs/state.md') == ''
         run: node collect.cjs
+        env:
+          JOBINJA_APPROVED_FEED_URL: ${{ secrets.JOBINJA_APPROVED_FEED_URL }}
       - id: collected
         run: |
           if test -f snapshot/observations.ndjson; then echo 'value=true' >> "$GITHUB_OUTPUT"; else echo 'value=false' >> "$GITHUB_OUTPUT"; fi

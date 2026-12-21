@@ -1,3 +1,6 @@
 # Jobinja access incident
 
 Live probe 50771234742, job 156674172229, returned HTTP 200 with a security challenge, zero links and zero matches on Azure eastus2. This is not a successful crawl. Do not bypass the challenge or falsify freshness. Request an approved feed/API or explicit crawler access from Jobinja. Once authorized, register a trusted dedicated runner with label jobinja-authorized and manually run the probe with authorized_runner enabled. A positive extraction count is required before claiming recovery. The normal production collector still runs on GitHub-hosted infrastructure; production integration must follow successful authorized testing. Do not use an untrusted runner.
+
+## Approved feed integration
+Set repository secret JOBINJA_APPROVED_FEED_URL only after the provider grants access. The adapter expects a JSON object with jobs array, each containing url, title, company, location, active (true for currently published records), optional lines array. A provider-specific mapping may be needed. No feed URL is assumed. Failed feed requests do not refresh existing observations. Duplicate URLs and foreign origins are rejected. The existing public collector remains the default when no approved feed is configured.
