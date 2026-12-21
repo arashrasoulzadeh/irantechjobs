@@ -25,13 +25,14 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
    const max=Math.max(1,...counts)
    return '<svg class="market-spark" viewBox="0 0 100 30" role="img" aria-label="'+esc('اولین مشاهده در هشت بازه هفت روزه: '+counts.join('، '))+'"><polyline points="'+counts.map((n,i)=>(i*14)+','+(28-26*n/max)).join(' ')+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
  }
+ const heat=rows=>{const counts=new Map();for(const j of rows){const t=Date.parse(j.first);if(Number.isFinite(t)) {const d=new Date(t).toISOString().slice(0,10);counts.set(d,(counts.get(d)||0)+1)}}const days=Array.from({length:91},(_,i)=>new Date(Date.parse(now)-(90-i)*86400000).toISOString().slice(0,10));const max=Math.max(1,...days.map(d=>counts.get(d)||0));return '<div class="plot"><h2>فعالیت ۹۱ روز اخیر</h2><div class="heat-grid">'+days.map(d=>'<span title="'+d+' · '+(counts.get(d)||0)+'" aria-label="'+d+' · '+(counts.get(d)||0)+'" style="--heat:'+((counts.get(d)||0)/max)+'"></span>').join('')+'</div><p>تعداد اولین مشاهده در روز (UTC)</p></div>'}
  const sections=[['companies','شرکت‌ها',j=>[j.company]],['cities','شهرها',j=>[j.location]],['skills','تکنولوژی‌ها',j=>j.primary||[]]]
  for(const [key,title,fn] of sections){
    const current=group(jobs,fn),history=group(all,fn)
    const entries=[...current].sort((a,b)=>b[1].length-a[1].length)
    for(const [name,rows] of entries){
      const path=key+'/'+slug(name)+'/'
-     page(path,name,'<p>'+fa(rows.length)+' فرصت فعال · '+fa(history.get(name)?.length||0)+' آگهی در آرشیو</p>'+kpis(rows)+roleGraph(rows)+cards(rows))
+     page(path,name,'<p>'+fa(rows.length)+' فرصت فعال · '+fa(history.get(name)?.length||0)+' آگهی در آرشیو</p>'+kpis(rows)+roleGraph(rows)+(key==='companies'?heat(history.get(name)||[])+graph('مهارت‌های تاریخی',[...group(history.get(name)||[],j=>j.primary||[])].map(([s,v])=>[s,v.length]).sort((a,b)=>b[1]-a[1])):'')+cards(rows))
    }
    page(key+'/',title,graph('بیشترین فرصت فعال',entries.map(([name,rows])=>[name,rows.length]))+'<div class="plots">'+entries.map(([name,rows])=>'<a class="plot" href="'+slug(name)+'/"><h2>'+esc(name)+'</h2><p>'+fa(rows.length)+' فرصت فعال</p>'+spark(history.get(name)||[])+'</a>').join('')+'</div>')
  }
@@ -45,7 +46,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const since=Date.parse(now)-7*86400000
  const recent=all.filter(j=>Date.parse(j.first)>=since&&Date.parse(j.first)<=Date.parse(now))
  const top=[...group(recent,j=>j.primary||[])].sort((a,b)=>b[1].length-a[1].length).slice(0,15)
- page('weekly/','گزارش هفت روز اخیر','<div class="plot"><h2>'+fa(recent.length)+' آگهی تازه مشاهده‌شده</h2><p>تا '+esc(now)+'</p></div><div class="plot"><h2>مهارت‌های پرتکرار</h2>'+top.map(([k,v])=>'<p>'+esc(k)+' · '+fa(v.length)+'</p>').join('')+'</div>')
+ page('weekly/','گزارش هفت روز اخیر',heat(all)+'<div class="plot"><h2>'+fa(recent.length)+' آگهی تازه مشاهده‌شده</h2><p>تا '+esc(now)+'</p></div><div class="plot"><h2>مهارت‌های پرتکرار</h2>'+top.map(([k,v])=>'<p>'+esc(k)+' · '+fa(v.length)+'</p>').join('')+'</div>')
  const median=values=>{const a=values.slice().sort((x,y)=>x-y),i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2}
  const salaryRows=[]
  for(const [dimension,fn] of [['حوزه',j=>labels[j.type]],['سطح',j=>j.level],['شهر',j=>j.location]]){
