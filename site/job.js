@@ -1,3 +1,4 @@
+(()=>{
 const back=document.querySelector('#back')
 if(document.referrer){
   const prev=new URL(document.referrer)
@@ -29,3 +30,5 @@ share.onclick=async()=>{
     setTimeout(()=>share.textContent='کپی لینک',1800)
   }catch{window.prompt('لینک این آگهی',location.href)}
 }
+
+})();
