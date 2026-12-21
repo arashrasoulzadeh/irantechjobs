@@ -11,3 +11,8 @@ for(const name of ['Python','React','Docker','Linux','Java','JavaScript','SQL','
 for(const [name,key] of Object.entries({Tehran:'تهران',Shiraz:'شیراز',Isfahan:'اصفهان',Mashhad:'مشهد',Tabriz:'تبریز'}))add('How many observed jobs in '+name+'?',cities.results.find(x=>x.name===key)?.count||0,'cities')
 for(const [role,key] of Object.entries({backend:'back',frontend:'front',mobile:'mobile',QA:'qa',DevOps:'devops'}))add('What is the median disclosed lower salary bound for '+role+' by period?',salary.results.filter(x=>x.role===key).map(x=>({period:x.period,n:x.n,medianLowerBoundToman:x.medianLowerBoundToman})),'salaries')
 assert.equal(rows.length,30);fs.mkdirSync('snapshot',{recursive:true});fs.writeFileSync('snapshot/citation-benchmark.json',JSON.stringify({snapshot:stats.generatedAt,scope:'Observed snapshot, not market census',questions:rows,externalTests:'not executed'},null,2))
+
+const crypto=require('node:crypto')
+fs.mkdirSync('snapshot/citation-evidence',{recursive:true})
+const evidence=['statistics','skills','cities','salaries'].map(name=>{const file=name+'.json',bytes=fs.readFileSync('dist/data/'+file);fs.writeFileSync('snapshot/citation-evidence/'+file,bytes);return {file,sha256:crypto.createHash('sha256').update(bytes).digest('hex')}})
+const benchmark=JSON.parse(fs.readFileSync('snapshot/citation-benchmark.json'));benchmark.evidence=evidence;fs.writeFileSync('snapshot/citation-benchmark.json',JSON.stringify(benchmark,null,2))

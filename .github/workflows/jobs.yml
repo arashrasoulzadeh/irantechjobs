@@ -85,6 +85,7 @@ jobs:
             snapshot/quality-report.json
             snapshot/link-report.json
             snapshot/citation-benchmark.json
+            snapshot/citation-evidence/
             snapshot/report-manifest.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
