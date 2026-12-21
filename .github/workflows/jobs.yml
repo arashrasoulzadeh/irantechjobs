@@ -57,8 +57,8 @@ jobs:
           else
             echo new > snapshot-base
           fi
-      - name: Collect only on schedule, manual run, or initial bootstrap
-        if: github.event_name != 'push' || hashFiles('jobs/state.md') == ''
+      - name: Collect on schedule, manual run, bootstrap or Telegram rollout
+        if: github.event_name != 'push' || hashFiles('jobs/state.md') == '' || contains(github.event.head_commit.message, '[collect]')
         run: node collect.cjs
         env:
           JOBINJA_APPROVED_FEED_URL: ${{ secrets.JOBINJA_APPROVED_FEED_URL }}
