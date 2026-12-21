@@ -437,3 +437,5 @@ body>header>nav{display:flex!important;flex-wrap:nowrap;align-items:center;justi
 :focus-visible{outline:2px solid #16877d;outline-offset:3px}
 
 .fact-tag{display:inline-flex;align-items:center;margin:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-decoration:none}.fact-tag:hover,.fact-tag:focus-visible{text-decoration:underline}
+
+.update-notice{position:fixed;inset-inline-end:16px;bottom:16px;z-index:1000;padding:10px 16px;border-radius:12px;background:#08776b;color:white;box-shadow:0 3px 14px #0003}
