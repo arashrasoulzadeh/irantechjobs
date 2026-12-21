@@ -22,7 +22,7 @@ function parseMessage(row,channel,now){
  return {...fields(title,safe,location),...rank(title,safe.join(' '),type),source:'telegram',linkedinUrl,title,company,location,type,remote:/دور\s*کار|remote/i.test(row.text),url:'https://t.me/'+channel+'/'+row.id,posted:new Date(row.date).toISOString(),postedField:'telegramMessageDate',seen:now}
 }
 async function collectTelegram(browser,now){
- const jobs=[],seen=new Set();let pages=0,rawCards=0,rejected=0,attempted=0,lastHttp=null,reason=''
+ const jobs=[],seen=new Set();const diagnostics={linkedIn:0,shortLinks:0,jobLinks:0,missingDate:0,older:0,examples:[]};let pages=0,rawCards=0,rejected=0,attempted=0,lastHttp=null,reason=''
  const page=await browser.newPage()
  try{
  await page.route('**/*',r=>['image','media','font'].includes(r.request().resourceType())?r.abort():r.continue())
@@ -38,14 +38,14 @@ async function collectTelegram(browser,now){
  pages++
  const fresh=rows.filter(x=>/^\d+$/.test(x.id)&&!seen.has(channel+'/'+x.id))
  if(!fresh.length)break
- for(const row of fresh){seen.add(channel+'/'+row.id);rawCards++;const j=parseMessage(row,channel,now);if(j)jobs.push(j);else rejected++}
+ for(const row of fresh){seen.add(channel+'/'+row.id);rawCards++;const links=row.links||[];if(links.some(x=>/linkedin\.com/i.test(x)))diagnostics.linkedIn++;if(links.some(x=>/lnkd\.in/i.test(x)))diagnostics.shortLinks++;if(linkedinJob(links))diagnostics.jobLinks++;if(!Number.isFinite(Date.parse(row.date)))diagnostics.missingDate++;if(Date.parse(now)-Date.parse(row.date)>=7*86400000)diagnostics.older++;const j=parseMessage(row,channel,now);if(j)jobs.push(j);else {rejected++;if(diagnostics.examples.length<15)diagnostics.examples.push({id:row.id,date:row.date,lines:row.text.split('\n').slice(0,5).map(x=>x.replace(/https?:\S+|\S*@\S+|[۰-۹0-9]{7,}/g,'[redacted]').slice(0,140)),linkTypes:links.map(x=>{try{const u=new URL(x);return u.hostname+(/\/jobs\/view\//.test(u.pathname)?'/jobs/view/':'')}catch{return 'invalid'}})})}}
  before=String(Math.min(...fresh.map(x=>Number(x.id))))
  if(fresh.some(x=>Date.parse(now)-Date.parse(x.date)>=7*86400000))break
  }
  }
  }catch(e){reason='collection failed';console.warn('telegram',e.message.split('\n')[0])}finally{await page.close()}
  if(!jobs.length&&!reason)reason='no matching tech posts'
- console.log('telegram diagnostics',JSON.stringify({pages,rawCards,rejected,count:jobs.length,attempted,lastHttp,reason}))
+ console.log('telegram diagnostics',JSON.stringify({pages,rawCards,rejected,count:jobs.length,attempted,lastHttp,reason,diagnostics}))
  return {source:'telegram',jobs,pages,rawCards,rejected,attempted,lastHttp,reason}
 }
 module.exports={parseMessage,collectTelegram,linkedinJob}
