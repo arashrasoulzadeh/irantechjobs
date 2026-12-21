@@ -66,28 +66,32 @@ async function collect(browser,source,now){
   const page=await browser.newPage()
   const jobs=[]
   const found=require('./meta.cjs').publicDates(page,new URL(urls[0]).hostname.replace(/^www\./,''))
-  let pages=0,reason='',errors=0
+  let pages=0,reason='',errors=0,rawCards=0,rejected=0,attempted=0,lastHttp=null
   try {
     await page.route('**/*',r=>['image','media','font'].includes(r.request().resourceType())?r.abort():r.continue())
     for(const url of urls){
       try{
+        attempted++
         const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000})
+        lastHttp=res?.status()??null
+        if(!res){errors++;continue}
 
         if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())) {reason=String(res.status());break}
         errors=0
         if(!res.ok()) continue
-        await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:6000}).catch(()=>{})
+        await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:source==='jobinja'?12000:6000}).catch(()=>{})
         await page.waitForTimeout(350)
         const rows=await page.evaluate(extract,pattern.source)
         if(!rows.length&&/complete the security check|checking your browser/i.test(await page.locator('body').innerText({timeout:3000}))){
           reason='challenge'
           break
         }
+        rawCards+=rows.length
         if(rows.length) pages++
         for(const row of rows){
-          try{const job=parse(source,row);if(job)jobs.push({...job,seen:now})}catch(e){console.warn(source,'invalid card',e.message)}
+          try{const job=parse(source,row);if(job)jobs.push({...job,seen:now});else rejected++}catch(e){console.warn(source,'invalid card',e.message)}
         }
-      }catch(e){console.warn(source,e.message.split('\n')[0]); if(++errors>=3){reason='timeout';break}}
+      }catch(e){console.warn(source,e.message.split('\n')[0]); if(++errors>=(source==='jobinja'?5:3)){reason='timeout';break}}
     }
   }finally{await page.close()}
   const unique=merge([],jobs,now)
@@ -98,7 +102,9 @@ async function collect(browser,source,now){
   console.log(source,'listing dates',unique.filter(j=>j.posted).length)
   console.log(source,pages,'pages with links,',unique.length,'matches')
   if(!unique.length) console.log('::warning::No matches from '+source+' ('+(reason||'no matching cards')+')')
-  return {source,jobs:unique,pages,reason}
+  if(!unique.length&&!reason)reason=rawCards?'all cards rejected':'no listing links'
+  console.log(source,'diagnostics',JSON.stringify({attempted,lastHttp,rawCards,rejected,pages,reason}))
+  return {source,jobs:unique,pages,reason,attempted,lastHttp,rawCards,rejected}
 }
 function merge(previous,fresh,now){
   const map=new Map()
@@ -129,7 +135,7 @@ async function main(){
   let results=[]
   if(!process.argv.includes('--offline')){
     const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
-    try{results=await Promise.all(Object.keys(sources).map(async s=>{
+    try{results=await Promise.all(Object.keys(sources).filter(s=>!process.env.ITJ_SOURCE||s===process.env.ITJ_SOURCE).map(async s=>{
       if(['jobvision','irantalent'].includes(s)){
         // Fill missing dates from the previous collection without renewing the listing's seen time.
         const backlog=active(previous,now).filter(j=>j.source===s&&!j.posted&&!j.detailsAt)
@@ -145,7 +151,7 @@ async function main(){
     }))}finally{await browser.close()}
   }
   console.log('Roles',JSON.stringify(Object.fromEntries(Object.keys(labels).map(t=>[t,results.flatMap(r=>r.jobs).filter(j=>j.type===t).length]))))
-  const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length}]))
+  const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length,attempted:r.attempted,lastHttp:r.lastHttp,rawCards:r.rawCards,rejected:r.rejected}]))
   const fresh=results.flatMap(r=>r.jobs)
   for(const j of fresh){
     const key=id(j),old=prior.get(key)
@@ -170,5 +176,5 @@ async function main(){
   console.log('Archive',saved.jobs.length,'posted',saved.jobs.filter(j=>j.posted).length,'tech',saved.jobs.filter(j=>j.primary.length).length,'revisions',saved.jobs.reduce((n,j)=>n+j.revision,0))
   fs.writeFileSync('snapshot/observations.ndjson',fresh.map(j=>JSON.stringify({...j,id:id(j)})).join('\n')+'\n')
 }
-module.exports={role,parse,merge,extract,sources}
+module.exports={role,parse,merge,extract,sources,collect}
 if(require.main===module) main().catch(e=>{console.error(e);process.exitCode=1})

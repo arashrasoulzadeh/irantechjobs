@@ -1,0 +1,19 @@
+name: Jobinja live crawl probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['collect.cjs','jobinja-probe.cjs','.github/workflows/jobinja-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.56.1
+      - run: node jobinja-probe.cjs
