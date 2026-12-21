@@ -8,7 +8,7 @@ const shapes={
   back:'M3 3h18v7H3ZM3 14h18v7H3ZM6 6.5h1m-1 11h1m6-11h5m-5 11h5',
   devops:'M12 12C9 7 8 6 6 6c-6 0-6 12 0 12 4 0 8-12 12-12 6 0 6 12 0 12-2 0-3-1-6-6Z',
   product:'M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13',
-  qa:'M12 2l9 4v5c0 6-5 10-9 11-4-1-9-5-9-11V6ZM8 12l3 3 5-6'
+  qa:'M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v5H9ZM8 14l3 3 5-6'
 }
 Object.assign(shapes,{
  python:'M12 3H7a3 3 0 0 0-3 3v4h8V8H8m4-5h5a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-5m0 7h5a3 3 0 0 0 3-3v-4h-8v2h4m-4 5H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3h5M8 6h.1M16 18h.1',
@@ -30,10 +30,10 @@ function jobIcon(job){
  const type=typeof job==='string'?job:job?.type
  const title=typeof job==='object'?String(job.title||''):''
  const primary=typeof job==='object'&&Array.isArray(job.primary)?job.primary:[]
- const key=/security|امنیت/i.test(title)?'security':/ui.?ux|ux.?ui|طراح رابط|طراح تجربه/i.test(title)?'design':/network|شبکه/i.test(title)?'network':/support|پشتیبانی/i.test(title)?'support':/database|dba|پایگاه داده/i.test(title)?'database':/cloud|ابر/i.test(title)?'cloud':Object.hasOwn(shapes,type)?type:'briefcase'
+ const key=type==='qa'||/\bqa\b|quality assurance|software test|تضمین کیفیت|تست نرم.?افزار/i.test(title)?'qa':/security|امنیت/i.test(title)?'security':/ui.?ux|ux.?ui|طراح رابط|طراح تجربه/i.test(title)?'design':/network|شبکه/i.test(title)?'network':/support|پشتیبانی/i.test(title)?'support':/database|dba|پایگاه داده/i.test(title)?'database':/cloud|ابر/i.test(title)?'cloud':Object.hasOwn(shapes,type)?type:'briefcase'
  const tech=[title,...primary].map(s=>technologies.find(t=>t[1].test(String(s)))).find(Boolean)
  const start='<svg class="job-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
- if(!tech||tech[0]==='SQL')return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
+ if(key==='qa'||!tech||tech[0]==='SQL')return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
  const ids={'C#':'csharp','C++':'cplusplus','Node.js':'nodejs','Go':'go','AWS':'amazonwebservices','iOS':'apple'}
  const id=ids[tech[0]]||tech[0].toLowerCase()
  return '<span class="job-single-logo" aria-hidden="true">'+start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg><i class="devicon-'+id+'-plain colored"></i></span>'
