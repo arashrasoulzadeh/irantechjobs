@@ -12,3 +12,9 @@ for(const [file,source] of Object.entries(assets)){
   const target=source.includes('LICENSE')?dir+'/'+fs.readdirSync(dir).find(f=>/^licen[cs]e(\.|$)/i.test(f)):'node_modules/'+source
   fs.copyFileSync(target,'site/vendor/'+file)
 }
+
+const fontRoot='node_modules/vazirmatn'
+const font=fontRoot+'/fonts/webfonts/Vazirmatn[wght].woff2'
+fs.copyFileSync(font,'site/vendor/vazirmatn.woff2')
+const license=fs.readdirSync(fontRoot).find(f=>/^(ofl|license)(\.|$)/i.test(f))
+if(license)fs.copyFileSync(fontRoot+'/'+license,'site/vendor/vazirmatn-license.txt')
