@@ -38,6 +38,8 @@ const pickerKeys=['company','tech','city','level','floor','source']
 const filters=['q',...pickerKeys,'sort','pay','remote']
 const jq=window.jQuery
 const index=new Map()
+let searchWorker=null,workerRequest=0,workerScores=null,workerQuery=null
+function backgroundSearch(q){if(!searchWorker)return render();const intent=JobSearch.intent(q),plain=intent.rest.split(/\\s+/).filter(t=>!/^(?:remote|salary:\\d+\\+?|-\\S+)$/i.test(t)).join(' ');const id=++workerRequest;searchWorker.postMessage({type:'search',id,q:plain})}
 const otherCompany='__other_companies__'
 let topCompanies=new Set()
 function sync(key){
@@ -213,7 +215,7 @@ function render(keep=false){
         if(/^salary:/i.test(command)&&!(j.salary?.minToman>=Number(command.slice(7).replace('+',''))*1e6))return 0
         if(command.startsWith('-')&&JobSearch.score(index.get(j),JobSearch.words(command.slice(1))))return 0
       }
-      return JobSearch.score(index.get(j),terms)
+      return workerQuery===q&&workerScores?workerScores.get(j):JobSearch.score(index.get(j),terms)
     })
   let commandBar=$('search-commands')
   if(!commandBar){commandBar=add(document.createDocumentFragment(),'div','','tags');commandBar.id='search-commands';$('results').before(commandBar)}
@@ -405,6 +407,7 @@ async function start(){
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
   })
   for(const job of jobs)index.set(job,JobSearch.index(job))
+  try{searchWorker=new Worker(new URL('search-worker.js?v='+(document.body.dataset.build||'current'),root));searchWorker.onmessage=e=>{if(e.data.id!==workerRequest)return;workerScores=new Map(jobs.map((j,i)=>[j,e.data.scores[i]]));workerQuery=$('q').value.trim();render()};searchWorker.onerror=()=>{searchWorker.terminate();searchWorker=null;render()};searchWorker.postMessage({type:'init',jobs})}catch{}
   const overview=$('home-overview')||add(document.createDocumentFragment(),'div','','market-kpis home-kpis')
   overview.replaceChildren();overview.removeAttribute('aria-busy')
   for(const [label,value] of [['فرصت فعال',jobs.length],['شرکت فعال',new Set(jobs.map(j=>j.company).filter(Boolean)).size],['حقوق اعلام‌شده',jobs.filter(j=>j.salary?.raw).length],['دورکاری یا ترکیبی',jobs.filter(j=>j.remote||j.mode==='ترکیبی').length]]){const item=add(overview,'div');add(item,'b',num(value));add(item,'span',label)}
@@ -455,7 +458,7 @@ async function start(){
   $('saved').onclick=()=>{only=!only;render()}
   $('pay').onchange=$('remote').onchange=render
   let searchTimer
-  $('q').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),150)}
+  $('q').oninput=()=>{clearTimeout(searchTimer);workerRequest++;workerScores=null;searchTimer=setTimeout(()=>backgroundSearch($('q').value.trim()),150)}
   $('reset').onclick=()=>{
     mySkills.clear();try{localStorage.removeItem('itj.skills')}catch{}
     $('skill-match')?.dispatchEvent(new Event('skills-reset'))
