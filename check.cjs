@@ -24,6 +24,9 @@ async function check(){
     assert.equal(resolve(src.match(/<img src="([^"]+logo.svg[^"]*|logo.svg[^"]*)"/)[1]),root+'logo.svg')
     assert.equal(resolve(src.match(/rel="icon"[^>]+href="([^"]+)"/)[1]),root+'logo.svg')
   }
+  assert.ok(fs.statSync('dist/jobs.json').size<20*1024*1024,'jobs payload budget')
+  assert.ok(fs.statSync('dist/style.css').size<512*1024,'CSS budget')
+  for(let n=1;n<=pages;n++){const src=fs.readFileSync('dist/'+(n===1?'':'page/'+n+'/')+'index.html','utf8');assert.ok(new RegExp('data-page="'+n+'"').test(src),'page metadata '+n)}
   const ids=new Set()
   for(const j of history.jobs){
     assert.ok(!ids.has(j.id))
