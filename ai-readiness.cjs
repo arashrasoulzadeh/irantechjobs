@@ -1,5 +1,5 @@
 const fs=require('node:fs')
-function entityKey(kind,value){const s=String(value??'').normalize('NFKC').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,' ').trim().toLowerCase();const aliases={city:{tehran:'تهران',shiraz:'شیراز',isfahan:'اصفهان',esfahan:'اصفهان',mashhad:'مشهد',tabriz:'تبریز',karaj:'کرج'},skill:{'nodejs':'node.js','node js':'node.js','reactjs':'react','react.js':'react','javascript':'javascript','js':'javascript','typescript':'typescript','ts':'typescript','postgres':'postgresql','postgresql':'postgresql','c sharp':'c#','dotnet':'.net'}};return Object.hasOwn(aliases[kind]||{},s)?aliases[kind][s]:s}
+const {entityKey}=require('./entity-key.cjs')
 module.exports=function({jobs,all,now,base,head,esc,write,finish,link}){
  const provenance={schemaVersion:2,generatedAt:now,geography:'Iran',population:'Active observed listings unless explicitly archived',sourceIds:[...new Set(all.map(j=>j.source))],sourceUrls:[...new Set(all.flatMap(j=>{try{return [new URL(j.url).origin]}catch{return []}}))],missingValue:null,source:base+'data/',methodology:base+'methodology/',salaryUnit:'toman',coverage:'Observed technology vacancies in Iran; not a census'}
  const save=(name,rows)=>write('data/'+name+'.json',JSON.stringify({...provenance,count:rows.length,results:rows}))

@@ -1,5 +1,6 @@
 const fs=require('node:fs')
 const crypto=require('node:crypto')
+const {entityKey}=require('./entity-key.cjs')
 module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,labels}){
  const paths=[],bodies=new Map()
  const salaryFloor=j=>{const s=j.salary;return Number.isFinite(s?.minToman)&&s.minToman>0?s.minToman:null}
@@ -33,6 +34,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const heat=rows=>{const counts=new Map();for(const j of rows){const t=Date.parse(j.first);if(Number.isFinite(t)) {const d=new Date(t).toISOString().slice(0,10);counts.set(d,(counts.get(d)||0)+1)}}const days=Array.from({length:91},(_,i)=>new Date(Date.parse(now)-(90-i)*86400000).toISOString().slice(0,10));const max=Math.max(1,...days.map(d=>counts.get(d)||0));return '<div class="plot"><h2>فعالیت ۹۱ روز اخیر</h2><div class="heat-grid">'+days.map(d=>'<span title="'+d+' · '+(counts.get(d)||0)+'" aria-label="'+d+' · '+(counts.get(d)||0)+'" style="--heat:'+((counts.get(d)||0)/max)+'"></span>').join('')+'</div><p>تعداد اولین مشاهده در روز (UTC)</p></div>'}
  const marketScore=rows=>{const n=rows.length;if(!n)return '';const demand=Math.min(100,100*n/Math.max(1,jobs.length)),diversity=100*new Set(rows.map(j=>j.company).filter(Boolean)).size/n,transparency=100*rows.filter(j=>j.salary?.raw).length/n;const score=Math.round((demand+diversity+transparency)/3);return '<div class="plot"><h2>شاخص توصیفی بازار: '+fa(score)+' از ۱۰۰</h2><p>میانگین سهم آگهی فعال، تنوع شرکت و پوشش حقوق؛ بدون پیش‌بینی یا ارزیابی رقابت.</p>'+graph('اجزای شاخص',[['سهم آگهی',demand],['تنوع شرکت',diversity],['پوشش حقوق',transparency]],'٪')+'</div>'}
  const sections=[['companies','شرکت‌ها',j=>[j.company]],['cities','شهرها',j=>[j.location]],['skills','تکنولوژی‌ها',j=>j.primary||[]]]
+
  for(const [key,title,fn] of sections){
    const current=group(jobs,fn),history=group(all,fn)
    const entries=[...current].sort((a,b)=>b[1].length-a[1].length)
@@ -41,6 +43,13 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
      page(path,name,'<p>'+fa(rows.length)+' فرصت فعال · '+fa(history.get(name)?.length||0)+' آگهی در آرشیو</p>'+kpis(rows)+roleGraph(rows)+(key==='skills'?marketScore(rows):'')+(key==='companies'?heat(history.get(name)||[])+graph('مهارت‌های تاریخی',[...group(history.get(name)||[],j=>j.primary||[])].map(([s,v])=>[s,v.length]).sort((a,b)=>b[1]-a[1])):'')+cards(rows))
    }
    page(key+'/',title,graph('بیشترین فرصت فعال',entries.map(([name,rows])=>[name,rows.length]))+'<div class="plots">'+entries.map(([name,rows])=>'<a class="plot" href="'+slug(name)+'/"><h2>'+esc(name)+'</h2><p>'+fa(rows.length)+' فرصت فعال</p>'+spark(history.get(name)||[])+'</a>').join('')+'</div>')
+ }
+ const kinds={companies:'company',cities:'city',skills:'skill'}
+ for(const [section,title,fn] of sections){
+   const groups=group(jobs,j=>fn(j).map(v=>entityKey(kinds[section],v)))
+   const rows=[...groups].map(([key,items])=>({key,count:items.length,aliases:[...new Set(items.flatMap(fn).filter(v=>entityKey(kinds[section],v)===key))],url:base+section+'/'+slug(key)+'/'}))
+   for(const row of rows){const path=section+'/'+slug(row.key)+'/';const items=groups.get(row.key);page(path,row.key,'<p>'+fa(row.count)+' فرصت فعال · '+esc(row.aliases.join('، '))+'</p>'+kpis(items)+roleGraph(items)+cards(items))}
+   write(section+'/normalized.json',JSON.stringify({generatedAt:now,results:rows}))
  }
  fs.mkdirSync('dist/feeds',{recursive:true})
  for(const [key,title] of Object.entries(labels)){
