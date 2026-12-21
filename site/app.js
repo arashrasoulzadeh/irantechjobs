@@ -229,7 +229,8 @@ function render(keep=false){
   showCounts(counts)
   $('sort').options[0].text=terms.length?'مرتبط‌ترین‌ها':'جدیدترین‌ها'
   sync('sort')
-  ranked.sort((a,b)=>(sort==='quality'?completeness(b.j)-completeness(a.j)||Date.parse(b.j.seen)-Date.parse(a.j.seen):0)||(sort==='salary'?(b.j.salary?.minToman||0)-(a.j.salary?.minToman||0):0)||b.score-a.score)
+  const fit=j=>{const skills=[...new Set(j.primary||[])];return skills.length?skills.filter(s=>mySkills.has(s)).length/skills.length:0}
+  ranked.sort((a,b)=>(sort==='match'&&mySkills.size?fit(b.j)-fit(a.j):0)||(sort==='quality'?completeness(b.j)-completeness(a.j)||Date.parse(b.j.seen)-Date.parse(a.j.seen):0)||(sort==='salary'?(b.j.salary?.minToman||0)-(a.j.salary?.minToman||0):0)||b.score-a.score)
   const rows=ranked.map(entry=>entry.j)
   $('count').textContent=num(rows.length)+' فرصت شغلی'+(only?' نشان‌شده':'')
   let summary=$('salary-summary')
