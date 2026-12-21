@@ -241,8 +241,7 @@ function render(keep=false){
     if(!s)continue
     const bounds=[s.minToman,s.maxToman].filter(v=>Number.isFinite(v)&&v>0)
     if(!bounds.length)continue
-    if(!s.period||/^(unknown|unspecified|نامشخص|none)$/i.test(String(s.period).trim()))continue
-    const key=s.period
+    const key=!s.period||/^(unknown|unspecified|نامشخص|none)$/i.test(String(s.period).trim())?'نامشخص':s.period
     if(!groups.has(key))groups.set(key,[])
     groups.get(key).push(bounds)
   }
