@@ -34,7 +34,7 @@ for(let n=1;n<=pages;n++){
   const prefix=n===1?'':'../../'
   fs.mkdirSync('dist/'+path,{recursive:true})
   const rows=jobs.slice((n-1)*pageSize,n*pageSize)
-  const list=rows.map(j=>'<article><div class="badge '+j.type+'">'+icon(j.type)+'</div><div class="info"><a href="'+prefix+link(j)+'">'+esc(j.title)+'</a><div class="meta">'+esc([j.company,j.location,j.salary?.raw,j.mode,...j.primary].filter(Boolean).join(' · '))+'</div></div></article>').join('')
+  const list=rows.map(j=>'<article><div class="badge '+j.type+'">'+icon(j)+'</div><div class="info"><a href="'+prefix+link(j)+'">'+esc(j.title)+'</a><div class="meta">'+esc([j.company,j.location,j.salary?.raw,j.mode,...j.primary].filter(Boolean).join(' · '))+'</div></div></article>').join('')
   const adjacent=[[n-1,'prev','قبلی'],[n+1,'next','بعدی']].filter(([i])=>i>0&&i<=pages)
   const pager=adjacent.map(([i,rel,label])=>'<a rel="'+rel+'" href="'+(prefix+pagePath(i)||'./')+'">'+label+'</a>').join('')
   const index=fs.readFileSync('site/index.html','utf8')
