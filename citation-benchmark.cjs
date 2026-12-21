@@ -1,0 +1,13 @@
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const read=n=>JSON.parse(fs.readFileSync('dist/data/'+n+'.json','utf8'))
+const stats=read('statistics'),skills=read('skills'),cities=read('cities'),salary=read('salaries')
+const rows=[],base=stats.methodology.replace(/methodology\/$/,'')
+function add(question,answer,file){rows.push({question,expectedAnswer:answer,citation:base+'data/'+file+'.json',snapshot:stats.generatedAt})}
+add('How many active jobs are observed?',stats.active,'statistics')
+add('How many archived jobs are observed?',stats.archived,'statistics')
+add('How many salary disclosures are observed?',stats.salaryDisclosed,'statistics')
+for(const [role,key] of Object.entries({backend:'back',frontend:'front',mobile:'mobile',QA:'qa',AI:'ai',DevOps:'devops',data:'data'}))add('How many '+role+' jobs are observed?',stats.roles.find(x=>x.name===key)?.count||0,'statistics')
+for(const name of ['Python','React','Docker','Linux','Java','JavaScript','SQL','Flutter','Kubernetes','TypeScript'])add('How many active jobs mention '+name+'?',skills.results.find(x=>x.name===name.toLowerCase())?.count||0,'skills')
+for(const [name,key] of Object.entries({Tehran:'تهران',Shiraz:'شیراز',Isfahan:'اصفهان',Mashhad:'مشهد',Tabriz:'تبریز'}))add('How many observed jobs in '+name+'?',cities.results.find(x=>x.name===key)?.count||0,'cities')
+for(const [role,key] of Object.entries({backend:'back',frontend:'front',mobile:'mobile',QA:'qa',DevOps:'devops'}))add('What is the median disclosed lower salary bound for '+role+' by period?',salary.results.filter(x=>x.role===key).map(x=>({period:x.period,n:x.n,medianLowerBoundToman:x.medianLowerBoundToman})),'salaries')
+assert.equal(rows.length,30);fs.mkdirSync('snapshot',{recursive:true});fs.writeFileSync('snapshot/citation-benchmark.json',JSON.stringify({snapshot:stats.generatedAt,scope:'Observed snapshot, not market census',questions:rows,externalTests:'not executed'},null,2))

@@ -34,3 +34,6 @@ Run manually in ChatGPT, Gemini and Perplexity; record UTC date, answer, cited U
 | What is the median disclosed lower salary bound for mobile by period? | /data/salaries.json; n >= 3 |
 | What is the median disclosed lower salary bound for QA by period? | /data/salaries.json; n >= 3 |
 | What is the median disclosed lower salary bound for DevOps by period? | /data/salaries.json; n >= 3 |
+
+## Reproducible answer key
+Run node citation-benchmark.cjs after building. The quality-report artifact includes citation-benchmark.json with 30 snapshot-specific expected answers and canonical evidence URLs. Empty salary arrays indicate no eligible groups; null medians indicate insufficient samples. Compare external responses against the same snapshot. External tests remain unexecuted.
