@@ -57,7 +57,7 @@ jobs:
           else
             echo new > snapshot-base
           fi
-      - name: Collect on schedule, manual run, bootstrap or Telegram rollout
+      - name: Collect on schedule, manual run, bootstrap or explicit refresh
         if: github.event_name != 'push' || hashFiles('jobs/state.md') == '' || contains(github.event.head_commit.message, '[collect]')
         run: node collect.cjs
         env:

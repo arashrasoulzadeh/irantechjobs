@@ -7,7 +7,6 @@ const more=['Tech Lead','Data Engineer','Full Stack','Machine Learning','Android
 const terms = [...more.slice(0,5),'frontend','backend','devops','product manager','QA',...more.slice(5),'React','تست نرم افزار','مدیر محصول','Python','Java','C#','Node.js','PHP','Go','Security Engineer','SRE','Cloud Engineer','Database Administrator','Business Analyst','UI UX','Software Engineer']
 const category = 'https://jobinja.ir/jobs?filters%5Bjob_categories%5D%5B%5D='+encodeURIComponent('وب،‌ برنامه‌نویسی و نرم‌افزار')
 const sources = {
-  telegram: [/^\/job_farsi\/\d+$/, ['https://t.me/s/job_farsi']],
   jobinja: [/^\/companies\/[^/]+\/jobs\/[\w-]+/, [category, category+'&page=2', ...terms.map(q=>'https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B%5D='+encodeURIComponent(q))]],
   irantalent: [/^\/(?:en\/|fa\/)?job\/[^/]+\/\d+/, terms.slice(0,-3).map(q=>({frontend:'frontend-developer',backend:'backend-developer',QA:'quality-assurance'}[q]||q.toLowerCase().replaceAll(' ','-'))).map(q=>'https://www.irantalent.com/en/jobs/'+q)],
   jobvision: [/^\/jobs\/\d+/, terms.map(q=>'https://jobvision.ir/jobs/keyword/'+encodeURIComponent(q))],
@@ -137,7 +136,6 @@ async function main(){
   if(!process.argv.includes('--offline')){
     const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
     try{results=await Promise.all(Object.keys(sources).filter(s=>!process.env.ITJ_SOURCE||s===process.env.ITJ_SOURCE).map(async s=>{
-      if(s==='telegram')return require('./telegram.cjs').collectTelegram(browser,now)
       if(['jobvision','irantalent'].includes(s)){
         // Fill missing dates from the previous collection without renewing the listing's seen time.
         const backlog=active(previous,now).filter(j=>j.source===s&&!j.posted&&!j.detailsAt)
