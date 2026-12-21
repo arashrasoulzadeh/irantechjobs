@@ -47,6 +47,10 @@ async function check(){
   const directories=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('index.html')&&!f.startsWith('jobs/')&&!f.startsWith('page/')&&f!=='index.html')
   assert.equal(locations.length,data.jobs.length+pages+directories.length)
   for(const file of directories)assert.ok(locations.some(u=>u.endsWith('/'+file.replace(/index\.html$/,''))),file+' sitemap entry')
+  for(const name of ['jobs','companies','skills','cities','salaries','statistics','changelog']){const d=JSON.parse(fs.readFileSync('dist/data/'+name+'.json','utf8'));assert.ok(d.generatedAt||d.now,name+' timestamp')}
+  assert.ok(fs.existsSync('dist/sitemap-index.xml'))
+  assert.ok(fs.existsSync('dist/llms-full.txt'))
+  assert.ok(home.includes('<div id="list"><article')||!data.jobs.length)
   if(!process.argv.includes('--browser')||!data.jobs.length)return
   const browser=await chromium.launch({channel:'chrome'})
   try{
