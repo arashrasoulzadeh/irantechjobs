@@ -304,9 +304,11 @@ function render(keep=false){
   const tools=$('job-tools')
   if(!tools.parentElement.matches('details')){const menu=add(document.createDocumentFragment(),'details','','export-menu');add(menu,'summary','ذخیره و دریافت نتایج');tools.before(menu);menu.append(tools)}
   let snapshot=$('export-snapshot');if(!snapshot){snapshot=add(tools,'button','JSON / AI');snapshot.id='export-snapshot'}
-  snapshot.onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),filters:Object.fromEntries(params),count:rows.length,jobs:rows},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='filtered-jobs.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-  let rss=$('export-rss');if(!rss){rss=add(tools,'button','RSS نتایج ↓');rss.id='export-rss'}
-  rss.onclick=()=>{const xml=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');const body='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Iran Tech Jobs filtered snapshot</title><link>'+xml(location.href)+'</link><description>Filtered snapshot</description>'+rows.map(j=>'<item><title>'+xml(j.title)+'</title><link>'+xml(new URL('jobs/'+j.id+'/',root).href)+'</link><guid>'+xml(j.id)+'</guid><description>'+xml([j.company,j.location,j.salary?.raw].filter(Boolean).join(' · '))+'</description></item>').join('')+'</channel></rss>';const u=URL.createObjectURL(new Blob([body],{type:'application/rss+xml'}));const a=document.createElement('a');a.href=u;a.download='filtered-jobs.xml';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+  snapshot.onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),filters:Object.fromEntries(params),count:rows.length,jobs:rows},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  let rss=$('export-rss');if(!rss){rss=add(tools,'button','RSS نتایج');rss.id='export-rss'}
+  rss.onclick=()=>{const xml=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');const body='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Iran Tech Jobs filtered snapshot</title><link>'+xml(location.href)+'</link><description>Filtered snapshot</description>'+rows.map(j=>'<item><title>'+xml(j.title)+'</title><link>'+xml(new URL('jobs/'+j.id+'/',root).href)+'</link><guid>'+xml(j.id)+'</guid><description>'+xml([j.company,j.location,j.salary?.raw].filter(Boolean).join(' · '))+'</description></item>').join('')+'</channel></rss>';const u=URL.createObjectURL(new Blob([body],{type:'text/xml;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  let md=$('export-md');if(!md){md=add(tools,'button','Markdown');md.id='export-md'}
+  md.onclick=()=>{const clean=s=>String(s??'').replace(/[\r\n]+/g,' ').replace(/[<>]/g,'');const content=['# Iran Tech Jobs','', 'Generated: '+new Date().toISOString(),'Filters: '+params.toString(),'Count: '+rows.length,'',...rows.flatMap(j=>['## '+clean(j.title),clean([j.company,j.location,j.salary?.raw,j.level,j.mode].filter(Boolean).join(' · ')),'Skills: '+clean((j.primary||[]).join(', ')),new URL('jobs/'+j.id+'/',root).href,''])].join('\n');const u=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
   const csv=$('export-jobs'),save=$('save-filter'),restore=$('restore-filter'),compare=$('compare-jobs')
   tools.hidden=false
   csv.disabled=!rows.length
@@ -335,7 +337,7 @@ function render(keep=false){
     refresh()
   }
   if(!tools.querySelector('.export-group')){
-    const groups=[['دانلود نتایج',['export-jobs','export-snapshot','export-rss']],['فیلترهای ذخیره‌شده',['save-filter','restore-filter']],['فید شخصی',['personal-feed','open-feed','clear-feed']],['مقایسه',['compare-jobs']]]
+    const groups=[['دانلود نتایج',['export-jobs','export-snapshot','export-rss','export-md']],['فیلترهای ذخیره‌شده',['save-filter','restore-filter']],['فید شخصی',['personal-feed','open-feed','clear-feed']],['مقایسه',['compare-jobs']]]
     for(const [label,ids] of groups){const group=add(tools,'div','','export-group');add(group,'div',label,'export-group-label');const actions=add(group,'div','','export-actions');for(const id of ids){const el=$(id);if(el)actions.append(el)}}
     tools.append($('tool-status'))
   }
