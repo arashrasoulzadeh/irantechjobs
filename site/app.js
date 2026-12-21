@@ -239,7 +239,8 @@ function render(keep=false){
     if(!s)continue
     const bounds=[s.minToman,s.maxToman].filter(v=>Number.isFinite(v)&&v>0)
     if(!bounds.length)continue
-    const key=s.period||'نامشخص'
+    if(!s.period||/^(unknown|unspecified|نامشخص|none)$/i.test(String(s.period).trim()))continue
+    const key=s.period
     if(!groups.has(key))groups.set(key,[])
     groups.get(key).push(bounds)
   }
@@ -314,7 +315,17 @@ function render(keep=false){
   compare.textContent='مقایسه '+num(comparison.size)
   compare.onclick=()=>showComparison()
 
-  let feed=$('personal-feed');if(!feed){feed=add($('job-tools'),'button','ذخیره فید شخصی');feed.id='personal-feed';feed.onclick=()=>{try{localStorage.setItem('itj.feed',new URLSearchParams(location.search).toString());$('tool-status').textContent='فید ذخیره شد'}catch{}};const open=add($('job-tools'),'button','فید من');open.onclick=()=>{try{const p=localStorage.getItem('itj.feed');if(p!==null){const u=new URL(root);u.search=p;location.href=u}}catch{}}}
+  let feed=$('personal-feed')
+  if(!feed){
+    feed=add($('job-tools'),'button','ذخیره فید شخصی');feed.id='personal-feed'
+    const open=add($('job-tools'),'button','فید من');open.id='open-feed'
+    const clear=add($('job-tools'),'button','حذف فید');clear.id='clear-feed'
+    const refresh=()=>{let saved=false;try{saved=localStorage.getItem('itj.feed')!==null}catch{};feed.textContent=saved?'به‌روزرسانی فید با فیلترهای فعلی':'ذخیره فید شخصی';open.hidden=clear.hidden=!saved}
+    feed.onclick=()=>{try{localStorage.setItem('itj.feed',new URLSearchParams(location.search).toString());refresh();$('tool-status').textContent='فید ذخیره شد'}catch{$('tool-status').textContent='ذخیره ناموفق'}}
+    open.onclick=()=>{try{const p=localStorage.getItem('itj.feed');if(p!==null){const u=new URL(root);u.search=p;location.href=u}}catch{}}
+    clear.onclick=()=>{try{localStorage.removeItem('itj.feed');refresh();$('tool-status').textContent='فید حذف شد'}catch{}}
+    refresh()
+  }
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
   const total=Math.ceil(rows.length/pageSize)
