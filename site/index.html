@@ -9,23 +9,14 @@
 <a class="chartlink" href="charts/"><svg viewBox="0 0 24 24"><path d="M4 20V9M11 20V3M18 20v-7"/></svg>نمودارها</a>
 <button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z"/></svg>نشان‌ها <span id="total"></span></button></nav></header>
 <main>
-<section>
-<svg class="art" viewBox="0 0 520 230" aria-hidden="true">
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#75cebc" opacity=".38"/></pattern></defs>
-<path fill="url(#grid)" d="M0 0H520V230H0Z"/>
-<circle cx="209" cy="118" r="71" fill="#ffbf70"/>
-<path fill="#438983" d="M0 132L58 91 100 118 186 70 242 119 286 99 410 170 0 211Z"/>
-<path fill="#a2d9c8" d="M130 101L186 70 223 102 192 88 177 97 180 85Z"/>
-<path fill="#256563" d="M0 116L68 149 126 116 168 132 218 112 293 147 338 130 487 211H0Z"/>
-<g fill="#093b40"><path d="M0 138H22V172H39V155H62V182H84V148H104V163H125V140H146V180H175V152H191V168H218V184H235V160H251V170H265V137H281V178H312V155H335V186H356V172H375V196H420V230H0Z"/>
-<path d="M98 183L108 96 94 77H130L116 96 124 183ZM96 74L104 64H120L128 74ZM109 65L112 10 115 65Z"/></g>
-<path stroke="#ffc37e" stroke-width="3" stroke-dasharray="4 5" d="M5 150H20M5 157H20M128 150H143M128 156H143M316 164H332M98 81H126"/>
-<path stroke="#acf0dc" stroke-width="2" fill="none" d="M270 50q7 0 11 6q3-6 10-6m-43-15q5 0 8 4q3-4 8-4"/>
-</svg>
+<section class="home-hero">
+<svg class="art" viewBox="0 0 160 110" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#bce9e2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="12" width="104" height="70" rx="7" fill="#164c50"/><path d="M22 26h104M30 19h2m5 0h2m5 0h2"/><path d="m48 42-10 9 10 9m18-18 10 9-10 9m-6-21-6 24" stroke="#7ee0c8"/><path d="M87 42h24m-24 9h16m-16 9h21" opacity=".65"/><path d="M15 82h118l9 9H6z" fill="#246166"/><rect x="104" y="62" width="43" height="35" rx="5" fill="#164c50"/><path d="M116 62v-5h19v5m-31 13h43m-24 0v5h5v-5" stroke="#f4d19b"/></g></svg>
 <div class="intro"><h1>فرصت‌های شغلی <em>تک در ایران</em></h1>
 <div class="timing"><span>آخرین به‌روزرسانی <time id="updated">زمان بررسی</time></span><span title="برنامهٔ اجرای گیت‌هاب به وقت تهران، زمان انتشار ممکن است کمی دیرتر باشد">تا اجرای بعدی <b id="timer" dir="ltr">--:--:--</b></span></div>
 <details><summary id="status">وضعیت منابع</summary><div id="sources"></div></details></div>
+<div class="hero-metrics">
 <div id="home-overview" class="market-kpis home-kpis" aria-busy="true"><div><b class="skeleton skeleton-number"> </b><span>فرصت فعال</span></div><div><b class="skeleton skeleton-number"> </b><span>شرکت فعال</span></div><div><b class="skeleton skeleton-number"> </b><span>حقوق اعلام‌شده</span></div><div><b class="skeleton skeleton-number"> </b><span>دورکاری یا ترکیبی</span></div></div>
+</div>
 </section>
 <div class="panel">
 <div class="searchline"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="عنوان، شرکت، شهر یا مهارت…" maxlength="120" autocomplete="off" aria-label="جست‌وجوی شغل"></label>
