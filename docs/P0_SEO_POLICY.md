@@ -1,0 +1,3 @@
+# P0 technical SEO policy
+
+Search and user-directed retrieval crawlers are allowed. GPTBot, ClaudeBot, Google-Extended and CCBot are disallowed as a conservative default pending maintainer review. Robots directives are advisory; on a project subpath, the host-root robots.txt controls crawler behavior. Coordinate with meetarash.ir host configuration. Preserve legacy sitemap.xml and expose sitemap-index.xml. JobPosting is withheld unless a complete source description is available; excerpts are insufficient. GitHub Pages cannot dynamically return HTTP status codes for arbitrary filters. Canonical listing pages omit filter parameters. Validate with node check.cjs --browser and deployed URL inspection. No guarantee of indexing or citation.

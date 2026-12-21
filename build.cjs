@@ -15,7 +15,9 @@ const write=(p,s)=>fs.writeFileSync('dist/'+p,s)
 const link=j=>'jobs/'+j.id+'/'
 const active=new Set(jobs.map(j=>j.id))
 function head(title,description,url,schema){
-  return '<title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')+'</script>'
+  const graph=[{'@type':'Organization','@id':base+'#organization',name:'Iran Tech Jobs',url:base},{'@type':'WebSite','@id':base+'#website',url:base,name:'Iran Tech Jobs',inLanguage:'fa-IR',publisher:{'@id':base+'#organization'}}]; const crumbs=[{'@type':'ListItem',position:1,name:'ایران تک جابز',item:base}];if(url!==base)crumbs.push({'@type':'ListItem',position:2,name:title,item:url});graph.push({'@type':'BreadcrumbList',itemListElement:crumbs});
+
+  return '<title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:url" content="'+esc(url)+'"><meta name="twitter:card" content="summary"><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...schema,isPartOf:{'@id':base+'#website'},publisher:{'@id':base+'#organization'},'@graph':graph}).replaceAll('<','\\u003c')+'</script>'
 }
 fs.cpSync('site','dist',{recursive:true,filter:file=>file!=='site/jobs.json'})
 const sourceHistory={}
@@ -62,7 +64,7 @@ for(const j of all){
 const directoryPaths=require('./market.cjs')({jobs,all,status,now,base,head,esc,write,finish,link,labels})
 directoryPaths.push(...require('./ai-readiness.cjs')({jobs,all,now,base,head,esc,write,finish,link}))
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...Array.from({length:pages},(_,i)=>({path:pagePath(i+1),seen:now})),{path:'data/',seen:now},{path:'charts/',seen:now},...directoryPaths.map(path=>({path,seen:now})),...jobs.map(j=>({path:link(j),seen:j.seen}))].map(j=>'<url><loc>'+esc(base+j.path)+'</loc><lastmod>'+j.seen+'</lastmod></url>').join('')+'</urlset>')
-write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\nSitemap: '+base+'sitemap-index.xml\n')
+write('robots.txt',['# Public search and retrieval are allowed; model training crawlers are disallowed.','User-agent: GPTBot','Disallow: /','User-agent: ClaudeBot','Disallow: /','User-agent: Google-Extended','Disallow: /','User-agent: CCBot','Disallow: /','User-agent: OAI-SearchBot','Allow: /','User-agent: ChatGPT-User','Allow: /','User-agent: Claude-SearchBot','Allow: /','User-agent: PerplexityBot','Allow: /','User-agent: *','Allow: /','Sitemap: '+base+'sitemap.xml','Sitemap: '+base+'sitemap-index.xml',''].join('\n'))
 const sitemapRows=[...Array.from({length:pages},(_,i)=>({path:pagePath(i+1),seen:now})),{path:'data/',seen:now},{path:'charts/',seen:now},...directoryPaths.map(path=>({path,seen:now}))]
 const sitemapGroups={jobs:jobs.map(j=>({path:link(j),seen:j.seen})),companies:sitemapRows.filter(j=>j.path.startsWith('companies/')),reports:sitemapRows.filter(j=>j.path.startsWith('reports/')),pages:sitemapRows.filter(j=>!j.path.startsWith('companies/')&&!j.path.startsWith('reports/'))}
 for(const [name,rows] of Object.entries(sitemapGroups))write('sitemap-'+name+'.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+rows.map(j=>'<url><loc>'+esc(base+j.path)+'</loc><lastmod>'+esc(j.seen)+'</lastmod></url>').join('')+'</urlset>')

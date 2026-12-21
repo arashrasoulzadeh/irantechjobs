@@ -42,6 +42,18 @@ async function check(){
       assert.ok(html.includes('jobs/'+j.id+'/'))
     }
   }
+  const canonicalSet=new Set()
+  for(const file of fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('index.html'))){
+    const src=fs.readFileSync('dist/'+file,'utf8')
+    const canonical=src.match(/rel="canonical" href="([^"]+)"/)?.[1]
+    assert.ok(canonical?.startsWith('https://'),file+' canonical')
+    assert.ok(!canonicalSet.has(canonical),file+' duplicate canonical');canonicalSet.add(canonical)
+    assert.ok(src.match(/<meta name="description" content="[^"]+"/),file+' description')
+    const schema=JSON.parse(src.match(/application\/ld\+json">(.+?)<\/script>/)[1])
+    assert.equal(schema['@context'],'https://schema.org')
+    assert.ok(schema['@graph'].some(n=>n['@type']==='BreadcrumbList'))
+    if(schema.mainEntity?.['@type']==='JobPosting'){const j=schema.mainEntity;assert.ok(!src.includes('noindex')&&j.title&&j.description&&j.hiringOrganization?.name&&Number.isFinite(Date.parse(j.datePosted)),file+' JobPosting eligibility')}
+  }
   const locations=[...map.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
   assert.equal(new Set(locations).size,locations.length)
   const directories=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('index.html')&&!f.startsWith('jobs/')&&!f.startsWith('page/')&&f!=='index.html')
