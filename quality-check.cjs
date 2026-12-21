@@ -14,3 +14,6 @@ const ageHours=(Date.now()-Date.parse(data.generatedAt))/3600000
 if(ageHours>3)warnings.push({issue:'snapshot older than three hours',ageHours})
 const report={checkedAt:new Date().toISOString(),snapshot:data.generatedAt,active:data.jobs.length,pages:files.length,ageHours,warnings}
 fs.mkdirSync('snapshot',{recursive:true});fs.writeFileSync('snapshot/quality-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report))
+
+assert.equal(data.count,data.jobs.length)
+for(const j of data.jobs){assert.equal(typeof j.id,'string');assert.equal(typeof j.title,'string');assert.ok(/^https?:\/\//.test(j.url));assert.ok(Array.isArray(j.skillKeys));assert.equal(new Set(j.skillKeys).size,j.skillKeys.length)}
