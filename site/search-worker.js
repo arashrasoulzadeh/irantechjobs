@@ -1,0 +1,1 @@
+importScripts('search.js');let jobs=[],index=[];onmessage=e=>{const m=e.data;if(m.type==='init'){jobs=m.jobs;index=jobs.map(JobSearch.index);return}if(m.type==='search'){const terms=JobSearch.words(m.q);postMessage({id:m.id,scores:index.map(x=>JobSearch.score(x,terms))})}};
