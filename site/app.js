@@ -314,6 +314,7 @@ function render(keep=false){
   compare.textContent='مقایسه '+num(comparison.size)
   compare.onclick=()=>showComparison()
 
+  let feed=$('personal-feed');if(!feed){feed=add($('job-tools'),'button','ذخیره فید شخصی');feed.id='personal-feed';feed.onclick=()=>{try{localStorage.setItem('itj.feed',new URLSearchParams(location.search).toString());$('tool-status').textContent='فید ذخیره شد'}catch{}};const open=add($('job-tools'),'button','فید من');open.onclick=()=>{try{const p=localStorage.getItem('itj.feed');if(p!==null){const u=new URL(root);u.search=p;location.href=u}}catch{}}}
   $('list').replaceChildren()
   if(!rows.length)add($('list'),'p',jobs.length?'آگهی مطابق این فیلترها پیدا نشد.':'فعلاً آگهی تازه‌ای در دسترس نیست. وضعیت منابع را بررسی کنید.')
   const total=Math.ceil(rows.length/pageSize)
@@ -346,6 +347,9 @@ function render(keep=false){
       if(missing.length)fit.title='مهارت‌های دیگر: '+missing.join('، ')
     }
     const changes=add(info,'div','','job-changes')
+    const norm=s=>String(s||'').normalize('NFKC').toLowerCase().trim()
+    const copies=jobs.filter(x=>x.source!==j.source&&j.company&&norm(x.company)===norm(j.company)&&norm(x.title)===norm(j.title)&&norm(x.location)===norm(j.location))
+    if(copies.length){const sources=add(info,'details','','job-quality');add(sources,'summary','نسخه‌های احتمالی در منابع دیگر');for(const x of copies)link(sources,{url:'jobs/'+x.id+'/'},names[x.source])}
     const age=Date.now()-Date.parse(j.first)
     if(age>=0&&age<86400000)add(changes,'span','تازه مشاهده شده')
     if(Number(j.revision)>1)add(changes,'span','دارای سابقه تغییر')
