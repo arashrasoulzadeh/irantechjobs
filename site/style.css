@@ -370,3 +370,5 @@ body>header>nav{grid-template-columns: minmax(0,220px) minmax(0,1fr) 120px}body>
 .is-loading #q,.is-loading #toggle,.is-loading #sort,.is-loading #saved{pointer-events:none}
 @media(max-width:720px){.skeleton-job{grid-template-columns:36px minmax(0,1fr) 32px;min-height:142px}.skeleton-icon{width:36px;height:42px}.skeleton-role{width:82px;height:34px}.skeleton-number{height:27px}}
 @media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
+.heat-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;max-width:520px;direction:ltr}.heat-grid span{aspect-ratio:1;border-radius:3px;background:rgba(8,119,107,calc(.08 + var(--heat)*.92))}.job-quality a{display:inline-block;margin:4px}
