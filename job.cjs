@@ -19,6 +19,7 @@ ${j.primary.length?block('فناوری‌های اصلی',chips(j.primary)):''}
 ${skills.length?block('مهارت‌های ذکرشده',chips(skills)):''}
 ${j.benefits?.length?block('مزایای ذکرشده',chips(j.benefits)):''}
 ${j.tags?.length?chips(j.tags):''}
+${j.changes?.length&&j.revision>1?block('تغییرات آخرین نسخه','<p>'+esc(j.changes.map(k=>({salary:'حقوق',primary:'فناوری اصلی',skills:'مهارت‌ها',mode:'شیوه همکاری',title:'عنوان',location:'شهر',summary:'شرح موقعیت'}[k]||k)).join('، '))+'</p>'):''}
 ${block('مشخصات آگهی','<dl>'+detail+'</dl>')}
 </article><div><aside class="actionbox"><small>حقوق اعلامی</small><h2>${esc(pay||'اعلام نشده')}</h2>
 <a class="apply" href="${esc(j.url)}" rel="noopener noreferrer" target="_blank">${current?'ارسال رزومه':'بررسی آگهی'} در ${names[j.source]} ↖</a>
