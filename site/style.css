@@ -445,3 +445,8 @@ button.update-notice,button.update-notice:hover,button.update-notice:focus,butto
 button.update-notice:hover{background:#06665c;border-color:#06665c}
 button.update-notice:active{background:#05574e;border-color:#05574e}
 button.update-notice:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #08776b,0 3px 14px #0003}
+
+/* Neutral logo surface preserves original technology brand colors in both themes. */
+.badge:has(.job-single-logo),html[data-theme=dark] .badge:has(.job-single-logo){background:#f8fafc;color:#334155;box-shadow:inset 0 0 0 1px #dce3eb}
+html[data-theme=dark] .badge:has(.job-single-logo){background:#e8edf3;box-shadow:inset 0 0 0 1px #bfcbd8}
+.badge .job-single-logo .job-symbol,html[data-theme=dark] .badge .job-single-logo .job-symbol{color:#475569}
