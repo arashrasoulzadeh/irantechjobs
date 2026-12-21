@@ -22,7 +22,7 @@ function fields(title,lines,city){
 }
 function id(j){
   const parts=new URL(j.url).pathname.split('/').filter(Boolean)
-  const key=j.source==='jobinja'?parts[3]:j.source==='jobvision'?parts[1]:parts.at(-1).split('-').at(-1)
+  const key=j.source==='telegram'?parts.join('-'):j.source==='jobinja'?parts[3]:j.source==='jobvision'?parts[1]:parts.at(-1).split('-').at(-1)
   if(!/^[\w-]+$/.test(key)||!key)throw Error('Invalid job ID')
   return j.source+'-'+key
 }

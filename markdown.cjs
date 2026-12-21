@@ -3,7 +3,7 @@ const path=require('node:path')
 const {isDeepStrictEqual:same}=require('node:util')
 const {labels,role,rank}=require('./taxonomy.cjs')
 const {id}=require('./fields.cjs')
-const hosts={jobinja:'jobinja.ir',jobvision:'jobvision.ir',irantalent:'irantalent.com',linkedin:'linkedin.com'}
+const hosts={telegram:'t.me',jobinja:'jobinja.ir',jobvision:'jobvision.ir',irantalent:'irantalent.com',linkedin:'linkedin.com'}
 const name=n=>'r'+String(n).padStart(5,'0')+'.md'
 function read(file){
   const text=fs.readFileSync(file,'utf8')

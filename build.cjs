@@ -8,7 +8,7 @@ fs.mkdirSync('snapshot',{recursive:true})
 fs.writeFileSync('snapshot/archive.json',JSON.stringify({now,status,jobs:all},null,1))
 const base=(process.env.SITE_URL||'https://meetarash.ir/irantechjobs').replace(/^http:/,'https:').replace(/\/+$/,'')+'/'
 const {labels}=require('./taxonomy.cjs')
-const names={jobinja:'جابینجا',jobvision:'جاب‌ویژن',irantalent:'ایران‌تلنت',linkedin:'لینکدین'}
+const names={telegram:'تلگرام',jobinja:'جابینجا',jobvision:'جاب‌ویژن',irantalent:'ایران‌تلنت',linkedin:'لینکدین'}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const date=s=>new Date(s).toLocaleDateString('fa-IR',{timeZone:'Asia/Tehran',year:'numeric',month:'long',day:'numeric'})
 const write=(p,s)=>fs.writeFileSync('dist/'+p,s)
