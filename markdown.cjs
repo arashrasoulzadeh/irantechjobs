@@ -95,6 +95,9 @@ function createStore(root='jobs',out='snapshot/jobs'){
   return {load,save}
 }
 function active(jobs,now){
-  return jobs.filter(j=>!j.unrelated&&Date.parse(now)-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.parse(now))).sort((a,b)=>b.first.localeCompare(a.first))
+  const rows=jobs.filter(j=>!j.unrelated&&Date.parse(now)-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.parse(now))).sort((a,b)=>b.first.localeCompare(a.first))
+  const key=j=>{try{const u=new URL(j.source==='linkedin'?j.url:j.linkedinUrl);if(!/(^|\.)linkedin\.com$/.test(u.hostname))return null;return u.pathname.match(/^\/jobs\/view\/(?:[^/]*-)?(\d+)\/?$/)?.[1]||null}catch{return null}}
+  const direct=new Set(rows.filter(j=>j.source==='linkedin').map(key).filter(Boolean)),seen=new Set()
+  return rows.filter(j=>{if(j.source!=='telegram')return true;const k=key(j);if(!k)return true;if(direct.has(k)||seen.has(k))return false;seen.add(k);return true})
 }
 module.exports={createStore,active}

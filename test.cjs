@@ -173,3 +173,5 @@ test('telegram accepts recent explicit tech vacancy and rejects unrelated or sta
  const {parseMessage}=require('./telegram.cjs'),now='2026-12-21T12:00:00Z',row={id:'123',date:now,text:'استخدام Backend Developer\nشرکت: Acme\nتهران\nارسال رزومه'}
  const j=parseMessage(row,'job_farsi',now);assert.equal(j.source,'telegram');assert.equal(j.company,'Acme');assert.equal(j.location,'تهران');assert.equal(require('./fields.cjs').id(j),'telegram-job_farsi-123');assert.equal(parseMessage({...row,text:'تبلیغات فروش تهران'},'job_farsi',now),undefined);assert.equal(parseMessage({...row,date:'2026-12-01T00:00:00Z'},'job_farsi',now),undefined)
 })
+
+test('telegram LinkedIn links require real job URL',()=>{const {linkedinJob}=require('./telegram.cjs');assert.equal(linkedinJob(['https://www.linkedin.com/jobs/view/backend-123?trk=x']),'https://www.linkedin.com/jobs/view/123');assert.equal(linkedinJob(['https://linkedin.com/in/person','https://fake-linkedin.com/jobs/view/123']),null)})
