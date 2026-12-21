@@ -158,3 +158,11 @@ test('approved Jobinja feed validates source and active records',async()=>{
  const r=await approvedJobinjaFeed('https://example.org/approved',parse,'2026-12-21T00:00:00Z',async()=>({ok:true,status:200,json:async()=>({jobs:[row,row,{...row,active:false},{...row,url:'https://example.org/companies/acme/jobs/abc'}]})}))
  assert.equal(r.jobs.length,1);assert.equal(r.rejected,2);assert.equal(r.jobs[0].source,'jobinja')
 })
+
+test('duplicate matching normalizes aliases consistently in browser and report',()=>{
+ for(const path of ['site/app.js','authority-check.cjs']){
+ const source=require('node:fs').readFileSync(path,'utf8');const fn=source.match(/function duplicateKey\(j\)\{[\s\S]*?\n\}/)[0];
+ const key=new Function(fn+';return duplicateKey')();const a={company:'شركت نمونه',title:'QA Engineer',location:'Tehran'};
+ assert.equal(key(a),key({company:'شرکت نمونه',title:'qa engineer',location:'تهران'}));assert.equal(key({...a,company:''}),null);assert.notEqual(key(a),key({...a,title:'Senior QA Engineer'}));
+ }
+})

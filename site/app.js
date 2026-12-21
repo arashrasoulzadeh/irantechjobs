@@ -378,7 +378,16 @@ function render(keep=false){
     }
     const changes=add(info,'div','','job-changes')
     const copies=j.company?(duplicateIndex.get(duplicateKey(j))||[]).filter(x=>x.source!==j.source):[]
-    if(copies.length){const sources=add(info,'details','','job-quality');add(sources,'summary','نسخه‌های احتمالی در منابع دیگر');for(const x of copies)link(sources,{url:'jobs/'+x.id+'/'},names[x.source])}
+    if(copies.length){
+      const sources=add(info,'details','','job-quality')
+      add(sources,'summary','آگهی مشابه در '+num(new Set(copies.map(x=>x.source)).size)+' منبع دیگر')
+      add(sources,'p','عنوان، شرکت و شهر یکسان؛ ممکن است فرصت‌های مستقل باشند.')
+      for(const x of copies){
+        const line=add(sources,'div','','duplicate-source')
+        link(line,{url:root.href+'jobs/'+x.id+'/'},names[x.source])
+        add(line,'span',' · '+(x.salary?.raw||'حقوق اعلام نشده')+' · '+(x.mode||'شیوه کار نامشخص'))
+      }
+    }
     const age=Date.now()-Date.parse(j.first)
     if(age>=0&&age<86400000)add(changes,'span','تازه مشاهده شده')
     if(Number(j.revision)>1)add(changes,'span','دارای سابقه تغییر')
@@ -415,7 +424,13 @@ function render(keep=false){
   }
 }
 const duplicateIndex=new Map()
-const duplicateKey=j=>JSON.stringify([j.company,j.title,j.location].map(s=>String(s||'').normalize('NFKC').toLowerCase().trim()))
+function duplicateKey(j){
+ const norm=v=>String(v??'').normalize('NFKC').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim().toLowerCase()
+ const company=norm(j.company),title=norm(j.title),rawCity=norm(j.location)
+ const cities={tehran:'تهران',shiraz:'شیراز',isfahan:'اصفهان',esfahan:'اصفهان',mashhad:'مشهد',tabriz:'تبریز',karaj:'کرج'}
+ const city=Object.hasOwn(cities,rawCity)?cities[rawCity]:rawCity
+ return company&&title&&city?JSON.stringify([company,city,title]):null
+}
 async function start(){
   const response=await fetch(new URL('jobs.json?v='+(document.body.dataset.build||'current'),root),{cache:'default'})
   if(!response.ok)throw new Error('Jobs HTTP '+response.status)
@@ -424,7 +439,7 @@ async function start(){
     const u=new URL(j.url)
     return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===domains[j.source]&&labels[j.type]&&Date.now()-Date.parse(j.seen)<7*86400000&&(!j.expires||Date.parse(j.expires)>Date.now())
   })
-  for(const job of jobs){index.set(job,JobSearch.index(job));const k=duplicateKey(job);if(!duplicateIndex.has(k))duplicateIndex.set(k,[]);duplicateIndex.get(k).push(job)}
+  for(const job of jobs){index.set(job,JobSearch.index(job));const k=duplicateKey(job);if(k){if(!duplicateIndex.has(k))duplicateIndex.set(k,[]);duplicateIndex.get(k).push(job)}}
   try{searchWorker=new Worker(new URL('search-worker.js?v='+(document.body.dataset.build||'current'),root));searchWorker.onmessage=e=>{if(e.data.id!==workerRequest)return;workerScores=new Map(jobs.map((j,i)=>[j,e.data.scores[i]]));workerQuery=$('q').value.trim();render()};searchWorker.onerror=()=>{searchWorker.terminate();searchWorker=null;render()};searchWorker.postMessage({type:'init',jobs})}catch{}
   const overview=$('home-overview')||add(document.createDocumentFragment(),'div','','market-kpis home-kpis')
   overview.replaceChildren();overview.removeAttribute('aria-busy')
