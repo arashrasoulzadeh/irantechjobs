@@ -16,7 +16,9 @@ const tools=[
   tool('job_stats','Count active listings, roles, sources and disclosed salaries in the current snapshot.',{}),
   tool('dataset_metadata','Read dataset provenance and methodology',{}),
   tool('list_entities','Count active jobs by company, skill or city',{kind:{enum:['company','skill','city']},limit:{type:'integer',minimum:1,maximum:30}},['kind']),
-  tool('salary_stats','Median disclosed lower bounds by role and payment period',{})
+  tool('salary_stats','Median disclosed lower bounds by role and payment period',{}),
+  tool('get_entity','Find observed jobs for a normalized company, city or skill',{kind:{enum:['company','skill','city']},name:string,limit:{type:'integer',minimum:1,maximum:30}},['kind','name']),
+  tool('get_report','Read published weekly or monthly report JSON',{period:{enum:['weekly','monthly']},date:string},['period','date'])
 ]
 let snapshot,loaded=0
 async function data(){
@@ -32,6 +34,7 @@ async function data(){
   loaded=Date.now()
   return snapshot
 }
+function entityKey(kind,value){const s=String(value??'').normalize('NFKC').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,' ').trim().toLowerCase();const aliases={city:{tehran:'تهران',shiraz:'شیراز',isfahan:'اصفهان',esfahan:'اصفهان',mashhad:'مشهد',tabriz:'تبریز',karaj:'کرج'},skill:{'nodejs':'node.js','node js':'node.js','reactjs':'react','react.js':'react','javascript':'javascript','js':'javascript','typescript':'typescript','ts':'typescript','postgres':'postgresql','postgresql':'postgresql','c sharp':'c#','dotnet':'.net'}};return aliases[kind]?.[s]||s}
 const norm=v=>String(v||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s-]/g,'')
 const active=j=>!j.unrelated&&Date.now()-Date.parse(j.seen)<604800000&&(!j.expires||Date.parse(j.expires)>Date.now())
 function reference(j){
@@ -40,6 +43,8 @@ function reference(j){
 async function run(name,args){
   const {jobs,now}=await data()
   const meta={now,source,methodology:'https://meetarash.ir/irantechjobs/methodology/',salaryUnit:'toman'}
+  if(name==='get_entity'){const key=entityKey(args.kind,args.name);const rows=jobs.filter(j=>active(j)&&(args.kind==='skill'?[...(j.skills||[]),...(j.primary||[])]:[args.kind==='city'?j.location:j.company]).some(v=>entityKey(args.kind,v)===key));return {...meta,key,count:rows.length,results:rows.slice(0,args.limit||20).map(reference)}}
+  if(name==='get_report'){if(!(args.period==='weekly'?/^\d{4}-\d{2}-\d{2}$/:/^\d{4}-\d{2}$/).test(args.date))throw Error('Invalid report date');const url='https://meetarash.ir/irantechjobs/reports/'+args.period+'/'+args.date+'/page.json';const res=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:'error'});if(!res.ok)throw Error('Report unavailable');return {url,report:await res.json()}}
   if(name==='dataset_metadata')return {...meta,coverage:'Observed vacancies, not a census',total:jobs.length}
   if(name==='list_entities'){const counts=new Map();for(const j of jobs.filter(active))for(const k of new Set((args.kind==='skill'?j.skills||[]:[args.kind==='city'?j.location:j.company]).filter(Boolean)))counts.set(k,(counts.get(k)||0)+1);return {...meta,results:[...counts].sort((a,b)=>b[1]-a[1]).slice(0,args.limit||20).map(([name,count])=>({name,count}))}}
   if(name==='salary_stats'){const groups=new Map();for(const j of jobs.filter(active)){const s=j.salary;if(!Number.isFinite(s?.minToman)||s.minToman<=0)continue;const k=JSON.stringify([j.type,s.period||null]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(s.minToman)}return {...meta,results:[...groups].map(([k,v])=>{v.sort((a,b)=>a-b);const [role,period]=JSON.parse(k);return {role,period,n:v.length,medianLowerBoundToman:v.length>=3?(v[Math.floor((v.length-1)/2)]+v[Math.ceil((v.length-1)/2)])/2:null}})}}

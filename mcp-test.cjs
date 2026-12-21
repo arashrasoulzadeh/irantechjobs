@@ -8,7 +8,7 @@ const p=spawnSync(process.execPath,['mcp.mjs'],{input,encoding:'utf8',env:{...pr
 assert.equal(p.status,0,p.stderr)
 const [hello,list,stats,search,one,bad]=p.stdout.trim().split('\n').map(l=>JSON.parse(l))
 assert.equal(hello.result.protocolVersion,'2025-11-25')
-assert.ok(list.result.tools.length>=6)
+assert.ok(list.result.tools.length>=8)
 const parsed=r=>JSON.parse(r.result.content[0].text)
 assert.equal(parsed(stats).count,parsed(search).total)
 assert.equal(parsed(one).id,job.id)

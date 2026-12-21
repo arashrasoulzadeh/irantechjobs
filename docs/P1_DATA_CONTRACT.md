@@ -1,0 +1,3 @@
+# P1 data contract
+
+Version 2 adds normalized entity keys, observed aliases, job IDs, aggregate envelope schema and citable findings. Original job records and existing entity URLs are preserved. Company normalization is conservative Unicode/case/whitespace matching, not legal-entity resolution. City and skill aliases are explicit, not inferred. Counts are observed records, not deduplicated market totals. Unknown salary periods stay separate. MCP adds get_entity and get_report; report retrieval requires network access. Verify report endpoint paths and schema against deployment. Existing historical reports are reconstructed, not immutable.
