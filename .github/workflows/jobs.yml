@@ -72,6 +72,7 @@ jobs:
       - run: node mcp-test.cjs
       - run: node check.cjs --browser
       - run: node quality-check.cjs
+      - run: node ui-regression.cjs
       - run: node dataset-schema.cjs
       - run: node link-check.cjs
         env:

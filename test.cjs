@@ -139,3 +139,15 @@ test('counts ignore their own selection and include the other filters, search an
   assert.equal(run({saved:true}).counts.company.has('B'),false)
   assert.equal(run({tech:'Go'}).ranked.length,1)
 })
+
+test('exact specification filters and Tehran calendar boundary',()=>{
+ const {extraMatches}=require('./site/search.js')
+ const j={industry:'بانکداری',district:'ونک',contract:'تمام‌وقت',first:'2026-12-20T21:00:00Z',salary:null,benefits:['بیمه']}
+ for(const [k,v] of Object.entries({industry:'بانکداری',district:'ونک',contract:'تمام وقت',firstDay:'2026-12-21',salaryStatus:'unknown',benefit:'بیمه'}))assert.ok(extraMatches(j,new URLSearchParams({[k]:v})),k)
+ assert.ok(!extraMatches(j,new URLSearchParams({industry:'بانک'})))
+ assert.ok(!extraMatches(j,new URLSearchParams({salaryStatus:'disclosed'})))
+})
+test('normalized entity aliases',()=>{
+ const {entityKey}=require('./entity-key.cjs')
+ assert.equal(entityKey('city','Tehran'),'تهران');assert.equal(entityKey('skill','ReactJS'),'react');assert.equal(entityKey('company','  شركت  نمونه '),'شرکت نمونه')
+})
