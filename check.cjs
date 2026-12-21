@@ -137,6 +137,7 @@ async function check(){
     await p.locator('.open').first().click()
     await p.waitForSelector('.apply')
     assert.equal(await p.getAttribute('.md','href'),'job.md')
+    await p.waitForSelector('#bookmark[aria-pressed]')
     await p.click('#bookmark')
     assert.equal(await p.getAttribute('#bookmark','aria-pressed'),'true')
     await p.reload()
