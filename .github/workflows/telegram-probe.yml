@@ -1,0 +1,36 @@
+name: Telegram public channel probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/telegram-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and inspect public channel
+        run: |
+          python - <<'PY'
+          import urllib.request, re, json
+          from html.parser import HTMLParser
+          url='https://t.me/s/job_farsi'
+          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              html=r.read(3000000).decode('utf-8','replace')
+              status=r.status
+          ids=set(re.findall(r'data-post="job_farsi/(\d+)"',html))
+          texts=len(re.findall(r'class="[^"]*tgme_widget_message_text',html))
+          dates=len(re.findall(r'<time[^>]+datetime=',html))
+          report={'http':status,'posts':len(ids),'textBlocks':texts,'timestamps':dates,'postIds':sorted(ids,key=int)}
+          print(json.dumps(report))
+          with open('telegram-probe.json','w') as f: json.dump(report,f)
+          if not ids or not texts: raise SystemExit('No extractable public messages')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: telegram-probe
+          path: telegram-probe.json
