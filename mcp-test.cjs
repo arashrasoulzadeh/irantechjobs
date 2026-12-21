@@ -25,3 +25,5 @@ const results=p2.stdout.trim().split('\n').map(JSON.parse)
 assert.equal(results.length,calls.length)
 for(const [idx,res] of results.entries()){assert.ok(!res.error&&!res.result.isError,calls[idx][0]+': '+JSON.stringify(res));assert.ok(parsed(res))}
 assert.ok(parsed(results[4]).report)
+assert.ok(Number.isInteger(parsed(results[4]).report.count))
+assert.ok(parsed(results[4]).report.periodStart)
