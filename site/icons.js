@@ -34,6 +34,8 @@ function jobIcon(job){
  const tech=[title,...primary].map(s=>technologies.find(t=>t[1].test(String(s)))).find(Boolean)
  const start='<svg class="job-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
  if(!tech)return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
- return start+'<g transform="translate(3 3) scale(1.05)"><path d="'+shapes[key]+'"/></g><g class="tech-symbol"><rect x="17" y="24" width="22" height="15" rx="4" fill="var(--job-icon-chip,#fff)" stroke="currentColor" stroke-width="1"/><text x="28" y="34.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial,sans-serif" font-size="'+(tech[2].length>2?8:10)+'" font-weight="700">'+tech[2]+'</text></g></svg>'
+ const ids={'C#':'csharp','C++':'cplusplus','Node.js':'nodejs','Go':'go','SQL':'postgresql','AWS':'amazonwebservices','iOS':'apple'}
+ const id=ids[tech[0]]||tech[0].toLowerCase()
+ return '<span class="job-icon-stack" aria-hidden="true">'+start+'<g transform="translate(3 3) scale(1.05)"><path d="'+shapes[key]+'"/></g></svg><span class="job-tech-logo"><i class="devicon-'+id+'-plain colored"></i></span></span>'
 }
 if(typeof module!=='undefined')module.exports=jobIcon
