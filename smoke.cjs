@@ -18,6 +18,8 @@ async function test(){
     })
     await p.goto('https://test.invalid/index.html')
     await p.waitForSelector('article')
+    assert.equal(await p.getAttribute('#toggle','aria-expanded'),'true')
+    await p.click('#toggle')
     assert.equal(await p.getAttribute('#toggle','aria-expanded'),'false')
     await p.click('#toggle')
     await p.waitForSelector('#select2-company-container')
