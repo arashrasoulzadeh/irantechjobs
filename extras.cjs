@@ -106,6 +106,8 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>`+match)
     html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><script>try{var t=localStorage.getItem("itj.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>').replace('</body>','<script defer src="'+prefix+'global.js?v='+version+'"></script></body>')
     if(!html.includes('class="export-menu"')&&!/^page\//.test(path)&&path!=='index.html'){const links='<details class="export-menu"><summary>دریافت و ذخیره</summary><a href="'+prefix+'feed.xml">RSS کل آگهی‌ها</a> · <a href="'+prefix+'jobs.json">JSON</a> · <a href="'+prefix+'llms.txt">راهنمای AI</a></details>';html=html.replace('</main>',links+'</main>')}
+    // Load optional typography and icon fonts after the initial render; local CSS remains blocking.
+    html=html.replace('</body>', '<script>window.addEventListener("load",function(){for(const url of ["https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap","https://cdn.jsdelivr.net/npm/devicon@2.17.0/devicon.min.css"]){const l=document.createElement("link");l.rel="stylesheet";l.href=url;if(url.includes("devicon"))l.onload=function(){document.documentElement.classList.add("devicons-ready")};document.head.append(l)}})</script></body>')
     write(path,html)
   }
   return finish
