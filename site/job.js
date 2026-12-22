@@ -31,4 +31,9 @@ share.onclick=async()=>{
   }catch{window.prompt('لینک این آگهی',location.href)}
 }
 
+const revisionDialog=document.querySelector('#revision-dialog')
+if(revisionDialog){
+  document.querySelectorAll('.revision-expand').forEach(button=>button.addEventListener('click',()=>{revisionDialog.querySelector('.revision-text').textContent=button.nextElementSibling.textContent;revisionDialog.showModal()}))
+  revisionDialog.querySelector('.revision-close').onclick=()=>revisionDialog.close()
+}
 })();

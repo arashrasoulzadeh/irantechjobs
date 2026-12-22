@@ -1,4 +1,4 @@
-module.exports=function job({j,esc,labels,names,detail,head,base,link,schema,title,desc,current,related}){
+module.exports=function job({j,esc,labels,names,detail,head,base,link,schema,title,desc,current,related,revisions=[]}){
   const pay=j.salary?.raw?.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>Number(n).toLocaleString('fa-IR'))
   const search=(value,key='q')=>'../../?'+new URLSearchParams({[key]:value}).toString()+'#results'
   const chips=arr=>'<div class="tags">'+arr.map(k=>'<a class="job-tag" href="'+esc(search(k))+'">'+esc(k)+'</a>').join('')+'</div>'
@@ -20,7 +20,7 @@ ${skills.length?block('مهارت‌های ذکرشده',chips(skills)):''}
 ${j.benefits?.length?block('مزایای ذکرشده',chips(j.benefits)):''}
 ${j.tags?.length?chips(j.tags):''}
 ${block('مشخصات آگهی','<dl>'+detail+'</dl>')}
-<details class="revision-history"><summary>سابقه آگهی · نسخهٔ ${esc(Number(j.revision||1).toLocaleString('fa-IR'))}</summary>${j.changes?.length&&j.revision>1?'<p>تغییرات آخرین نسخه: '+esc(j.changes.map(k=>({salary:'حقوق',primary:'فناوری اصلی',skills:'مهارت‌ها',mode:'شیوه همکاری',title:'عنوان',location:'شهر',summary:'شرح موقعیت'}[k]||k)).join('، '))+'</p>':''}<a href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/${esc(j.source)}/${esc(j.id)}" target="_blank" rel="noopener noreferrer">مشاهده نسخه‌های ثبت‌شده ↗</a></details>
+${revisions.length?'<details class="revision-history"><summary>سابقه تغییرات آگهی</summary><p>زمان ثبت تغییر در آرشیو، نه لزوماً زمان ویرایش در منبع.</p>'+revisions.map(v=>'<h3>نسخه '+esc(v.revision)+' · '+esc(v.observedAt||'')+'</h3><div class="revision-table-wrap"><table class="revision-table"><thead><tr><th scope="col">بخش</th><th scope="col">قبل</th><th scope="col">بعد</th></tr></thead><tbody>'+v.changes.map(c=>'<tr><th scope="row">'+esc(c.label)+'</th>'+[c.before,c.after].map(value=>{const t=value==null?'ثبت نشده':typeof value==='object'?(Array.isArray(value)?value.join('، '):value.raw||JSON.stringify(value)):String(value);return '<td>'+esc(t.length>100?t.slice(0,100)+'…':t)+(t.length>100?'<button type="button" class="revision-expand">متن کامل</button><span hidden class="revision-full">'+esc(t)+'</span>':'')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>').join('')+'<a href="history.json">داده ساختاریافته تاریخچه (JSON)</a></details><dialog id="revision-dialog" aria-label="متن کامل تغییر"><button type="button" class="revision-close">بستن</button><p class="revision-text"></p></dialog>':''}
 </article><div><aside class="actionbox"><small>حقوق اعلامی</small><h2>${esc(pay||'اعلام نشده')}</h2>
 <a class="apply" href="${esc(j.url)}" rel="noopener noreferrer" target="_blank">${current?'ارسال رزومه':'بررسی آگهی'} در ${names[j.source]} ↖</a>
 <p>شرح کامل و وضعیت پذیرش رزومه را در سایت اصلی بررسی کنید.</p></aside>

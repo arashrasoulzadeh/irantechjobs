@@ -68,7 +68,12 @@ for(const j of all){
   fs.mkdirSync('dist/'+link(j),{recursive:true})
   const md='jobs/'+j.source+'/'+j.id+'/r'+String(j.revision).padStart(5,'0')+'.md'
   fs.copyFileSync(md,'dist/'+link(j)+'job.md')
-  finish(link(j)+'index.html',require('./job.cjs')({j,esc,labels,names,detail,head,base,link,schema,title,desc,current,related}))
+  const revisions=require('./revision-history.cjs').history(j)
+  if(revisions.length){
+    write(link(j)+'history.json',JSON.stringify({jobId:j.id,sourceUrl:j.url,meaning:'Observed differences between archived snapshots, not confirmed employer edit times',revisions}))
+    schema.subjectOf={'@type':'Dataset',name:'Observed listing revision history',url:base+link(j)+'history.json',encodingFormat:'application/json'}
+  }
+  finish(link(j)+'index.html',require('./job.cjs')({j,esc,labels,names,detail,head,base,link,schema,title,desc,current,related,revisions}))
 }
 write('jobposting-coverage.json',JSON.stringify({generatedAt:now,active:jobs.length,...eligibility}))
 const directoryPaths=require('./market.cjs')({jobs,all,status,now,base,head,esc,write,finish,link,labels})
@@ -79,7 +84,7 @@ const sitemapRows=[...Array.from({length:pages},(_,i)=>({path:pagePath(i+1),seen
 const sitemapGroups={jobs:jobs.map(j=>({path:link(j),seen:j.seen})),companies:sitemapRows.filter(j=>j.path.startsWith('companies/')),reports:sitemapRows.filter(j=>j.path.startsWith('reports/')),pages:sitemapRows.filter(j=>!j.path.startsWith('companies/')&&!j.path.startsWith('reports/'))}
 for(const [name,rows] of Object.entries(sitemapGroups))write('sitemap-'+name+'.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+rows.map(j=>'<url><loc>'+esc(base+j.path)+'</loc><lastmod>'+esc(j.seen)+'</lastmod></url>').join('')+'</urlset>')
 write('sitemap-index.xml','<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(sitemapGroups).map(n=>'<sitemap><loc>'+esc(base+'sitemap-'+n+'.xml')+'</loc></sitemap>').join('')+'</sitemapindex>')
-write('llms.txt',fs.readFileSync('dist/llms.txt','utf8')+'\n## Listing policy\n\n> Public technology vacancies in Iran. Listings expire from the active feed after seven days without observation. Check the original source for availability.\n\n- [Jobs JSON]('+base+'jobs.json): first and seen are observation times, posted is the source date when known. Salary bounds are tomans, period is nullable. Detail URLs follow jobs/{id}/.\n- [Analytics hub]('+base+'analysis/)\n- [Analytics Markdown]('+base+'analysis.md)\n- [Structured analytics JSON]('+base+'analysis.json)\n- [Weekly and monthly report index]('+base+'reports/index.json)\n- [Report archive]('+base+'reports/)\n- [Time series]('+base+'trends.json)\n- [Archive](https://github.com/arashrasoulzadeh/irantechjobs/tree/history)\n- [Sitemap]('+base+'sitemap.xml)\n')
+write('llms.txt',fs.readFileSync('dist/llms.txt','utf8')+'\n## Listing policy\n\n- Job pages with observed changes include a before/after table and a linked history.json dataset. Revision times are observation times, not verified employer edit times. Null means missing in the archived snapshot.\n\n> Public technology vacancies in Iran. Listings expire from the active feed after seven days without observation. Check the original source for availability.\n\n- [Jobs JSON]('+base+'jobs.json): first and seen are observation times, posted is the source date when known. Salary bounds are tomans, period is nullable. Detail URLs follow jobs/{id}/.\n- [Analytics hub]('+base+'analysis/)\n- [Analytics Markdown]('+base+'analysis.md)\n- [Structured analytics JSON]('+base+'analysis.json)\n- [Weekly and monthly report index]('+base+'reports/index.json)\n- [Report archive]('+base+'reports/)\n- [Time series]('+base+'trends.json)\n- [Archive](https://github.com/arashrasoulzadeh/irantechjobs/tree/history)\n- [Sitemap]('+base+'sitemap.xml)\n')
 write('llms-full.txt',fs.readFileSync('dist/llms.txt','utf8')+'\n'+fs.readFileSync('dist/methodology/page.md','utf8'))
 write('trends.json',JSON.stringify(trends))
 fs.writeFileSync('snapshot/trends.json',JSON.stringify(trends,null,1))
