@@ -421,7 +421,8 @@ function render(keep=false){
     status.value=applications[j.id]||''
     status.onclick=e=>e.stopPropagation()
     status.onchange=()=>{if(status.value)applications[j.id]=status.value;else delete applications[j.id];try{localStorage.setItem('itj.applications',JSON.stringify(applications))}catch{}}
-    const sourceInfo=add(footer,'small',names[j.source])
+    const sourceInfo=add(footer,'small','','card-source')
+    add(sourceInfo,'span',names[j.source],'card-source-name')
     add(sourceInfo,'time',j.posted?'انتشار '+date(j.posted):j.estimatedPosted?'انتشار تقریبی '+date(j.estimatedPosted):'مشاهده '+date(j.seen)).dateTime=j.posted||j.estimatedPosted||j.seen
     link(row,detail,'مشاهده جزئیات ←','open')
     row.querySelector('.open').setAttribute('aria-label','مشاهده جزئیات '+j.title)
