@@ -1607,5 +1607,62 @@
    "product": 50,
    "qa": 30
   }
+ },
+ {
+  "now": "2026-12-22T00:32:45.124Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 3,
+    "count": 5,
+    "attempted": 9,
+    "lastHttp": 200,
+    "rawCards": 11,
+    "rejected": 6
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 4,
+    "count": 70,
+    "attempted": 7,
+    "lastHttp": 200,
+    "rawCards": 114,
+    "rejected": 29
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 546,
+  "observed": 75,
+  "newJobs": 1,
+  "paid": 21,
+  "roles": {
+   "front": 2,
+   "back": 3,
+   "mobile": 0,
+   "lead": 7,
+   "data": 29,
+   "full": 29,
+   "ai": 3,
+   "devops": 0,
+   "product": 1,
+   "qa": 1
+  }
  }
 ]
