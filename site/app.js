@@ -369,7 +369,7 @@ function render(keep=false){
     const tags=add(info,'div','','tags')
     const salary=add(tags,'span','','job-salary')
     if(j.salary?.raw)add(salary,'span',j.salary.raw.replace(/Million Toman/i,'میلیون تومان').replace(/and more/i,'و بیشتر').replace(/\d/g,n=>num(+n)),'pay')
-    else add(salary,'span','حقوق اعلام نشده','salary-unknown')
+    else salary.remove()
     add(tags,'span',labels[j.type]||j.type,'mini-badge context-badge')
     for(const skill of (j.primary||[]).slice(0,4))add(tags,'span',skill,'mini-badge tech-badge')
     const required=[...new Set(j.primary||[])]
@@ -392,14 +392,23 @@ function render(keep=false){
       }
     }
     const age=Date.now()-Date.parse(j.first)
-    if(age>=0&&age<86400000)add(changes,'span','تازه مشاهده شده')
-    if(Number(j.revision)>1)add(changes,'span','دارای سابقه تغییر')
+    if(age>=0&&age<86400000){const fresh=add(changes,'span','✦ تازه مشاهده شده','fresh-fact');fresh.title='اولین مشاهده در ۲۴ ساعت اخیر'}
+    
     const remaining=Date.parse(j.expires)-Date.now()
     if(remaining>0&&remaining<=3*86400000)add(changes,'span','نزدیک انقضا')
     if(!changes.children.length)changes.remove()
+    const facts=add(info,'div','','card-facts')
+    for(const [ok,label,path] of [[j.salary?.raw,'حقوق','M3 6h18v12H3z M12 9v6 M9 12h6'],[j.posted,'تاریخ انتشار','M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4'],[j.primary?.length,'مهارت‌ها','M8 6l-6 6 6 6 M16 6l6 6-6 6'],[j.level,'سطح شغلی','M5 19v-5 M12 19V9 M19 19V4'],[j.mode,'شیوه همکاری','M3 5h18v12H3z M8 21h8 M12 17v4'],[j.expires,'مهلت درخواست','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2']]){
+      const fact=add(facts,'span','','card-fact '+(ok?'known':'unknown'))
+      const labelText=label+'؛ '+(ok?'اعلام شده':'اعلام نشده')
+      fact.title=labelText
+      fact.setAttribute('aria-label',labelText)
+      fact.setAttribute('role','img')
+      fact.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><i aria-hidden="true">'+(ok?'✓':'–')+'</i>'
+    }
     const quality=add(info,'details','','job-quality')
     add(quality,'summary','جزئیات و مدیریت آگهی')
-    for(const [ok,label] of [[j.salary?.raw,'حقوق'],[j.posted,'تاریخ انتشار'],[j.primary?.length,'مهارت‌ها'],[j.level,'سطح شغلی'],[j.mode,'شیوه همکاری'],[j.expires,'مهلت درخواست']])add(quality,'span',(ok?'✓ ':'— ')+label)
+
     quality.onclick=e=>e.stopPropagation()
     const actions=add(quality,'div','','job-tools')
     const compareButton=add(actions,'button',comparison.has(j.id)?'✓ مقایسه':'+ مقایسه')
