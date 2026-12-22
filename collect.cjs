@@ -66,33 +66,45 @@ async function collect(browser,source,now){
   const page=await browser.newPage()
   const jobs=[]
   const found=require('./meta.cjs').publicDates(page,new URL(urls[0]).hostname.replace(/^www\./,''))
-  let pages=0,reason='',errors=0,rawCards=0,rejected=0,attempted=0,lastHttp=null
+  let diagnostics={},pages=0,reason='',errors=0,rawCards=0,rejected=0,attempted=0,lastHttp=null
   try {
     await page.route('**/*',r=>['image','media','font'].includes(r.request().resourceType())?r.abort():r.continue())
-    for(const url of urls){
+    const failures=[], retry=[], outcomes={ok:0,notFound:0,timeout:0,network:0,http:0,empty:0}
+    let stopped=false
+    async function visit(url,second=false){
       try{
         attempted++
-        const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000})
+        const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:second?35000:25000})
         lastHttp=res?.status()??null
-        if(!res){errors++;continue}
-
-        if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())) {reason=String(res.status());break}
-        errors=0
-        if(!res.ok()) continue
-        await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:source==='jobinja'?12000:6000}).catch(()=>{})
-        await page.waitForTimeout(350)
+        if(!res)throw Error('No response')
+        if([401,403,429,999].includes(res.status())||/authwall|\/login/.test(page.url())){
+          reason=/authwall|\/login/.test(page.url())?'401':String(res.status());stopped=true
+          return
+        }
+        if(res.status()===404){outcomes.notFound++;failures.push({url,reason:'404'});return}
+        if(!res.ok()){outcomes.http++;failures.push({url,reason:String(res.status())});return}
+        await page.waitForFunction(p=>[...document.links].some(a=>new RegExp(p).test(a.pathname)),pattern.source,{timeout:source==='jobinja'?12000:8000}).catch(()=>{})
         const rows=await page.evaluate(extract,pattern.source)
-        if(!rows.length&&/complete the security check|checking your browser/i.test(await page.locator('body').innerText({timeout:3000}))){
-          reason='challenge'
-          break
-        }
-        rawCards+=rows.length
-        if(rows.length) pages++
-        for(const row of rows){
-          try{const job=parse(source,row);if(job)jobs.push({...job,seen:now});else rejected++}catch(e){console.warn(source,'invalid card',e.message)}
-        }
-      }catch(e){console.warn(source,e.message.split('\n')[0]); if(++errors>=(source==='jobinja'?5:3)){reason='timeout';break}}
+        if(!rows.length&&/complete the security check|checking your browser/i.test(await page.locator('body').innerText({timeout:3000}))){reason='challenge';stopped=true;return}
+        if(!rows.length){outcomes.empty++;failures.push({url,reason:'empty'});return}
+        outcomes.ok++;errors=0;rawCards+=rows.length;pages++
+        for(const row of rows){try{const job=parse(source,row);if(job)jobs.push({...job,seen:now});else rejected++}catch(e){rejected++;console.warn(source,'invalid card',e.message)}}
+      }catch(e){
+        const kind=e.name==='TimeoutError'?'timeout':'network'
+        outcomes[kind]++;errors++
+        console.warn(source,kind,url,e.message.split('\n')[0])
+        if(!second&&['jobvision','irantalent'].includes(source)&&retry.length<3)retry.push(url)
+        else failures.push({url,reason:kind})
+      }
     }
+    for(const url of urls){
+      await visit(url)
+      if(stopped||errors>=3)break
+      await page.waitForTimeout(500)
+    }
+    if(!stopped)for(const url of retry){await page.waitForTimeout(1500);await visit(url,true);if(stopped)break}
+    if(!reason&&(failures.length||pages<urls.length))reason=pages?'partial':(failures[0]?.reason||'incomplete')
+    diagnostics={planned:urls.length,outcomes,failures,coverage:pages/urls.length}
   }finally{await page.close()}
   const unique=merge([],jobs,now)
   for(const j of unique){
@@ -104,7 +116,7 @@ async function collect(browser,source,now){
   if(!unique.length) console.log('::warning::No matches from '+source+' ('+(reason||'no matching cards')+')')
   if(!unique.length&&!reason)reason=rawCards?'all cards rejected':'no listing links'
   console.log(source,'diagnostics',JSON.stringify({attempted,lastHttp,rawCards,rejected,pages,reason}))
-  return {source,jobs:unique,pages,reason,attempted,lastHttp,rawCards,rejected}
+  return {source,jobs:unique,pages,reason,attempted,lastHttp,rawCards,rejected,...diagnostics}
 }
 function merge(previous,fresh,now){
   const map=new Map()
@@ -150,12 +162,12 @@ async function main(){
         catch{console.warn('Jobinja approved feed unavailable');return {source:s,jobs:[],pages:0,reason:'approved feed unavailable'}}
       }
       const r=await collect(browser,s,now)
-      if((!r.reason||r.reason==='timeout') && ['jobvision','irantalent'].includes(s))await enrich(browser,r.jobs,prior,now)
+      if((!r.reason||r.reason==='timeout'||r.reason==='partial') && ['jobvision','irantalent'].includes(s))await enrich(browser,r.jobs,prior,now)
       return r
     }))}finally{await browser.close()}
   }
   console.log('Roles',JSON.stringify(Object.fromEntries(Object.keys(labels).map(t=>[t,results.flatMap(r=>r.jobs).filter(j=>j.type===t).length]))))
-  const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length,attempted:r.attempted,lastHttp:r.lastHttp,rawCards:r.rawCards,rejected:r.rejected}]))
+  const status=Object.fromEntries(results.map(r=>[r.source,{reason:r.reason,pages:r.pages,count:r.jobs.length,attempted:r.attempted,lastHttp:r.lastHttp,rawCards:r.rawCards,rejected:r.rejected,planned:r.planned,outcomes:r.outcomes,failures:r.failures,coverage:r.coverage}]))
   const fresh=results.flatMap(r=>r.jobs)
   for(const j of fresh){
     const key=id(j),old=prior.get(key)
