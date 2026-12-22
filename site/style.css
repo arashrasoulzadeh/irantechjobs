@@ -531,3 +531,13 @@ html[data-theme=dark] .card-fact.known{color:#79d9bd}html[data-theme=dark] .card
 .jobs-results #list .job-card-v2 .fresh-dot:before{content:none}
 :is(html[data-theme=dark],html[data-theme=system-dark]) .jobs-results #list .job-card-v2>.card-footer{border-color:var(--dark-line,#344552)}
 @media(max-width:720px){.jobs-results #list .job-card-v2{grid-template-columns:36px minmax(0,1fr) 44px;padding:10px;gap:6px 8px}.jobs-results #list .job-card-v2>.badge{width:36px;height:38px}.jobs-results #list .job-card-v2>.open{width:44px;height:44px}.jobs-results #list .job-card-v2 .card-footer>small{margin-inline-start:0;flex-basis:100%;order:3}}
+
+/* Source and date are separate flex items, with an explicit separator. */
+.jobs-results #list .job-card-v2 .card-footer>.card-source{display:flex;align-items:center;justify-content:flex-start;gap:6px;line-height:1.6;min-width:0;margin-inline-start:auto}
+.jobs-results #list .job-card-v2 .card-source-name{font-weight:600;white-space:nowrap}
+.jobs-results #list .job-card-v2 .card-source time{display:inline-flex;align-items:center;gap:6px;margin:0;white-space:normal}
+.jobs-results #list .job-card-v2 .card-source time:before{content:'·';flex:none;color:inherit}
+.jobs-results #list .job-card-v2>.card-footer{padding-top:4px;gap:8px;align-self:center}
+.jobs-results #list .job-card-v2{gap:4px 10px}
+.jobs-results #list .job-card-v2 .card-management>summary{min-width:28px;min-height:32px}
+@media(max-width:720px){.jobs-results #list .job-card-v2 .card-footer>.card-source{margin-inline-start:0;flex-basis:100%;gap:5px}}
