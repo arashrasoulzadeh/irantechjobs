@@ -541,3 +541,5 @@ html[data-theme=dark] .card-fact.known{color:#79d9bd}html[data-theme=dark] .card
 .jobs-results #list .job-card-v2{gap:4px 10px}
 .jobs-results #list .job-card-v2 .card-management>summary{min-width:28px;min-height:32px}
 @media(max-width:720px){.jobs-results #list .job-card-v2 .card-footer>.card-source{margin-inline-start:0;flex-basis:100%;gap:5px}}
+
+.revision-history{margin-top:16px;padding-top:10px;border-top:1px solid #dce5e9;font-size:12px;color:#627480}.revision-history summary{cursor:pointer;width:fit-content;font-weight:500}.revision-history p{margin:8px 0}.revision-history a{font-size:12px;text-decoration:underline}:is(html[data-theme=dark],html[data-theme=system-dark]) .revision-history{border-color:var(--dark-line,#344552);color:var(--dark-muted,#aab5c2)}

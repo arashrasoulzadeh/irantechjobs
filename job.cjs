@@ -11,7 +11,7 @@ ${head(title,desc,base+link(j),schema)}${current?'':'<meta name="robots" content
 <body><header><nav><a class="brand" href="../../" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="../../logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a class="chartlink" href="../../charts/">نمودارها</a><a href="../../">آگهی‌ها ←</a></nav></header>
 <main><div class="crumb"><a href="../../" id="back">بازگشت به نتایج</a> / <a href="../../?role=${j.type}">${labels[j.type]}</a> / ${names[j.source]}</div>
 <div class="jobhead"><div class="badge ${j.type}">${require('./site/icons.js')(j)}</div><small>${labels[j.type]} · ${names[j.source]}</small><h1 dir="auto">${esc(j.title)}</h1><p>${facts.map(t=>'<a class="job-fact" href="'+esc(search(t,t===j.location?'city':t===j.level?'level':'q'))+'"><bdi>'+esc(t)+'</bdi></a>').join('  ·  ')}</p>
-<div class="jobactions"><a target="_blank" rel="noopener" href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/${j.source}/${j.id}">تاریخچه · نسخهٔ ${j.revision.toLocaleString('fa-IR')} ↗</a><button id="bookmark" data-url="${esc(j.url)}">نشان کردن</button><a class="md" href="job.md">Markdown ↓</a><button id="share">کپی لینک</button></div></div>
+<div class="jobactions"><button id="bookmark" data-url="${esc(j.url)}">نشان کردن</button><a class="md" href="job.md">Markdown ↓</a><button id="share">کپی لینک</button></div></div>
 <div class="single"><article>
 ${!current?'<p role="status">این آگهی در آرشیو است و ممکن است دیگر فعال نباشد.</p>':''}
 ${block('دربارهٔ موقعیت',j.summary?'<p dir="auto">'+esc(j.summary)+'…</p>':current?'<p>'+esc(intro)+'</p>':'')}
@@ -19,9 +19,8 @@ ${j.primary.length?block('فناوری‌های اصلی',chips(j.primary)):''}
 ${skills.length?block('مهارت‌های ذکرشده',chips(skills)):''}
 ${j.benefits?.length?block('مزایای ذکرشده',chips(j.benefits)):''}
 ${j.tags?.length?chips(j.tags):''}
-${j.changes?.length&&j.revision>1?block('تغییرات آخرین نسخه','<p>'+esc(j.changes.map(k=>({salary:'حقوق',primary:'فناوری اصلی',skills:'مهارت‌ها',mode:'شیوه همکاری',title:'عنوان',location:'شهر',summary:'شرح موقعیت'}[k]||k)).join('، '))+'</p>'):''}
-${Number(j.revision)>1?block('سابقه تغییر آگهی','<p>نسخه فعلی: '+esc(Number(j.revision).toLocaleString('fa-IR'))+' · نسخه‌های ثبت‌شده: '+esc(Number(j.revision).toLocaleString('fa-IR'))+'</p><p><a href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/'+esc(j.source)+'/'+esc(j.id)+'" target="_blank" rel="noopener noreferrer">مشاهده نسخه‌های ثبت‌شده ↗</a></p>'):''}
 ${block('مشخصات آگهی','<dl>'+detail+'</dl>')}
+<details class="revision-history"><summary>سابقه آگهی · نسخهٔ ${esc(Number(j.revision||1).toLocaleString('fa-IR'))}</summary>${j.changes?.length&&j.revision>1?'<p>تغییرات آخرین نسخه: '+esc(j.changes.map(k=>({salary:'حقوق',primary:'فناوری اصلی',skills:'مهارت‌ها',mode:'شیوه همکاری',title:'عنوان',location:'شهر',summary:'شرح موقعیت'}[k]||k)).join('، '))+'</p>':''}<a href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/${esc(j.source)}/${esc(j.id)}" target="_blank" rel="noopener noreferrer">مشاهده نسخه‌های ثبت‌شده ↗</a></details>
 </article><div><aside class="actionbox"><small>حقوق اعلامی</small><h2>${esc(pay||'اعلام نشده')}</h2>
 <a class="apply" href="${esc(j.url)}" rel="noopener noreferrer" target="_blank">${current?'ارسال رزومه':'بررسی آگهی'} در ${names[j.source]} ↖</a>
 <p>شرح کامل و وضعیت پذیرش رزومه را در سایت اصلی بررسی کنید.</p></aside>
