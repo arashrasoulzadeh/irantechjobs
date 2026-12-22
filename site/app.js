@@ -379,7 +379,7 @@ function render(keep=false){
       add(fit,'b',num(Math.round(matched.length*100/required.length))+'٪ تطابق مهارت')
       if(missing.length)fit.title='مهارت‌های دیگر: '+missing.join('، ')
     }
-    const changes=add(info,'div','','job-changes')
+    const changes=add(row,'div','','job-changes card-status')
     const copies=j.company?(duplicateIndex.get(duplicateKey(j))||[]).filter(x=>x.source!==j.source):[]
     if(copies.length){
       const sources=add(info,'details','','job-quality')
@@ -397,7 +397,7 @@ function render(keep=false){
     const remaining=Date.parse(j.expires)-Date.now()
     if(remaining>0&&remaining<=3*86400000)add(changes,'span','نزدیک انقضا')
     if(!changes.children.length)changes.remove()
-    const facts=add(info,'div','','card-facts')
+    const facts=add(row,'div','','card-facts')
     for(const [ok,label,path] of [[j.salary?.raw,'حقوق','M3 6h18v12H3z M12 9v6 M9 12h6'],[j.posted,'تاریخ انتشار','M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4'],[j.primary?.length,'مهارت‌ها','M8 6l-6 6 6 6 M16 6l6 6-6 6'],[j.level,'سطح شغلی','M5 19v-5 M12 19V9 M19 19V4'],[j.mode,'شیوه همکاری','M3 5h18v12H3z M8 21h8 M12 17v4'],[j.expires,'مهلت درخواست','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2']]){
       const fact=add(facts,'span','','card-fact '+(ok?'known':'unknown'))
       const labelText=label+'؛ '+(ok?'اعلام شده':'اعلام نشده')
@@ -406,7 +406,7 @@ function render(keep=false){
       fact.setAttribute('role','img')
       fact.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><i aria-hidden="true">'+(ok?'✓':'–')+'</i>'
     }
-    const quality=add(info,'details','','job-quality')
+    const quality=add(row,'details','','job-quality card-management')
     add(quality,'summary','جزئیات و مدیریت آگهی')
 
     quality.onclick=e=>e.stopPropagation()
