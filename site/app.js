@@ -392,7 +392,7 @@ function render(keep=false){
       }
     }
     const age=Date.now()-Date.parse(j.first)
-    if(age>=0&&age<86400000){const fresh=add(changes,'span','✦ تازه مشاهده شده','fresh-fact');fresh.title='اولین مشاهده در ۲۴ ساعت اخیر'}
+    if(age>=0&&age<86400000){const fresh=add(meta,'span','','fresh-dot');fresh.title='تازه مشاهده شده؛ اولین مشاهده در ۲۴ ساعت اخیر';fresh.setAttribute('role','img');fresh.setAttribute('aria-label',fresh.title)}
     
     const remaining=Date.parse(j.expires)-Date.now()
     if(remaining>0&&remaining<=3*86400000)add(changes,'span','نزدیک انقضا')
