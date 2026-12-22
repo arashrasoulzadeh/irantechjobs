@@ -495,3 +495,12 @@ html[data-theme=dark] .badge:has(.job-single-logo){background:#e8edf3;box-shadow
 :is(html[data-theme=dark],html[data-theme=system-dark]) .jobs-results #list .job-card-v2{background:var(--dark-panel,#202c36);color:var(--dark-text,#dcebf2);border-color:var(--dark-line,#344552)}
 :is(html[data-theme=dark],html[data-theme=system-dark]) .jobs-results #list .job-card-v2 .info>a{color:var(--dark-text,#dcebf2)}
 :is(html[data-theme=dark],html[data-theme=system-dark]) .jobs-results #list .job-card-v2 .job-salary .pay{background:#193f37;color:#a6e8cd}
+
+/* Compact listing metadata: icons with explicit availability marks. */
+.jobs-results #list .job-card-v2 .card-facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.card-fact{position:relative;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid currentColor;border-radius:6px;box-sizing:border-box}
+.card-fact svg{width:16px;height:16px}
+.card-fact i{position:absolute;inset-inline-end:-3px;bottom:-3px;font:700 10px/12px sans-serif;background:var(--card,#fff);border-radius:50%;width:12px;text-align:center}
+.card-fact.known{color:#08776b}.card-fact.unknown{color:#64748b;border-color:#aab5c2}
+.fresh-fact{color:#08776b;font-size:11px}
+html[data-theme=dark] .card-fact.known{color:#79d9bd}html[data-theme=dark] .card-fact.unknown{color:#aab5c2}html[data-theme=dark] .card-fact i{background:#202c36}

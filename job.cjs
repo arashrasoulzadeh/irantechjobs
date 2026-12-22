@@ -20,6 +20,7 @@ ${skills.length?block('مهارت‌های ذکرشده',chips(skills)):''}
 ${j.benefits?.length?block('مزایای ذکرشده',chips(j.benefits)):''}
 ${j.tags?.length?chips(j.tags):''}
 ${j.changes?.length&&j.revision>1?block('تغییرات آخرین نسخه','<p>'+esc(j.changes.map(k=>({salary:'حقوق',primary:'فناوری اصلی',skills:'مهارت‌ها',mode:'شیوه همکاری',title:'عنوان',location:'شهر',summary:'شرح موقعیت'}[k]||k)).join('، '))+'</p>'):''}
+${Number(j.revision)>1?block('سابقه تغییر آگهی','<p>نسخه فعلی: '+esc(Number(j.revision).toLocaleString('fa-IR'))+' · نسخه‌های ثبت‌شده: '+esc(Number(j.revision).toLocaleString('fa-IR'))+'</p><p><a href="https://github.com/arashrasoulzadeh/irantechjobs/tree/history/jobs/'+esc(j.source)+'/'+esc(j.id)+'" target="_blank" rel="noopener noreferrer">مشاهده نسخه‌های ثبت‌شده ↗</a></p>'):''}
 ${block('مشخصات آگهی','<dl>'+detail+'</dl>')}
 </article><div><aside class="actionbox"><small>حقوق اعلامی</small><h2>${esc(pay||'اعلام نشده')}</h2>
 <a class="apply" href="${esc(j.url)}" rel="noopener noreferrer" target="_blank">${current?'ارسال رزومه':'بررسی آگهی'} در ${names[j.source]} ↖</a>
