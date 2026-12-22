@@ -1721,5 +1721,245 @@
    "product": 53,
    "qa": 32
   }
+ },
+ {
+  "now": "2026-12-22T15:51:53.792Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 46,
+    "attempted": 30,
+    "lastHttp": 404,
+    "rawCards": 80,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 15,
+     "timeout": 5,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "partial",
+    "pages": 28,
+    "count": 463,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 823,
+    "rejected": 204,
+    "planned": 34,
+    "outcomes": {
+     "ok": 28,
+     "notFound": 0,
+     "timeout": 6,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/SRE",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Cloud%20Engineer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Database%20Administrator",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0.8235294117647058
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 14,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 13
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=devops",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=product%20manager",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=QA",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=AI%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Analyst",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=iOS",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 565,
+  "observed": 506,
+  "newJobs": 18,
+  "paid": 117,
+  "roles": {
+   "front": 54,
+   "back": 116,
+   "mobile": 26,
+   "lead": 19,
+   "data": 70,
+   "full": 47,
+   "ai": 44,
+   "devops": 31,
+   "product": 58,
+   "qa": 41
+  }
  }
 ]

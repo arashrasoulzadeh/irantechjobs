@@ -1,7 +1,8 @@
-# irantalent · 48
+# irantalent · 49
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
+| حدود 2026-12-22 | [Artificial Intelligence Expert](./irantalent-193034/r00001.md) | [ 1 ](./irantalent-193034/) |
 | 2026-12-21 | [Big Data Analyst](./irantalent-191178/r00002.md) | [ 2 ](./irantalent-191178/) |
 | 2026-12-20 | [Product Owner](./irantalent-189682/r00002.md) | [ 2 ](./irantalent-189682/) |
 | 2026-12-19 | [Product Manager](./irantalent-189647/r00001.md) | [ 1 ](./irantalent-189647/) |
