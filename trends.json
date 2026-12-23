@@ -2865,5 +2865,189 @@
    "product": 45,
    "qa": 40
   }
+ },
+ {
+  "now": "2026-12-23T21:57:13.002Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 22,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 7,
+     "timeout": 5,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "partial",
+    "pages": 30,
+    "count": 461,
+    "attempted": 36,
+    "lastHttp": 200,
+    "rawCards": 885,
+    "rejected": 233,
+    "planned": 34,
+    "outcomes": {
+     "ok": 30,
+     "notFound": 0,
+     "timeout": 6,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Database%20Administrator",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Business%20Analyst",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/UI%20UX",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0.8823529411764706
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 8,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 7
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 561,
+  "observed": 502,
+  "newJobs": 3,
+  "paid": 118,
+  "roles": {
+   "front": 54,
+   "back": 115,
+   "mobile": 25,
+   "lead": 9,
+   "data": 67,
+   "full": 47,
+   "ai": 44,
+   "devops": 43,
+   "product": 58,
+   "qa": 40
+  }
  }
 ]
