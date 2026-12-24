@@ -3402,5 +3402,195 @@
    "product": 62,
    "qa": 41
   }
+ },
+ {
+  "now": "2026-12-24T17:43:15.230Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 480,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1005,
+    "rejected": 341,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   }
+  },
+  "active": 552,
+  "observed": 510,
+  "newJobs": 1,
+  "paid": 120,
+  "roles": {
+   "front": 53,
+   "back": 111,
+   "mobile": 23,
+   "lead": 21,
+   "data": 67,
+   "full": 48,
+   "ai": 44,
+   "devops": 49,
+   "product": 53,
+   "qa": 41
+  }
  }
 ]
