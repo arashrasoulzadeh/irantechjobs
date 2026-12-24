@@ -1,4 +1,4 @@
-# jobvision · 535
+# jobvision · 538
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
@@ -23,7 +23,7 @@
 | 2026-12-22 | [Senior Data Engineer](./jobvision-1671313/r00002.md) | [ 2 ](./jobvision-1671313/) |
 | 2026-12-22 | [AI Engineer](./jobvision-1671284/r00002.md) | [ 2 ](./jobvision-1671284/) |
 | 2026-12-22 | [AI Engineer (LLM)](./jobvision-1670627/r00002.md) | [ 2 ](./jobvision-1670627/) |
-| 2026-12-22 | [Mid-Level Backend Developer](./jobvision-1655174/r00003.md) | [ 3 ](./jobvision-1655174/) |
+| 2026-12-22 | [Mid-Level Backend Developer](./jobvision-1655174/r00004.md) | [ 4 ](./jobvision-1655174/) |
 | 2026-12-22 | [توسعه دهنده Front-End](./jobvision-1671197/r00002.md) | [ 2 ](./jobvision-1671197/) |
 | 2026-12-22 | [Site Reliability Engineer](./jobvision-1671116/r00001.md) | [ 1 ](./jobvision-1671116/) |
 | 2026-12-22 | [Senior Data Analyst](./jobvision-1640464/r00003.md) | [ 3 ](./jobvision-1640464/) |
@@ -39,6 +39,7 @@
 | 2026-12-22 | [مدیر محصول](./jobvision-1639691/r00003.md) | [ 3 ](./jobvision-1639691/) |
 | 2026-12-22 | [توسعه‌دهنده فول‌استک (Full-Stack Web Developer - معماری ماژولار)](./jobvision-1654098/r00003.md) | [ 3 ](./jobvision-1654098/) |
 | 2026-12-22 | [کارشناس تضمین کیفیت نرم‌افزار (QA)](./jobvision-1581096/r00003.md) | [ 3 ](./jobvision-1581096/) |
+| 2026-12-22 | [کارشناس ارشد تست نرم‌افزار](./jobvision-1636164/r00001.md) | [ 1 ](./jobvision-1636164/) |
 | 2026-12-21 | [کارشناس هوش مصنوعی](./jobvision-1638392/r00003.md) | [ 3 ](./jobvision-1638392/) |
 | 2026-12-21 | [مهندس داده و زیرساخت هوش تجاری (MSBI و DWH)](./jobvision-1602853/r00003.md) | [ 3 ](./jobvision-1602853/) |
 | 2026-12-21 | [Senior Data Engineer](./jobvision-1552538/r00003.md) | [ 3 ](./jobvision-1552538/) |
@@ -79,7 +80,7 @@
 | 2026-12-19 | [Full-Stack Developer](./jobvision-1635005/r00003.md) | [ 3 ](./jobvision-1635005/) |
 | 2026-12-19 | [Senior DevOps Engineer](./jobvision-1666979/r00002.md) | [ 2 ](./jobvision-1666979/) |
 | 2026-12-19 | [کارشناس تست و تضمین کیفیت نرم‌افزار](./jobvision-1652439/r00003.md) | [ 3 ](./jobvision-1652439/) |
-| 2026-12-19 | [کارشناس هوش مصنوعی و علم داده](./jobvision-1666860/r00003.md) | [ 3 ](./jobvision-1666860/) |
+| 2026-12-19 | [کارشناس هوش مصنوعی و علم داده](./jobvision-1666860/r00004.md) | [ 4 ](./jobvision-1666860/) |
 | 2026-12-19 | [Data Engineer](./jobvision-1626790/r00005.md) | [ 5 ](./jobvision-1626790/) |
 | 2026-12-19 | [مهندس هوش مصنوعی (AI Engineer – LLM & Speech)](./jobvision-1664388/r00002.md) | [ 2 ](./jobvision-1664388/) |
 | 2026-12-19 | [Product Designer](./jobvision-1666592/r00002.md) | [ 2 ](./jobvision-1666592/) |
@@ -161,7 +162,7 @@
 | 2026-12-15 | [Senior Backend Engineer (Python)](./jobvision-1569057/r00002.md) | [ 2 ](./jobvision-1569057/) |
 | 2026-12-15 | [Operations Data Analyst](./jobvision-1628789/r00003.md) | [ 3 ](./jobvision-1628789/) |
 | 2026-12-15 | [متخصص مهندسی داده (Data Engineer Expert)](./jobvision-1660175/r00002.md) | [ 2 ](./jobvision-1660175/) |
-| 2026-12-15 | [کارشناس تست نرم افزار (QA)](./jobvision-1528850/r00004.md) | [ 4 ](./jobvision-1528850/) |
+| 2026-12-15 | [کارشناس تست نرم افزار (QA)](./jobvision-1528850/r00005.md) | [ 5 ](./jobvision-1528850/) |
 | 2026-12-15 | [برنامه‌نویس فرانت اند (Front-End)](./jobvision-1624284/r00002.md) | [ 2 ](./jobvision-1624284/) |
 | 2026-12-15 | [Growth Game Data Analyst](./jobvision-1534872/r00003.md) | [ 3 ](./jobvision-1534872/) |
 | 2026-12-15 | [طراح محصول](./jobvision-1628203/r00002.md) | [ 2 ](./jobvision-1628203/) |
@@ -191,7 +192,7 @@
 | 2026-12-14 | [Back-End Developer (Node.js)](./jobvision-1624242/r00003.md) | [ 3 ](./jobvision-1624242/) |
 | 2026-12-14 | [کارشناس هوش مصنوعی (AI Engineer)](./jobvision-1600532/r00002.md) | [ 2 ](./jobvision-1600532/) |
 | 2026-12-14 | [دستیار مدیر محصول (APM)](./jobvision-1657947/r00002.md) | [ 2 ](./jobvision-1657947/) |
-| 2026-12-13 | [Site Reliability Engineer (SRE)](./jobvision-1641670/r00004.md) | [ 4 ](./jobvision-1641670/) |
+| 2026-12-13 | [Site Reliability Engineer (SRE)](./jobvision-1641670/r00005.md) | [ 5 ](./jobvision-1641670/) |
 | 2026-12-13 | [Data Analyst](./jobvision-1530150/r00003.md) | [ 3 ](./jobvision-1530150/) |
 | 2026-12-13 | [دستیار مدیر محصول - آقا](./jobvision-1657673/r00002.md) | [ 2 ](./jobvision-1657673/) |
 | 2026-12-13 | [Senior AI Engineer](./jobvision-1657555/r00003.md) | [ 3 ](./jobvision-1657555/) |
@@ -215,7 +216,7 @@
 | 2026-12-12 | [Senior Full Stack Engineer](./jobvision-1623871/r00002.md) | [ 2 ](./jobvision-1623871/) |
 | 2026-12-12 | [Data Analyst - Commercial](./jobvision-1655490/r00002.md) | [ 2 ](./jobvision-1655490/) |
 | 2026-12-12 | [توسعه‌دهنده ارشد بک‌اند (Senior Back-End Developer)](./jobvision-1600601/r00002.md) | [ 2 ](./jobvision-1600601/) |
-| 2026-12-12 | [توسعه‌دهنده ارشد بک اند( Senior Nest.Js)](./jobvision-1600710/r00004.md) | [ 4 ](./jobvision-1600710/) |
+| 2026-12-12 | [توسعه‌دهنده ارشد بک اند( Senior Nest.Js)](./jobvision-1600710/r00005.md) | [ 5 ](./jobvision-1600710/) |
 | 2026-12-12 | [Senior Software Engineer (Backend)](./jobvision-1655348/r00004.md) | [ 4 ](./jobvision-1655348/) |
 | 2026-12-12 | [مدیر محصول (Associate / Junior Product Manager)](./jobvision-1654797/r00002.md) | [ 2 ](./jobvision-1654797/) |
 | 2026-12-12 | [Mid-Level Backend Developer](./jobvision-1655175/r00001.md) | [ 1 ](./jobvision-1655175/) |
@@ -230,7 +231,7 @@
 | 2026-12-11 | [Android Developer](./jobvision-1621379/r00002.md) | [ 2 ](./jobvision-1621379/) |
 | 2026-12-11 | [کارشناس تست نرم افزار (QA)](./jobvision-1560627/r00003.md) | [ 3 ](./jobvision-1560627/) |
 | 2026-12-11 | [مهندس ارشد Site Reliability (SRE)](./jobvision-1514453/r00004.md) | [ 4 ](./jobvision-1514453/) |
-| 2026-12-11 | [برنامه‌نویس ارشد BackEnd Python (Django) (سیستم‌های مالی، بانکی و کیف پول)](./jobvision-1620681/r00002.md) | [ 2 ](./jobvision-1620681/) |
+| 2026-12-11 | [برنامه‌نویس ارشد BackEnd Python (Django) (سیستم‌های مالی، بانکی و کیف پول)](./jobvision-1620681/r00003.md) | [ 3 ](./jobvision-1620681/) |
 | 2026-12-11 | [Senior Back-End Developer (Java)](./jobvision-1620352/r00002.md) | [ 2 ](./jobvision-1620352/) |
 | 2026-12-11 | [مهندس هوش مصنوعی پردازش گفتار AI Engineer (Speech)](./jobvision-1614085/r00003.md) | [ 3 ](./jobvision-1614085/) |
 | 2026-12-09 | [توسعه‌دهنده فول‌استک (Full-Stack Developer)](./jobvision-1648048/r00002.md) | [ 2 ](./jobvision-1648048/) |
@@ -250,7 +251,7 @@
 | 2026-12-09 | [توسعه‌دهنده ارشد فول‌استک (Senior Full-Stack Developer)](./jobvision-1650797/r00001.md) | [ 1 ](./jobvision-1650797/) |
 | 2026-12-08 | [مهندس هوش مصنوعی (AI Engineer) - آقا](./jobvision-1619186/r00003.md) | [ 3 ](./jobvision-1619186/) |
 | 2026-12-08 | [Backend Developer](./jobvision-1650473/r00002.md) | [ 2 ](./jobvision-1650473/) |
-| 2026-12-08 | [مدیر محصول](./jobvision-1649955/r00004.md) | [ 4 ](./jobvision-1649955/) |
+| 2026-12-08 | [مدیر محصول](./jobvision-1649955/r00005.md) | [ 5 ](./jobvision-1649955/) |
 | 2026-12-08 | [Senior Android Developer](./jobvision-1649562/r00002.md) | [ 2 ](./jobvision-1649562/) |
 | 2026-12-08 | [توسعه‌دهنده فرانت‌اند - آقا](./jobvision-1613267/r00002.md) | [ 2 ](./jobvision-1613267/) |
 | 2026-12-08 | [Back-End Software Engineer](./jobvision-1617227/r00003.md) | [ 3 ](./jobvision-1617227/) |
@@ -273,7 +274,7 @@
 | 2026-12-06 | [برنامه نویس Full-Stack](./jobvision-1645617/r00002.md) | [ 2 ](./jobvision-1645617/) |
 | 2026-12-06 | [مهندس داده (هوش تجاری)](./jobvision-1429006/r00002.md) | [ 2 ](./jobvision-1429006/) |
 | 2026-12-06 | [DevOps Engineer](./jobvision-1645005/r00002.md) | [ 2 ](./jobvision-1645005/) |
-| 2026-12-06 | [Senior Product Manager](./jobvision-1598653/r00003.md) | [ 3 ](./jobvision-1598653/) |
+| 2026-12-06 | [Senior Product Manager](./jobvision-1598653/r00004.md) | [ 4 ](./jobvision-1598653/) |
 | 2026-12-06 | [(Back-End Developer (Java](./jobvision-1644669/r00003.md) | [ 3 ](./jobvision-1644669/) |
 | 2026-12-06 | [برنامه نویس ReactJs](./jobvision-1644653/r00003.md) | [ 3 ](./jobvision-1644653/) |
 | 2026-12-06 | [توسعه‌دهنده فول‌استک (PHP/Laravel)](./jobvision-1644184/r00002.md) | [ 2 ](./jobvision-1644184/) |
@@ -346,7 +347,7 @@
 | 2026-11-28 | [Data Engineer](./jobvision-1487848/r00002.md) | [ 2 ](./jobvision-1487848/) |
 | 2026-11-28 | [Senior Software Engineer (Golang)](./jobvision-1632286/r00002.md) | [ 2 ](./jobvision-1632286/) |
 | 2026-11-28 | [توسعه‌دهنده بک‌اند (Node.js / NestJS)](./jobvision-1630660/r00002.md) | [ 2 ](./jobvision-1630660/) |
-| 2026-11-28 | [Back-End Developer (Node.js)](./jobvision-1602006/r00004.md) | [ 4 ](./jobvision-1602006/) |
+| 2026-11-28 | [Back-End Developer (Node.js)](./jobvision-1602006/r00005.md) | [ 5 ](./jobvision-1602006/) |
 | 2026-11-28 | [Node.js Software Engineer](./jobvision-1631937/r00003.md) | [ 3 ](./jobvision-1631937/) |
 | 2026-11-28 | [QA Specialist](./jobvision-1631814/r00003.md) | [ 3 ](./jobvision-1631814/) |
 | 2026-11-28 | [برنامه نویس Full-Stack](./jobvision-1631466/r00002.md) | [ 2 ](./jobvision-1631466/) |
@@ -409,6 +410,7 @@
 | 2026-11-20 | [کارشناس تحلیل نیازمندی‌ها و تست نرم‌افزار](./jobvision-1589433/r00001.md) | [ 1 ](./jobvision-1589433/) |
 | 2026-11-19 | [Front-End Developer](./jobvision-1588639/r00002.md) | [ 2 ](./jobvision-1588639/) |
 | 2026-11-19 | [Backend developer](./jobvision-1588633/r00003.md) | [ 3 ](./jobvision-1588633/) |
+| 2026-11-18 | [برنامه‌نویس Frontend (React / UI Developer)](./jobvision-1618893/r00001.md) | [ 1 ](./jobvision-1618893/) |
 | 2026-11-18 | [مهندس هوش مصنوعی (AI Engineer – Computer Vision)](./jobvision-1617375/r00002.md) | [ 2 ](./jobvision-1617375/) |
 | 2026-11-18 | [مهندس دواپس (DevOps Engineer)](./jobvision-1617389/r00002.md) | [ 2 ](./jobvision-1617389/) |
 | 2026-11-18 | [متخصص علم داده (Data Scientist)](./jobvision-1577276/r00002.md) | [ 2 ](./jobvision-1577276/) |
@@ -521,6 +523,7 @@
 | 2026-10-27 | [توسعه دهنده Back-End](./jobvision-1580563/r00002.md) | [ 2 ](./jobvision-1580563/) |
 | 2026-10-27 | [توسعه دهنده Back-End](./jobvision-1580372/r00003.md) | [ 3 ](./jobvision-1580372/) |
 | 2026-10-26 | [Front End Developer](./jobvision-1584337/r00003.md) | [ 3 ](./jobvision-1584337/) |
+| 2026-10-26 | [Product Manager   Digital Gold](./jobvision-1583869/r00001.md) | [ 1 ](./jobvision-1583869/) |
 | 2026-10-26 | [مهندس بک‌اند میکروسرویس پرسرعت (Backend - Microservices Engineer - Go / Rust)](./jobvision-1582895/r00003.md) | [ 3 ](./jobvision-1582895/) |
 | 2026-10-25 | [Senior React Native Developer](./jobvision-1582298/r00001.md) | [ 1 ](./jobvision-1582298/) |
 | 2026-10-25 | [توسعه‌دهنده Frontend (React.js)](./jobvision-1582274/r00004.md) | [ 4 ](./jobvision-1582274/) |
