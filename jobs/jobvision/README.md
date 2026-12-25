@@ -1,7 +1,8 @@
-# jobvision · 538
+# jobvision · 541
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
+| 2026-12-25 | [برنامه نویس Back-End (Node.js)](./jobvision-1672748/r00001.md) | [ 1 ](./jobvision-1672748/) |
 | 2026-12-24 | [برنامه‌نویس ارشد Full-Stack](./jobvision-1672515/r00001.md) | [ 1 ](./jobvision-1672515/) |
 | 2026-12-24 | [توسعه‌دهنده بک‌اند Go (Mid-Level)](./jobvision-1658068/r00003.md) | [ 3 ](./jobvision-1658068/) |
 | 2026-12-24 | [برنامه نویس Full-Stack (PHP)](./jobvision-1671734/r00001.md) | [ 1 ](./jobvision-1671734/) |
@@ -27,6 +28,7 @@
 | 2026-12-22 | [توسعه دهنده Front-End](./jobvision-1671197/r00002.md) | [ 2 ](./jobvision-1671197/) |
 | 2026-12-22 | [Site Reliability Engineer](./jobvision-1671116/r00001.md) | [ 1 ](./jobvision-1671116/) |
 | 2026-12-22 | [Senior Data Analyst](./jobvision-1640464/r00003.md) | [ 3 ](./jobvision-1640464/) |
+| 2026-12-22 | [Senior Back-End Developer (Django)](./jobvision-1671006/r00001.md) | [ 1 ](./jobvision-1671006/) |
 | 2026-12-22 | [Front-End Developer](./jobvision-1543583/r00002.md) | [ 2 ](./jobvision-1543583/) |
 | 2026-12-22 | [کارشناس تست و تضمین کیفیت نرم‌افزار (QA)](./jobvision-1664079/r00003.md) | [ 3 ](./jobvision-1664079/) |
 | 2026-12-22 | [برنامه‌نویس Flutter](./jobvision-1664161/r00002.md) | [ 2 ](./jobvision-1664161/) |
@@ -487,6 +489,7 @@
 | 2026-11-09 | [Data Scientist](./jobvision-1604251/r00003.md) | [ 3 ](./jobvision-1604251/) |
 | 2026-11-09 | [Mid-Level Backend Engineer](./jobvision-1603368/r00002.md) | [ 2 ](./jobvision-1603368/) |
 | 2026-11-08 | [Machine Learning Engineer (Inference)](./jobvision-1597285/r00002.md) | [ 2 ](./jobvision-1597285/) |
+| 2026-11-08 | [Backend Developer (Python / Django) - آقا](./jobvision-1602564/r00001.md) | [ 1 ](./jobvision-1602564/) |
 | 2026-11-08 | [Software Testing Engineer (QC/QA)](./jobvision-1601566/r00002.md) | [ 2 ](./jobvision-1601566/) |
 | 2026-11-07 | [Senior Front-End Developer (React)](./jobvision-1600938/r00003.md) | [ 3 ](./jobvision-1600938/) |
 | 2026-11-07 | [توسعه‌دهنده فرانت‌اند React](./jobvision-1494092/r00003.md) | [ 3 ](./jobvision-1494092/) |
