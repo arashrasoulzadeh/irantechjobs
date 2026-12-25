@@ -2,7 +2,7 @@
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
-| 2026-12-22 | [Artificial Intelligence Expert](./irantalent-193034/r00002.md) | [ 2 ](./irantalent-193034/) |
+| 2026-12-22 | [Artificial Intelligence Expert](./irantalent-193034/r00003.md) | [ 3 ](./irantalent-193034/) |
 | 2026-12-21 | [Big Data Analyst](./irantalent-191178/r00002.md) | [ 2 ](./irantalent-191178/) |
 | 2026-12-20 | [Product Owner](./irantalent-189682/r00002.md) | [ 2 ](./irantalent-189682/) |
 | 2026-12-19 | [Product Manager](./irantalent-189647/r00002.md) | [ 2 ](./irantalent-189647/) |
