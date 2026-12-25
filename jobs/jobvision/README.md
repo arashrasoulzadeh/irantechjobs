@@ -113,7 +113,7 @@
 | 2026-12-17 | [برنامه نویس Front-End](./jobvision-1648318/r00003.md) | [ 3 ](./jobvision-1648318/) |
 | 2026-12-17 | [کارشناس پشتیبانی فنی (با توان کدنویسی Node.js / TypeScript)](./jobvision-1648183/r00003.md) | [ 3 ](./jobvision-1648183/) |
 | 2026-12-17 | [Data Analyst](./jobvision-1647777/r00002.md) | [ 2 ](./jobvision-1647777/) |
-| 2026-12-17 | [DevOps Engineer](./jobvision-1543023/r00004.md) | [ 4 ](./jobvision-1543023/) |
+| 2026-12-17 | [DevOps Engineer](./jobvision-1543023/r00005.md) | [ 5 ](./jobvision-1543023/) |
 | 2026-12-17 | [برنامه نویس ارشد PHP / Laravel (Senior Backend Developer)](./jobvision-1650627/r00003.md) | [ 3 ](./jobvision-1650627/) |
 | 2026-12-17 | [Full-Stack Developer](./jobvision-1645682/r00002.md) | [ 2 ](./jobvision-1645682/) |
 | 2026-12-17 | [طراح محصول (Product Designer)](./jobvision-1646423/r00001.md) | [ 1 ](./jobvision-1646423/) |
