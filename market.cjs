@@ -7,6 +7,10 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
  const fa=n=>n.toLocaleString('fa-IR')
  const slug=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,16)
  function page(path,title,body){
+   const archiveCount=Array.isArray(all)?all.length:0
+   const activeCount=Array.isArray(jobs)?jobs.length:0
+   const historyNote='<div class="data-provenance"><span>تصویر فعلی: <b>'+fa(activeCount)+'</b> آگهی فعال</span><span>آرشیو مشاهده‌شده: <b>'+fa(archiveCount)+'</b> رکورد</span><span>آخرین به‌روزرسانی: <time datetime="'+esc(now)+'">'+esc(now)+'</time></span><a href="'+prefixFor(path)+'trends.json">تاریخچهٔ روندها ←</a></div>'
+   body=historyNote+body
    bodies.set(path,{title,body})
    fs.mkdirSync('dist/'+path,{recursive:true})
    const prefix='../'.repeat(path.split('/').filter(Boolean).length)
@@ -17,6 +21,7 @@ module.exports=function({jobs,all,status,now,base,head,esc,write,finish,link,lab
    write(path+'feed.xml','<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>'+esc(title)+'</title><link>'+esc(base+path)+'</link><description>'+esc(title)+'</description><item><title>'+esc(title)+'</title><link>'+esc(base+path)+'</link><guid isPermaLink="false">'+esc(path+now)+'</guid><pubDate>'+new Date(now).toUTCString()+'</pubDate><description>'+esc(plain)+'</description></item></channel></rss>')
    if(!paths.includes(path))paths.push(path)
  }
+ const prefixFor=path=>'../'.repeat(path.split('/').filter(Boolean).length)
  const cards=rows=>rows.map(j=>'<article><div class="info"><a href="'+esc(base+link(j))+'">'+esc(j.title)+'</a><div class="meta">'+esc([j.company,j.location,j.salary?.raw].filter(Boolean).join(' · '))+'</div></div></article>').join('')
  const group=(rows,fn)=>{const m=new Map();for(const j of rows)for(const v of new Set(fn(j).filter(Boolean))){if(!m.has(v))m.set(v,[]);m.get(v).push(j)}return m}
  const graph=(title,entries,unit='آگهی')=>{
