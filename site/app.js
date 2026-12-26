@@ -372,6 +372,15 @@ function render(keep=false){
     else salary.remove()
     add(tags,'span',labels[j.type]||j.type,'mini-badge context-badge')
     for(const skill of (j.primary||[]).slice(0,4))add(tags,'span',skill,'mini-badge tech-badge')
+    const completenessFields=[j.salary?.raw,j.posted,j.primary?.length,j.level,j.mode,j.expires]
+    const completeness=completenessFields.filter(Boolean).length
+    const completenessBar=add(info,'div','','card-completeness')
+    add(completenessBar,'span','کامل بودن اطلاعات','card-completeness-label')
+    add(completenessBar,'b',num(completeness)+' از ۶','card-completeness-value')
+    const completenessTrack=add(completenessBar,'span','','card-completeness-track')
+    completenessTrack.setAttribute('role','img')
+    completenessTrack.setAttribute('aria-label','کامل بودن اطلاعات: '+num(completeness)+' از ۶')
+    add(completenessTrack,'i','','').style.width=(completeness/6*100)+'%'
     const required=[...new Set(j.primary||[])]
     if(mySkills.size&&required.length){
       const matched=required.filter(s=>mySkills.has(s)),missing=required.filter(s=>!mySkills.has(s))
