@@ -366,8 +366,9 @@ body>header>nav{grid-template-columns: minmax(0,220px) minmax(0,1fr) 120px}body>
 
 /* Stable initial paint */
 [hidden]{display:none!important}
-.skeleton{display:block;background:#e5ecee;border-radius:6px;animation:skeleton-pulse 1.5s ease-in-out infinite alternate}
+.skeleton{display:block;background:linear-gradient(100deg,#e5ecee 25%,#f6faf9 40%,#e5ecee 55%);background-size:220% 100%;border-radius:6px;animation:skeleton-shimmer 1.35s linear infinite}
 @keyframes skeleton-pulse{to{opacity:.55}}
+@keyframes skeleton-shimmer{to{background-position:-220% 0}}
 .skeleton-number{width:64px;height:33px}
 .skeleton-role{width:94px;height:38px;flex:none}
 .skeleton-job{display:grid;grid-template-columns:48px minmax(0,1fr) 90px;gap:12px;padding:14px;min-height:132px;border:1px solid #e0e7eb;border-radius:12px;background:white;margin-bottom:12px}
@@ -377,6 +378,7 @@ body>header>nav{grid-template-columns: minmax(0,220px) minmax(0,1fr) 120px}body>
 .skeleton-tags{width:80%;height:23px}
 .skeleton-action{height:34px}
 .loading-label{display:block;font-size:12px;color:#627480;margin-bottom:8px}
+.is-loading #list:before{content:'در حال آماده‌سازی فهرست آگهی‌ها';display:block;color:#086f65;font-weight:700;font-size:14px;margin:0 0 10px}.is-loading #list .loading-label{display:none}
 #roles[aria-busy=true]{min-height:42px}
 #count{min-height:24px}
 #timer{min-width:84px;text-align:center}
@@ -443,7 +445,7 @@ body>header>nav{display:flex!important;flex-wrap:nowrap;align-items:center;justi
 
 .job-icon-stack{position:relative;display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;flex:none}.job-tech-logo{position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:6px;background:#fff;border:1px solid #d5dfe2;display:grid;place-items:center;line-height:1;font-size:16px}.job-tech-logo i{font-style:normal}html[data-theme=dark] .job-tech-logo{background:#e8edf0;border-color:#aab8bf}
 
-.job-single-logo{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;position:relative}.job-single-logo>svg,.job-single-logo>i{grid-area:1/1}.job-single-logo>i{font-size:30px;line-height:1;font-style:normal;background:transparent}.devicons-ready .job-single-logo:has(i[class^=devicon-])>svg{visibility:hidden}.job-single-logo>i{display:block}@media(max-width:720px){.job-single-logo{width:32px;height:32px}.job-single-logo>i{font-size:27px}}
+.job-single-logo{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;position:relative}.job-single-logo>svg{grid-area:1/1}.job-tech-letter{grid-area:1/1;display:grid;place-items:center;min-width:24px;height:20px;padding:0 3px;border-radius:5px;background:#fff;color:#075e55;font:800 11px/1 Vazirmatn,Tahoma,sans-serif;font-style:normal;box-shadow:0 1px 3px #18353a33;transform:translate(8px,8px)}.job-single-logo>svg{opacity:.62}.job-tech-letter[title]{cursor:help}@media(max-width:720px){.job-single-logo{width:32px;height:32px}.job-tech-letter{font-size:10px;min-width:21px;height:18px;transform:translate(6px,7px)}}
 
 #roles button[aria-pressed="true"] .qty{background:#246b64;color:#fff}
 
