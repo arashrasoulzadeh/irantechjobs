@@ -1,0 +1,4937 @@
+[
+ {
+  "now": "2026-12-20T09:21:12.217Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 5,
+    "count": 38
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 8,
+    "count": 168
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 215,
+  "observed": 206,
+  "newJobs": 1,
+  "paid": 39,
+  "roles": {
+   "front": 47,
+   "back": 34,
+   "devops": 31,
+   "product": 53,
+   "qa": 41
+  }
+ },
+ {
+  "now": "2026-12-20T09:24:38.425Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 5,
+    "count": 38
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 8,
+    "count": 168
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 214,
+  "observed": 205,
+  "newJobs": 0,
+  "paid": 39,
+  "roles": {
+   "front": 47,
+   "back": 34,
+   "devops": 31,
+   "product": 53,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T09:32:00.684Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 5,
+    "count": 38
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 8,
+    "count": 168
+   },
+   "linkedin": {
+    "reason": "",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 212,
+  "observed": 203,
+  "newJobs": 0,
+  "paid": 38,
+  "roles": {
+   "front": 47,
+   "back": 34,
+   "devops": 31,
+   "product": 53,
+   "qa": 38
+  }
+ },
+ {
+  "now": "2026-12-20T09:38:38.829Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 5,
+    "count": 38
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 9,
+    "count": 189
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 233,
+  "observed": 224,
+  "newJobs": 21,
+  "paid": 44,
+  "roles": {
+   "front": 47,
+   "back": 35,
+   "mobile": 18,
+   "lead": 0,
+   "data": 0,
+   "full": 2,
+   "ai": 0,
+   "devops": 31,
+   "product": 53,
+   "qa": 38
+  }
+ },
+ {
+  "now": "2026-12-20T09:45:56.374Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 8,
+    "count": 47
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 15,
+    "count": 314
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 394,
+  "observed": 358,
+  "newJobs": 161,
+  "paid": 76,
+  "roles": {
+   "front": 35,
+   "back": 39,
+   "mobile": 20,
+   "lead": 18,
+   "data": 63,
+   "full": 32,
+   "ai": 36,
+   "devops": 32,
+   "product": 52,
+   "qa": 31
+  }
+ },
+ {
+  "now": "2026-12-20T09:51:07.123Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 47
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 374
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 427,
+  "observed": 418,
+  "newJobs": 33,
+  "paid": 87,
+  "roles": {
+   "front": 54,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 68,
+   "full": 39,
+   "ai": 39,
+   "devops": 32,
+   "product": 59,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T10:06:53.655Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 47
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 374
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 427,
+  "observed": 418,
+  "newJobs": 0,
+  "paid": 87,
+  "roles": {
+   "front": 54,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 68,
+   "full": 39,
+   "ai": 39,
+   "devops": 32,
+   "product": 59,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T10:13:13.843Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 47
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 20,
+    "count": 365
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 426,
+  "observed": 408,
+  "newJobs": 0,
+  "paid": 85,
+  "roles": {
+   "front": 51,
+   "back": 44,
+   "mobile": 23,
+   "lead": 18,
+   "data": 67,
+   "full": 35,
+   "ai": 39,
+   "devops": 32,
+   "product": 59,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T10:22:18.071Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 47
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 374
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 422,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 87,
+  "roles": {
+   "front": 54,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 66,
+   "full": 39,
+   "ai": 39,
+   "devops": 30,
+   "product": 58,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T10:28:25.116Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 47
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 373
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 422,
+  "observed": 412,
+  "newJobs": 0,
+  "paid": 87,
+  "roles": {
+   "front": 54,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 66,
+   "full": 39,
+   "ai": 39,
+   "devops": 30,
+   "product": 57,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T12:32:32.965Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 374
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 422,
+  "observed": 411,
+  "newJobs": 1,
+  "paid": 86,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 67,
+   "full": 38,
+   "ai": 39,
+   "devops": 30,
+   "product": 57,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T12:37:00.417Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 374
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 422,
+  "observed": 411,
+  "newJobs": 0,
+  "paid": 86,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 67,
+   "full": 38,
+   "ai": 39,
+   "devops": 30,
+   "product": 57,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T12:49:22.089Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 8,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 16,
+    "count": 330
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 422,
+  "observed": 368,
+  "newJobs": 0,
+  "paid": 79,
+  "roles": {
+   "front": 35,
+   "back": 42,
+   "mobile": 23,
+   "lead": 18,
+   "data": 67,
+   "full": 33,
+   "ai": 39,
+   "devops": 30,
+   "product": 50,
+   "qa": 31
+  }
+ },
+ {
+  "now": "2026-12-20T12:58:56.020Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 8,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 18,
+    "count": 350
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 424,
+  "observed": 388,
+  "newJobs": 2,
+  "paid": 85,
+  "roles": {
+   "front": 41,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 52,
+   "qa": 32
+  }
+ },
+ {
+  "now": "2026-12-20T13:03:30.089Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 2,
+    "count": 4
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 2,
+    "count": 42
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 424,
+  "observed": 44,
+  "newJobs": 0,
+  "paid": 11,
+  "roles": {
+   "front": 1,
+   "back": 3,
+   "mobile": 0,
+   "lead": 7,
+   "data": 28,
+   "full": 0,
+   "ai": 3,
+   "devops": 0,
+   "product": 1,
+   "qa": 1
+  }
+ },
+ {
+  "now": "2026-12-20T13:05:39.959Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 376
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 424,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 57,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T13:08:00.000Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 376
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 424,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 24,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 57,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T15:29:05.793Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 371
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 407,
+  "newJobs": 2,
+  "paid": 87,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 51,
+   "qa": 39
+  }
+ },
+ {
+  "now": "2026-12-20T15:35:06.029Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 377
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 56,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T15:38:21.239Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 377
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 56,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T15:41:03.265Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 377
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 56,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T15:45:30.070Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 377
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 56,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T15:48:19.129Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 8,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 17,
+    "count": 344
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 381,
+  "newJobs": 0,
+  "paid": 83,
+  "roles": {
+   "front": 39,
+   "back": 43,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 38,
+   "ai": 40,
+   "devops": 30,
+   "product": 50,
+   "qa": 31
+  }
+ },
+ {
+  "now": "2026-12-20T15:55:41.398Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 377
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 56,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T15:58:20.767Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 20,
+    "count": 371
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 407,
+  "newJobs": 0,
+  "paid": 87,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 51,
+   "qa": 39
+  }
+ },
+ {
+  "now": "2026-12-20T16:04:30.846Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 377
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 413,
+  "newJobs": 0,
+  "paid": 88,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 56,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T16:06:41.370Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 20,
+    "count": 364
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 400,
+  "newJobs": 0,
+  "paid": 87,
+  "roles": {
+   "front": 53,
+   "back": 45,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 39,
+   "ai": 40,
+   "devops": 30,
+   "product": 51,
+   "qa": 32
+  }
+ },
+ {
+  "now": "2026-12-20T17:17:53.505Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 17,
+    "count": 344
+   },
+   "linkedin": {
+    "reason": "",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 425,
+  "observed": 381,
+  "newJobs": 0,
+  "paid": 83,
+  "roles": {
+   "front": 39,
+   "back": 43,
+   "mobile": 25,
+   "lead": 18,
+   "data": 67,
+   "full": 38,
+   "ai": 40,
+   "devops": 30,
+   "product": 50,
+   "qa": 31
+  }
+ },
+ {
+  "now": "2026-12-20T21:30:40.191Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 374
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 428,
+  "observed": 417,
+  "newJobs": 4,
+  "paid": 87,
+  "roles": {
+   "front": 53,
+   "back": 44,
+   "mobile": 25,
+   "lead": 18,
+   "data": 68,
+   "full": 39,
+   "ai": 40,
+   "devops": 32,
+   "product": 58,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-20T21:33:49.912Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 46
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 21,
+    "count": 374
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 428,
+  "observed": 417,
+  "newJobs": 0,
+  "paid": 87,
+  "roles": {
+   "front": 53,
+   "back": 44,
+   "mobile": 25,
+   "lead": 18,
+   "data": 68,
+   "full": 39,
+   "ai": 40,
+   "devops": 32,
+   "product": 58,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-21T01:15:55.879Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 45
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 31,
+    "count": 447
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 532,
+  "observed": 489,
+  "newJobs": 104,
+  "paid": 105,
+  "roles": {
+   "front": 52,
+   "back": 119,
+   "mobile": 25,
+   "lead": 19,
+   "data": 67,
+   "full": 21,
+   "ai": 40,
+   "devops": 49,
+   "product": 58,
+   "qa": 39
+  }
+ },
+ {
+  "now": "2026-12-21T07:19:38.035Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0
+   },
+   "irantalent": {
+    "reason": "",
+    "pages": 9,
+    "count": 45
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 454
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0
+   }
+  },
+  "active": 544,
+  "observed": 496,
+  "newJobs": 12,
+  "paid": 115,
+  "roles": {
+   "front": 53,
+   "back": 121,
+   "mobile": 13,
+   "lead": 19,
+   "data": 69,
+   "full": 46,
+   "ai": 40,
+   "devops": 29,
+   "product": 62,
+   "qa": 44
+  }
+ },
+ {
+  "now": "2026-12-21T13:14:50.918Z",
+  "status": {
+   "telegram": {
+    "reason": "no matching tech posts",
+    "pages": 4,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 200,
+    "rawCards": 80,
+    "rejected": 80
+   },
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 9,
+    "count": 46,
+    "attempted": 24,
+    "lastHttp": 404,
+    "rawCards": 82,
+    "rejected": 28
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 25,
+    "count": 373,
+    "attempted": 28,
+    "lastHttp": 200,
+    "rawCards": 725,
+    "rejected": 189
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 546,
+  "observed": 414,
+  "newJobs": 4,
+  "paid": 84,
+  "roles": {
+   "front": 51,
+   "back": 71,
+   "mobile": 25,
+   "lead": 18,
+   "data": 70,
+   "full": 11,
+   "ai": 40,
+   "devops": 31,
+   "product": 58,
+   "qa": 39
+  }
+ },
+ {
+  "now": "2026-12-21T13:18:38.577Z",
+  "status": {
+   "telegram": {
+    "reason": "no matching tech posts",
+    "pages": 4,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 200,
+    "rawCards": 80,
+    "rejected": 80
+   },
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 9,
+    "count": 46,
+    "attempted": 23,
+    "lastHttp": 404,
+    "rawCards": 82,
+    "rejected": 28
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 29,
+    "count": 440,
+    "attempted": 32,
+    "lastHttp": 200,
+    "rawCards": 850,
+    "rejected": 203
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 3,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 547,
+  "observed": 481,
+  "newJobs": 1,
+  "paid": 106,
+  "roles": {
+   "front": 51,
+   "back": 117,
+   "mobile": 25,
+   "lead": 19,
+   "data": 70,
+   "full": 20,
+   "ai": 40,
+   "devops": 42,
+   "product": 58,
+   "qa": 39
+  }
+ },
+ {
+  "now": "2026-12-21T13:23:42.261Z",
+  "status": {
+   "telegram": {
+    "reason": "no matching tech posts",
+    "pages": 4,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 200,
+    "rawCards": 80,
+    "rejected": 80
+   },
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 9,
+    "count": 46,
+    "attempted": 19,
+    "lastHttp": 404,
+    "rawCards": 82,
+    "rejected": 28
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 26,
+    "count": 398,
+    "attempted": 29,
+    "lastHttp": 200,
+    "rawCards": 761,
+    "rejected": 188
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 2,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 547,
+  "observed": 439,
+  "newJobs": 0,
+  "paid": 95,
+  "roles": {
+   "front": 52,
+   "back": 92,
+   "mobile": 25,
+   "lead": 19,
+   "data": 70,
+   "full": 12,
+   "ai": 40,
+   "devops": 31,
+   "product": 58,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-21T13:30:08.587Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 9,
+    "count": 46,
+    "attempted": 21,
+    "lastHttp": 404,
+    "rawCards": 82,
+    "rejected": 28
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 25,
+    "count": 398,
+    "attempted": 28,
+    "lastHttp": 200,
+    "rawCards": 733,
+    "rejected": 177
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 546,
+  "observed": 439,
+  "newJobs": 0,
+  "paid": 95,
+  "roles": {
+   "front": 52,
+   "back": 92,
+   "mobile": 25,
+   "lead": 19,
+   "data": 70,
+   "full": 12,
+   "ai": 40,
+   "devops": 31,
+   "product": 58,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-21T17:54:41.765Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 8,
+    "count": 46,
+    "attempted": 17,
+    "lastHttp": 404,
+    "rawCards": 73,
+    "rejected": 27
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 13,
+    "count": 273,
+    "attempted": 16,
+    "lastHttp": 200,
+    "rawCards": 386,
+    "rejected": 67
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 546,
+  "observed": 314,
+  "newJobs": 1,
+  "paid": 65,
+  "roles": {
+   "front": 35,
+   "back": 38,
+   "mobile": 21,
+   "lead": 7,
+   "data": 65,
+   "full": 1,
+   "ai": 37,
+   "devops": 30,
+   "product": 50,
+   "qa": 30
+  }
+ },
+ {
+  "now": "2026-12-22T00:32:45.124Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 3,
+    "count": 5,
+    "attempted": 9,
+    "lastHttp": 200,
+    "rawCards": 11,
+    "rejected": 6
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 4,
+    "count": 70,
+    "attempted": 7,
+    "lastHttp": 200,
+    "rawCards": 114,
+    "rejected": 29
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 546,
+  "observed": 75,
+  "newJobs": 1,
+  "paid": 21,
+  "roles": {
+   "front": 2,
+   "back": 3,
+   "mobile": 0,
+   "lead": 7,
+   "data": 29,
+   "full": 29,
+   "ai": 3,
+   "devops": 0,
+   "product": 1,
+   "qa": 1
+  }
+ },
+ {
+  "now": "2026-12-22T07:32:09.077Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 8,
+    "count": 45,
+    "attempted": 16,
+    "lastHttp": 404,
+    "rawCards": 71,
+    "rejected": 26
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 18,
+    "count": 322,
+    "attempted": 21,
+    "lastHttp": 200,
+    "rawCards": 523,
+    "rejected": 105
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0
+   }
+  },
+  "active": 547,
+  "observed": 364,
+  "newJobs": 1,
+  "paid": 76,
+  "roles": {
+   "front": 40,
+   "back": 44,
+   "mobile": 25,
+   "lead": 18,
+   "data": 69,
+   "full": 12,
+   "ai": 40,
+   "devops": 31,
+   "product": 53,
+   "qa": 32
+  }
+ },
+ {
+  "now": "2026-12-22T15:51:53.792Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 46,
+    "attempted": 30,
+    "lastHttp": 404,
+    "rawCards": 80,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 15,
+     "timeout": 5,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "partial",
+    "pages": 28,
+    "count": 463,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 823,
+    "rejected": 204,
+    "planned": 34,
+    "outcomes": {
+     "ok": 28,
+     "notFound": 0,
+     "timeout": 6,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/SRE",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Cloud%20Engineer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Database%20Administrator",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0.8235294117647058
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 14,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 13
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=devops",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=product%20manager",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=QA",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=AI%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Analyst",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=iOS",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 565,
+  "observed": 506,
+  "newJobs": 18,
+  "paid": 117,
+  "roles": {
+   "front": 54,
+   "back": 116,
+   "mobile": 26,
+   "lead": 19,
+   "data": 70,
+   "full": 47,
+   "ai": 44,
+   "devops": 31,
+   "product": 58,
+   "qa": 41
+  }
+ },
+ {
+  "now": "2026-12-22T21:27:17.203Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 46,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 80,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 453,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1004,
+    "rejected": 339,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   }
+  },
+  "active": 570,
+  "observed": 496,
+  "newJobs": 5,
+  "paid": 112,
+  "roles": {
+   "front": 54,
+   "back": 107,
+   "mobile": 26,
+   "lead": 20,
+   "data": 71,
+   "full": 40,
+   "ai": 44,
+   "devops": 31,
+   "product": 62,
+   "qa": 41
+  }
+ },
+ {
+  "now": "2026-12-23T02:17:55.659Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 458,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1005,
+    "rejected": 333,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 3
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 570,
+  "observed": 500,
+  "newJobs": 0,
+  "paid": 117,
+  "roles": {
+   "front": 54,
+   "back": 116,
+   "mobile": 14,
+   "lead": 20,
+   "data": 71,
+   "full": 48,
+   "ai": 44,
+   "devops": 31,
+   "product": 61,
+   "qa": 41
+  }
+ },
+ {
+  "now": "2026-12-23T09:56:40.171Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 453,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1005,
+    "rejected": 339,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 12,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 11
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=devops",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=product%20manager",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=QA",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=AI%20Engineer",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 568,
+  "observed": 493,
+  "newJobs": 0,
+  "paid": 110,
+  "roles": {
+   "front": 54,
+   "back": 116,
+   "mobile": 26,
+   "lead": 20,
+   "data": 70,
+   "full": 23,
+   "ai": 44,
+   "devops": 51,
+   "product": 61,
+   "qa": 28
+  }
+ },
+ {
+  "now": "2026-12-23T17:15:52.445Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "partial",
+    "pages": 25,
+    "count": 361,
+    "attempted": 37,
+    "lastHttp": 200,
+    "rawCards": 742,
+    "rejected": 238,
+    "planned": 34,
+    "outcomes": {
+     "ok": 25,
+     "notFound": 0,
+     "timeout": 7,
+     "network": 0,
+     "http": 0,
+     "empty": 5
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/iOS",
+      "reason": "empty"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Software%20Engineer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Android",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Data%20Analyst",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/UI%20UX",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0.7352941176470589
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 13,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 12
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=devops",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=product%20manager",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=QA",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=AI%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Analyst",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 559,
+  "observed": 399,
+  "newJobs": 0,
+  "paid": 92,
+  "roles": {
+   "front": 50,
+   "back": 111,
+   "mobile": 13,
+   "lead": 18,
+   "data": 25,
+   "full": 21,
+   "ai": 33,
+   "devops": 43,
+   "product": 45,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-23T21:57:13.002Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 22,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 7,
+     "timeout": 5,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "partial",
+    "pages": 30,
+    "count": 461,
+    "attempted": 36,
+    "lastHttp": 200,
+    "rawCards": 885,
+    "rejected": 233,
+    "planned": 34,
+    "outcomes": {
+     "ok": 30,
+     "notFound": 0,
+     "timeout": 6,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Database%20Administrator",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Business%20Analyst",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/UI%20UX",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0.8823529411764706
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 8,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 7
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 561,
+  "observed": 502,
+  "newJobs": 3,
+  "paid": 118,
+  "roles": {
+   "front": 54,
+   "back": 115,
+   "mobile": 25,
+   "lead": 9,
+   "data": 67,
+   "full": 47,
+   "ai": 44,
+   "devops": 43,
+   "product": 58,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-24T02:36:52.337Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 487,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1004,
+    "rejected": 339,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 3,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 2
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 561,
+  "observed": 528,
+  "newJobs": 0,
+  "paid": 124,
+  "roles": {
+   "front": 54,
+   "back": 115,
+   "mobile": 25,
+   "lead": 20,
+   "data": 67,
+   "full": 48,
+   "ai": 44,
+   "devops": 52,
+   "product": 62,
+   "qa": 41
+  }
+ },
+ {
+  "now": "2026-12-24T10:18:44.382Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 25,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 10,
+     "timeout": 5,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 488,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1005,
+    "rejected": 338,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   }
+  },
+  "active": 561,
+  "observed": 527,
+  "newJobs": 2,
+  "paid": 124,
+  "roles": {
+   "front": 54,
+   "back": 114,
+   "mobile": 25,
+   "lead": 21,
+   "data": 68,
+   "full": 48,
+   "ai": 44,
+   "devops": 50,
+   "product": 62,
+   "qa": 41
+  }
+ },
+ {
+  "now": "2026-12-24T17:43:15.230Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 480,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1005,
+    "rejected": 341,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   }
+  },
+  "active": 552,
+  "observed": 510,
+  "newJobs": 1,
+  "paid": 120,
+  "roles": {
+   "front": 53,
+   "back": 111,
+   "mobile": 23,
+   "lead": 21,
+   "data": 67,
+   "full": 48,
+   "ai": 44,
+   "devops": 49,
+   "product": 53,
+   "qa": 41
+  }
+ },
+ {
+  "now": "2026-12-24T22:51:42.841Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 413,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1012,
+    "rejected": 298,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "empty",
+    "pages": 0,
+    "count": 0,
+    "attempted": 22,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 22
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=devops",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=product%20manager",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=QA",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=AI%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Analyst",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=iOS",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Technical%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Scientist",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Flutter",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=React%20Native",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Mobile%20Developer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=React",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=%D8%AA%D8%B3%D8%AA%20%D9%86%D8%B1%D9%85%20%D8%A7%D9%81%D8%B2%D8%A7%D8%B1",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=%D9%85%D8%AF%DB%8C%D8%B1%20%D9%85%D8%AD%D8%B5%D9%88%D9%84",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Python",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 555,
+  "observed": 454,
+  "newJobs": 3,
+  "paid": 103,
+  "roles": {
+   "front": 43,
+   "back": 106,
+   "mobile": 20,
+   "lead": 11,
+   "data": 66,
+   "full": 46,
+   "ai": 44,
+   "devops": 29,
+   "product": 58,
+   "qa": 31
+  }
+ },
+ {
+  "now": "2026-12-25T03:03:57.664Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 478,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1004,
+    "rejected": 344,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 4,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 3
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 554,
+  "observed": 519,
+  "newJobs": 0,
+  "paid": 119,
+  "roles": {
+   "front": 54,
+   "back": 112,
+   "mobile": 23,
+   "lead": 21,
+   "data": 66,
+   "full": 49,
+   "ai": 44,
+   "devops": 48,
+   "product": 62,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-25T10:27:50.484Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 479,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1004,
+    "rejected": 344,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 3,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 2
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 556,
+  "observed": 519,
+  "newJobs": 3,
+  "paid": 119,
+  "roles": {
+   "front": 54,
+   "back": 114,
+   "mobile": 23,
+   "lead": 21,
+   "data": 66,
+   "full": 47,
+   "ai": 44,
+   "devops": 48,
+   "product": 62,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-25T17:43:47.111Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 466,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1004,
+    "rejected": 343,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 12,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 11
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=devops",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=product%20manager",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=QA",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=AI%20Engineer",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 547,
+  "observed": 497,
+  "newJobs": 0,
+  "paid": 113,
+  "roles": {
+   "front": 52,
+   "back": 113,
+   "mobile": 23,
+   "lead": 20,
+   "data": 65,
+   "full": 47,
+   "ai": 43,
+   "devops": 46,
+   "product": 60,
+   "qa": 28
+  }
+ },
+ {
+  "now": "2026-12-25T22:52:21.245Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 477,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1000,
+    "rejected": 343,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   }
+  },
+  "active": 551,
+  "observed": 518,
+  "newJobs": 5,
+  "paid": 121,
+  "roles": {
+   "front": 54,
+   "back": 115,
+   "mobile": 23,
+   "lead": 20,
+   "data": 66,
+   "full": 49,
+   "ai": 43,
+   "devops": 46,
+   "product": 62,
+   "qa": 40
+  }
+ },
+ {
+  "now": "2026-12-26T02:58:51.239Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 9,
+    "count": 45,
+    "attempted": 31,
+    "lastHttp": 404,
+    "rawCards": 79,
+    "rejected": 27,
+    "planned": 31,
+    "outcomes": {
+     "ok": 9,
+     "notFound": 22,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/ios",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/technical-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/flutter",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react-native",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/react",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/python",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/java",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/c#",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/node.js",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/php",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/go",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/security-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/sre",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/database-administrator",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.2903225806451613
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 477,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1000,
+    "rejected": 343,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 12,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 11
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=devops",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=product%20manager",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=QA",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=AI%20Engineer",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 551,
+  "observed": 518,
+  "newJobs": 0,
+  "paid": 122,
+  "roles": {
+   "front": 54,
+   "back": 115,
+   "mobile": 23,
+   "lead": 20,
+   "data": 66,
+   "full": 49,
+   "ai": 43,
+   "devops": 46,
+   "product": 62,
+   "qa": 40
+  }
+ }
+]
