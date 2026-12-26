@@ -445,7 +445,7 @@ body>header>nav{display:flex!important;flex-wrap:nowrap;align-items:center;justi
 
 .job-icon-stack{position:relative;display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;flex:none}.job-tech-logo{position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:6px;background:#fff;border:1px solid #d5dfe2;display:grid;place-items:center;line-height:1;font-size:16px}.job-tech-logo i{font-style:normal}html[data-theme=dark] .job-tech-logo{background:#e8edf0;border-color:#aab8bf}
 
-.job-single-logo{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;position:relative}.job-single-logo>svg{grid-area:1/1}.job-tech-letter{grid-area:1/1;display:grid;place-items:center;min-width:24px;height:20px;padding:0 3px;border-radius:5px;background:#fff;color:#075e55;font:800 11px/1 Vazirmatn,Tahoma,sans-serif;font-style:normal;box-shadow:0 1px 3px #18353a33;transform:translate(8px,8px)}.job-single-logo>svg{opacity:.62}.job-tech-letter[title]{cursor:help}@media(max-width:720px){.job-single-logo{width:32px;height:32px}.job-tech-letter{font-size:10px;min-width:21px;height:18px;transform:translate(6px,7px)}}
+.job-single-logo{display:inline-grid;place-items:center;width:48px;height:48px;flex:none;position:relative}.job-role-glyph{grid-area:1/1;width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:#e8f5f2;color:#08776b}.job-role-glyph svg{width:34px;height:34px}.job-tech-letter{grid-area:1/1;display:grid;place-items:center;min-width:36px;max-width:62px;height:23px;padding:0 5px;border-radius:6px;background:#fff;color:#075e55;font:800 10px/1 Vazirmatn,Tahoma,sans-serif;font-style:normal;box-shadow:0 1px 4px #18353a55;transform:translate(12px,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job-tech-letter[title]{cursor:help}@media(max-width:720px){.job-single-logo{width:42px;height:42px}.job-role-glyph{width:36px;height:36px}.job-role-glyph svg{width:30px;height:30px}.job-tech-letter{font-size:9px;min-width:31px;max-width:52px;height:20px;transform:translate(9px,11px)}}
 
 #roles button[aria-pressed="true"] .qty{background:#246b64;color:#fff}
 
@@ -514,7 +514,7 @@ html[data-theme=dark] .badge:has(.job-single-logo){background:#e8edf3;box-shadow
 
 /* Compact listing metadata: icons with explicit availability marks. */
 .jobs-results #list .job-card-v2 .card-facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
-.card-fact{position:relative;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid currentColor;border-radius:6px;box-sizing:border-box}
+.card-fact{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:25px;height:27px;padding:0 5px;border:1px solid currentColor;border-radius:6px;box-sizing:border-box}.card-fact .fact-text{font-size:10px;white-space:nowrap}
 .card-fact svg{width:16px;height:16px}
 .card-fact i{position:absolute;inset-inline-end:-3px;bottom:-3px;font:700 10px/12px sans-serif;background:var(--card,#fff);border-radius:50%;width:12px;text-align:center}
 .card-fact.known{color:#08776b}.card-fact.unknown{color:#64748b;border-color:#aab5c2}
