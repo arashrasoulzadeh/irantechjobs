@@ -3,6 +3,10 @@ const time=v=>new Date(v).toLocaleString('fa-IR',{month:'short',day:'numeric',ho
 function charts({jobs,trends,labels,esc,base,head,now}){
   const history=(Array.isArray(trends)?trends:[]).filter(t=>t&&Number.isFinite(Date.parse(t.now))).sort((a,b)=>Date.parse(a.now)-Date.parse(b.now))
   const recent=history.slice(-30)
+  const latest=recent.at(-1)||{}
+  const previous=recent.at(-2)||{}
+  const delta=(key)=>Number.isFinite(latest[key])&&Number.isFinite(previous[key])?latest[key]-previous[key]:null
+  const deltaText=(key)=>{const d=delta(key);return d===null?'—':(d>0?'+':'')+fa(d)}
   const count=fn=>jobs.filter(fn).length
   const paid=jobs.filter(j=>j.salary)
   const remote=count(j=>j.remote||j.mode==='ترکیبی')
@@ -47,11 +51,14 @@ function charts({jobs,trends,labels,esc,base,head,now}){
   const title='نمودارهای بازار کار فناوری ایران'
   const meta=head(title,'تغییر تعداد آگهی‌ها، شهرها، مهارت‌ها و بازه‌های حقوق در ایران تک جابز',base+'charts/',{'@type':'WebPage',name:title,dateModified:now})
   const smart=[['تحلیل بازار','تحلیل ترکیبی آگهی‌ها، مهارت‌ها و منابع','../analysis/'],['هوش بازار کار','رادار تغییر تقاضا و مقایسهٔ حقوق','../intelligence/'],['روند بازار','داشبوردهای روند، استخدام و ماندگاری','../market-trends/'],['گزارش‌ها','گزارش‌های هفتگی و ماهانه','../reports/'],['دادهٔ خام','دریافت تاریخچه و داده‌های قابل پردازش','../data/']]
+  const sourceRows=Object.entries(latest.status||{}).map(([name,value])=>'<div class="source-health-row"><b>'+esc(name)+'</b><span>'+fa(Number(value?.count)||0)+' رکورد</span><em class="'+(value?.reason?'warn':'ok')+'">'+esc(value?.reason||'سالم')+'</em></div>').join('')
+  const historySummary='<div class="plot history-summary"><h2>خلاصهٔ تغییر اخیر</h2><div class="history-kpis">'+[['کل فهرست','active'],['مشاهده','observed'],['تازه','newJobs'],['دارای حقوق','paid']].map(([label,key])=>'<div><b>'+deltaText(key)+'</b><span>'+label+' نسبت به اجرای قبل</span></div>').join('')+'</div><p>آخرین داده: '+esc(latest.now||'—')+' · مقایسه فقط بین دو اجرای معتبر آخر است.</p></div>'
   return `<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${meta}<link rel="stylesheet" href="../style.css?v=3"></head>
 <body><header><nav><a class="brand" href="../" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="../logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a href="../">همهٔ آگهی‌ها ←</a></nav></header>
 <main class="dash"><h1>نمودارهای بازار کار</h1><p>آگهی‌های ایران تک جابز در ${time(now)} به وقت تهران</p>
 <section class="plots smart-links"><div class="plot"><h2>صفحه‌های هوشمند و تحلیل</h2><p>برای جزئیات بیشتر، از دادهٔ خام و نمودارهای خلاصه استفاده کنید.</p><div class="resources">${smart.map(([title,description,url])=>'<a class="plot" href="'+url+'"><h3>'+title+'</h3><p>'+description+'</p></a>').join('')}</div></div></section>
 <div class="stats">${kpis.map(([n,k])=>'<div><b>'+fa(n)+'</b>'+k+'</div>').join('')}</div>
+${historySummary}${sourceRows?'<div class="plot source-health"><h2>کیفیت آخرین جمع‌آوری</h2>'+sourceRows+'<p>صفر یا ناقص بودن یک منبع می‌تواند باعث افت مصنوعی نمودارها شود.</p></div>':''}
 <div class="plot trend"><div class="bar"><h2>تغییر تعداد آگهی‌ها</h2><select id="metric" aria-label="شاخص نمودار"><option value="active">کل فهرست</option><option value="observed">مشاهده در هر اجرا</option><option value="newJobs">تازه پیدا شده</option><option value="paid">با حقوق در هر اجرا</option></select></div>
 <p>۳۰ اجرای معتبر اخیر به ترتیب زمان، از چپ به راست. نتیجهٔ هر اجرا به دسترسی منابع بستگی دارد.</p>
 <div id="series" dir="ltr"></div><output id="readout"></output>
