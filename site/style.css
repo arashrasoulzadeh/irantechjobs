@@ -88,6 +88,12 @@ footer{flex-wrap:wrap}
 .data-provenance a{font-weight:600;text-decoration:underline}
 .data-provenance time{direction:ltr;unicode-bidi:plaintext}
 :is(html[data-theme=dark],html[data-theme=system-dark]) .data-provenance{border-color:#344552;color:#aab5c2;background:#17262c}
+.history-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.history-kpis div{padding:10px;border:1px solid #dce5e9;border-radius:8px;background:color-mix(in srgb,Canvas 94%,#edf6f4)}
+.history-kpis b,.history-kpis span{display:block}.history-kpis b{font-size:18px;color:#086f65}.history-kpis span{font-size:11px;color:#627480;margin-top:3px}
+.source-health-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #dce5e9}.source-health-row em{font-style:normal;font-size:11px}.source-health-row .ok{color:#087f5b}.source-health-row .warn{color:#a05a00}
+:is(html[data-theme=dark],html[data-theme=system-dark]) .history-kpis div{border-color:#344552;background:#17262c}.history-kpis span{color:#aab5c2}.source-health-row{border-color:#344552}
+@media(max-width:620px){.history-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chartlink{margin-right:auto;color:#086f65;font-weight:700}
 section{margin-bottom:0;padding-bottom:60px}
 .panel{position:relative;margin:-36px 24px 24px;padding:20px;border-radius:20px;background:white;border:1px solid #e1eaef;box-shadow:0 10px 24px #19394308}
