@@ -36,6 +36,6 @@ function jobIcon(job){
  if(key==='qa'||!tech||tech[0]==='SQL')return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
  const ids={'C#':'csharp','C++':'cplusplus','Node.js':'nodejs','Go':'go','AWS':'amazonwebservices','iOS':'apple'}
  const id=ids[tech[0]]||tech[0].toLowerCase()
- return '<span class="job-single-logo" aria-hidden="true">'+start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg><i class="devicon-'+id+'-plain colored"></i></span>'
+ return '<span class="job-single-logo" aria-hidden="true">'+start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg><i class="job-tech-letter" title="'+tech[0]+'">'+tech[2]+'</i></span>'
 }
 if(typeof module!=='undefined')module.exports=jobIcon
