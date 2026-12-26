@@ -40,20 +40,8 @@ jobs:
           restore-keys: jobs-v2-
       - name: Restore persistent archive when available
         run: |
-          if git rev-parse --verify --quiet origin/history; then
-            if git cat-file -e origin/history:jobs/state.md 2>/dev/null; then
-              git archive origin/history jobs | tar -x
-              if git cat-file -e origin/history:frozen-reports 2>/dev/null; then git archive origin/history frozen-reports | tar -x; fi
-            else
-              mkdir -p legacy
-              git show origin/history:trends.json > previous-trends.json
-              i=0
-              for rev in $(git log --reverse --format=%H origin/history -- archive.json); do
-                i=$((i+1))
-                git show "$rev:archive.json" > "legacy/$(printf '%08d' "$i").json"
-              done
-            fi
-            git rev-parse origin/history > snapshot-base
+          if test -f jobs/state.md; then
+            git rev-parse HEAD > snapshot-base
           else
             echo new > snapshot-base
           fi
@@ -110,13 +98,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Switch to data branch
-        run: |
-          if git rev-parse --verify --quiet origin/history; then
-            git switch -c history origin/history
-          else
-            git switch --orphan history
-          fi
       - uses: actions/download-artifact@v4
         with:
           name: snapshot
@@ -145,7 +126,7 @@ jobs:
           git add archive.json trends.json runs jobs
           if test -d frozen-reports; then git add frozen-reports; fi
           git commit -m "Archive observation ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
-          git push origin HEAD:history
+          git push origin HEAD:main
   publish:
     needs: [collect, archive]
     if: always() && needs.collect.result == 'success' && (needs.archive.result == 'success' || needs.archive.result == 'skipped')
