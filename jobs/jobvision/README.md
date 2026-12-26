@@ -28,6 +28,7 @@
 | 2026-12-22 | [توسعه دهنده Front-End](./jobvision-1671197/r00002.md) | [ 2 ](./jobvision-1671197/) |
 | 2026-12-22 | [Site Reliability Engineer](./jobvision-1671116/r00002.md) | [ 2 ](./jobvision-1671116/) |
 | 2026-12-22 | [Senior Data Analyst](./jobvision-1640464/r00003.md) | [ 3 ](./jobvision-1640464/) |
+| 2026-12-22 | [مدیر محصول (Associate / Junior Product Manager)](./jobvision-1654797/r00003.md) | [ 3 ](./jobvision-1654797/) |
 | 2026-12-22 | [Senior Back-End Developer (Django)](./jobvision-1671006/r00001.md) | [ 1 ](./jobvision-1671006/) |
 | 2026-12-22 | [Front-End Developer](./jobvision-1543583/r00002.md) | [ 2 ](./jobvision-1543583/) |
 | 2026-12-22 | [کارشناس تست و تضمین کیفیت نرم‌افزار (QA)](./jobvision-1664079/r00003.md) | [ 3 ](./jobvision-1664079/) |
@@ -222,7 +223,6 @@
 | 2026-12-12 | [توسعه‌دهنده ارشد بک‌اند (Senior Back-End Developer)](./jobvision-1600601/r00002.md) | [ 2 ](./jobvision-1600601/) |
 | 2026-12-12 | [توسعه‌دهنده ارشد بک اند( Senior Nest.Js)](./jobvision-1600710/r00005.md) | [ 5 ](./jobvision-1600710/) |
 | 2026-12-12 | [Senior Software Engineer (Backend)](./jobvision-1655348/r00004.md) | [ 4 ](./jobvision-1655348/) |
-| 2026-12-12 | [مدیر محصول (Associate / Junior Product Manager)](./jobvision-1654797/r00002.md) | [ 2 ](./jobvision-1654797/) |
 | 2026-12-12 | [Mid-Level Backend Developer](./jobvision-1655175/r00001.md) | [ 1 ](./jobvision-1655175/) |
 | 2026-12-12 | [Senior Data Engineer](./jobvision-1654784/r00002.md) | [ 2 ](./jobvision-1654784/) |
 | 2026-12-12 | [Senior Back-End Developer](./jobvision-1622809/r00004.md) | [ 4 ](./jobvision-1622809/) |
