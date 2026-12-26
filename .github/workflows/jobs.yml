@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/configure-pages@v5
@@ -86,6 +87,7 @@ jobs:
           name: snapshot
           path: snapshot/
           retention-days: 3
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -98,6 +100,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
@@ -127,6 +130,8 @@ jobs:
           git add archive.json trends.json runs jobs
           if test -d frozen-reports; then git add frozen-reports; fi
           git commit -m "Archive observation ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
   publish:
     needs: [collect, archive]
