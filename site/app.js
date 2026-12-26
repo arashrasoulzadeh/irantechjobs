@@ -414,7 +414,7 @@ function render(keep=false){
       fact.title=labelText
       fact.setAttribute('aria-label',labelText)
       fact.setAttribute('role','img')
-      fact.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><i aria-hidden="true">'+(ok?'✓':'–')+'</i>'
+      fact.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span class="fact-text">'+label+'</span><i aria-hidden="true">'+(ok?'✓':'–')+'</i>'
     }
     const quality=add(footer,'details','','job-quality card-management')
     add(quality,'summary','جزئیات و مدیریت آگهی')
