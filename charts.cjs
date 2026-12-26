@@ -1,6 +1,8 @@
 const fa=v=>v.toLocaleString('fa-IR')
 const time=v=>new Date(v).toLocaleString('fa-IR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tehran'})
 function charts({jobs,trends,labels,esc,base,head,now}){
+  const history=(Array.isArray(trends)?trends:[]).filter(t=>t&&Number.isFinite(Date.parse(t.now))).sort((a,b)=>Date.parse(a.now)-Date.parse(b.now))
+  const recent=history.slice(-30)
   const count=fn=>jobs.filter(fn).length
   const paid=jobs.filter(j=>j.salary)
   const remote=count(j=>j.remote||j.mode==='ترکیبی')
@@ -44,14 +46,16 @@ function charts({jobs,trends,labels,esc,base,head,now}){
   }).join('')||'<div class="plot"><h2>حقوق به تفکیک حوزهٔ شغلی</h2><p>هنوز مبلغ قابل مقایسه‌ای ثبت نشده است.</p></div>'
   const title='نمودارهای بازار کار فناوری ایران'
   const meta=head(title,'تغییر تعداد آگهی‌ها، شهرها، مهارت‌ها و بازه‌های حقوق در ایران تک جابز',base+'charts/',{'@type':'WebPage',name:title,dateModified:now})
+  const smart=[['تحلیل بازار','تحلیل ترکیبی آگهی‌ها، مهارت‌ها و منابع','../analysis/'],['هوش بازار کار','رادار تغییر تقاضا و مقایسهٔ حقوق','../intelligence/'],['روند بازار','داشبوردهای روند، استخدام و ماندگاری','../market-trends/'],['گزارش‌ها','گزارش‌های هفتگی و ماهانه','../reports/'],['دادهٔ خام','دریافت تاریخچه و داده‌های قابل پردازش','../data/']]
   return `<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${meta}<link rel="stylesheet" href="../style.css?v=3"></head>
 <body><header><nav><a class="brand" href="../" rel="home" aria-label="ایران تک جابز، صفحهٔ اصلی"><img src="../logo.svg" width="42" height="42" alt=""><strong>ایران تک جابز</strong></a><a href="../">همهٔ آگهی‌ها ←</a></nav></header>
 <main class="dash"><h1>نمودارهای بازار کار</h1><p>آگهی‌های ایران تک جابز در ${time(now)} به وقت تهران</p>
+<section class="plots smart-links"><div class="plot"><h2>صفحه‌های هوشمند و تحلیل</h2><p>برای جزئیات بیشتر، از دادهٔ خام و نمودارهای خلاصه استفاده کنید.</p><div class="resources">${smart.map(([title,description,url])=>'<a class="plot" href="'+url+'"><h3>'+title+'</h3><p>'+description+'</p></a>').join('')}</div></div></section>
 <div class="stats">${kpis.map(([n,k])=>'<div><b>'+fa(n)+'</b>'+k+'</div>').join('')}</div>
 <div class="plot trend"><div class="bar"><h2>تغییر تعداد آگهی‌ها</h2><select id="metric" aria-label="شاخص نمودار"><option value="active">کل فهرست</option><option value="observed">مشاهده در هر اجرا</option><option value="newJobs">تازه پیدا شده</option><option value="paid">با حقوق در هر اجرا</option></select></div>
-<p>حداکثر ۳۰ اجرای اخیر به ترتیب زمان، از چپ به راست. نتیجهٔ هر اجرا به دسترسی منابع بستگی دارد.</p>
+<p>۳۰ اجرای معتبر اخیر به ترتیب زمان، از چپ به راست. نتیجهٔ هر اجرا به دسترسی منابع بستگی دارد.</p>
 <div id="series" dir="ltr"></div><output id="readout"></output>
-<details><summary>جدول داده‌ها</summary><table><thead><tr><th>زمان</th><th>فهرست</th><th>مشاهده</th><th>جدید</th><th>با حقوق</th></tr></thead><tbody>${trends.slice(-30).reverse().map(t=>'<tr><td>'+time(t.now)+'</td>'+[t.active,t.observed,t.newJobs,t.paid].map(n=>'<td>'+fa(n)+'</td>').join('')+'</tr>').join('')}</tbody></table></details></div>
+<details><summary>جدول داده‌ها</summary><table><thead><tr><th>زمان</th><th>فهرست</th><th>مشاهده</th><th>جدید</th><th>با حقوق</th></tr></thead><tbody>${recent.slice().reverse().map(t=>'<tr><td>'+time(t.now)+'</td>'+[t.active,t.observed,t.newJobs,t.paid].map(n=>'<td>'+fa(Number.isFinite(n)?n:0)+'</td>').join('')+'</tr>').join('')}</tbody></table></details></div>
 <div class="plots">
 ${bars('حوزه‌های شغلی',roles,'برای دیدن آگهی‌ها روی هر ردیف بزنید.')}
 ${bars('کف حقوق اعلامی',salary,'میلیون تومان، بدون آگهی‌های فاقد کف مشخص. دورهٔ پرداخت همیشه مشخص نیست.','gold')}
@@ -59,6 +63,6 @@ ${salaryPlots}
 ${bars('مهارت‌های پرتکرار',skills,'هر آگهی می‌تواند چند مهارت داشته باشد.','blue')}
 ${bars('شهرها',cities,'پرتکرارترین مکان‌های ثبت‌شده در فهرست.')}
 </div><footer><a href="../trends.json">دریافت تاریخچهٔ آماری</a><a href="../">بازگشت به فرصت‌ها</a></footer>
-</main><script type="application/json" id="points">${JSON.stringify(trends.slice(-30)).replaceAll('<','\\u003c')}</script><script src="../charts.js?v=3"></script></body></html>`
+</main><script type="application/json" id="points">${JSON.stringify(recent).replaceAll('<','\\u003c')}</script><script src="../charts.js?v=3"></script></body></html>`
 }
 module.exports=charts
