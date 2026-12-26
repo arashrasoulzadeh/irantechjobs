@@ -39,7 +39,7 @@ function entityKey(kind,value){const s=String(value??'').normalize('NFKC').repla
 const norm=v=>String(v||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s-]/g,'')
 const active=j=>Array.isArray(snapshot.activeIds)?activeIds.has(j.id):!j.unrelated&&Date.parse(snapshot.now)-Date.parse(j.seen)<604800000&&(!j.expires||Date.parse(j.expires)>Date.parse(snapshot.now))
 function reference(j){
-  return {id:j.id,title:j.title,company:j.company,city:j.location,role:j.type,primary:j.primary,salary:j.salary,posted:j.posted,estimatedPosted:j.estimatedPosted,active:active(j),sourceUrl:j.url,markdown:'https://github.com/arashrasoulzadeh/irantechjobs/blob/history/jobs/'+j.source+'/'+j.id+'/r'+String(j.revision).padStart(5,'0')+'.md'}
+  return {id:j.id,title:j.title,company:j.company,city:j.location,role:j.type,primary:j.primary,salary:j.salary,posted:j.posted,estimatedPosted:j.estimatedPosted,active:active(j),sourceUrl:j.url,markdown:'https://github.com/arashrasoulzadeh/irantechjobs/blob/main/jobs/'+j.source+'/'+j.id+'/r'+String(j.revision).padStart(5,'0')+'.md'}
 }
 async function run(name,args){
   const {jobs,now}=await data()
