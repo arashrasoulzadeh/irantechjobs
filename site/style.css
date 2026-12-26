@@ -84,6 +84,10 @@ dd{margin:4px 0;text-align:right;font-weight:700}
 footer{flex-wrap:wrap}
 }
 .chartlink,.searchline,.checks,.checks label{display:flex;align-items:center;gap:8px}
+.data-provenance{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 16px;padding:10px 12px;border:1px solid #dce5e9;border-radius:10px;background:color-mix(in srgb,Canvas 92%,#e8f4f1);font-size:12px;color:#627480}
+.data-provenance a{font-weight:600;text-decoration:underline}
+.data-provenance time{direction:ltr;unicode-bidi:plaintext}
+:is(html[data-theme=dark],html[data-theme=system-dark]) .data-provenance{border-color:#344552;color:#aab5c2;background:#17262c}
 .chartlink{margin-right:auto;color:#086f65;font-weight:700}
 section{margin-bottom:0;padding-bottom:60px}
 .panel{position:relative;margin:-36px 24px 24px;padding:20px;border-radius:20px;background:white;border:1px solid #e1eaef;box-shadow:0 10px 24px #19394308}
