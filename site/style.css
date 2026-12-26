@@ -549,6 +549,11 @@ html[data-theme=dark] .card-fact.known{color:#79d9bd}html[data-theme=dark] .card
 .jobs-results #list .job-card-v2>.card-footer{margin-top:0;padding-top:4px}
 .jobs-results #list .job-card-v2{height:auto!important;min-height:0!important;align-content:start;grid-auto-rows:max-content}
 .jobs-results #list .job-card-v2>.card-footer{align-self:start!important}
+.jobs-results #list .job-card-v2>.card-footer{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto;align-items:center;gap:6px 10px}
+.jobs-results #list .job-card-v2 .card-footer .card-facts{grid-column:1;grid-row:1;width:auto;justify-self:start}
+.jobs-results #list .job-card-v2 .card-footer>.card-management{grid-column:2;grid-row:1}
+.jobs-results #list .job-card-v2 .card-footer>.card-source{grid-column:3;grid-row:1;justify-self:end}
+@media(max-width:720px){.jobs-results #list .job-card-v2>.card-footer{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}.jobs-results #list .job-card-v2 .card-footer .card-facts{grid-column:1/-1;grid-row:1;justify-self:start;width:100%}.jobs-results #list .job-card-v2 .card-footer>.card-management{grid-column:1;grid-row:2}.jobs-results #list .job-card-v2 .card-footer>.card-source{grid-column:2;grid-row:2;justify-self:end;flex-basis:auto}}
 .jobs-results #list .job-card-v2 .card-footer .card-facts{grid-column:1/-1;grid-row:1;width:100%;margin:0}
 .jobs-results #list .job-card-v2 .card-footer>.card-source{grid-column:1;grid-row:2;margin:0;min-width:0}
 .jobs-results #list .job-card-v2 .card-footer>.card-management{grid-column:2;grid-row:2;margin:0}
