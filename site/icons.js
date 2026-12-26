@@ -31,11 +31,7 @@ function jobIcon(job){
  const title=typeof job==='object'?String(job.title||''):''
  const primary=typeof job==='object'&&Array.isArray(job.primary)?job.primary:[]
  const key=type==='qa'||/\bqa\b|quality assurance|software test|تضمین کیفیت|تست نرم.?افزار/i.test(title)?'qa':/security|امنیت/i.test(title)?'security':/ui.?ux|ux.?ui|طراح رابط|طراح تجربه/i.test(title)?'design':/network|شبکه/i.test(title)?'network':/support|پشتیبانی/i.test(title)?'support':/database|dba|پایگاه داده/i.test(title)?'database':/cloud|ابر/i.test(title)?'cloud':Object.hasOwn(shapes,type)?type:'briefcase'
- const tech=[title,...primary].map(s=>technologies.find(t=>t[1].test(String(s)))).find(Boolean)
  const start='<svg class="job-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
- if(key==='qa'||!tech||tech[0]==='SQL')return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
- const ids={'C#':'csharp','C++':'cplusplus','Node.js':'nodejs','Go':'go','AWS':'amazonwebservices','iOS':'apple'}
- const id=ids[tech[0]]||tech[0].toLowerCase()
- return '<span class="job-single-logo" aria-hidden="true"><span class="job-role-glyph">'+start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg></span><i class="job-tech-letter" title="'+tech[0]+'">'+tech[0]+'</i></span>'
+ return start+'<g transform="translate(5 5) scale(1.25)"><path d="'+shapes[key]+'"/></g></svg>'
 }
 if(typeof module!=='undefined')module.exports=jobIcon
