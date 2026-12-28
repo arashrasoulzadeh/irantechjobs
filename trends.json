@@ -4933,5 +4933,128 @@
    "product": 62,
    "qa": 40
   }
+ },
+ {
+  "now": "2026-12-28T11:34:06.357Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 1,
+    "count": 2,
+    "attempted": 8,
+    "lastHttp": 404,
+    "rawCards": 2,
+    "rejected": 0,
+    "planned": 31,
+    "outcomes": {
+     "ok": 1,
+     "notFound": 2,
+     "timeout": 5,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/machine-learning",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     }
+    ],
+    "coverage": 0.03225806451612903
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 479,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1003,
+    "rejected": 349,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 2,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 1
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 570,
+  "observed": 481,
+  "newJobs": 46,
+  "paid": 115,
+  "roles": {
+   "front": 53,
+   "back": 109,
+   "mobile": 29,
+   "lead": 21,
+   "data": 60,
+   "full": 49,
+   "ai": 37,
+   "devops": 46,
+   "product": 42,
+   "qa": 35
+  }
  }
 ]
