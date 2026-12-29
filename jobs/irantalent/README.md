@@ -1,7 +1,9 @@
-# irantalent · 49
+# irantalent · 51
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
+| حدود 2026-12-29 | [Senior Product Designer](./irantalent-195675/r00001.md) | [ 1 ](./irantalent-195675/) |
+| حدود 2026-12-27 | [Product Owner](./irantalent-195142/r00001.md) | [ 1 ](./irantalent-195142/) |
 | 2026-12-22 | [Artificial Intelligence Expert](./irantalent-193034/r00003.md) | [ 3 ](./irantalent-193034/) |
 | 2026-12-21 | [Big Data Analyst](./irantalent-191178/r00002.md) | [ 2 ](./irantalent-191178/) |
 | 2026-12-20 | [Product Owner](./irantalent-189682/r00002.md) | [ 2 ](./irantalent-189682/) |
@@ -15,9 +17,9 @@
 | 2026-12-15 | [Product Manager](./irantalent-189427/r00003.md) | [ 3 ](./irantalent-189427/) |
 | 2026-12-15 | [Product Manager](./irantalent-189393/r00002.md) | [ 2 ](./irantalent-189393/) |
 | 2026-12-14 | [Data Engineer](./irantalent-189350/r00002.md) | [ 2 ](./irantalent-189350/) |
-| 2026-12-13 | [Data Analyst](./irantalent-189110/r00002.md) | [ 2 ](./irantalent-189110/) |
+| 2026-12-13 | [Data Analyst](./irantalent-189110/r00003.md) | [ 3 ](./irantalent-189110/) |
 | 2026-12-06 | [Technical Product Manager](./irantalent-188669/r00003.md) | [ 3 ](./irantalent-188669/) |
-| 2026-12-05 | [Senior DevOps Engineer](./irantalent-188560/r00002.md) | [ 2 ](./irantalent-188560/) |
+| 2026-12-05 | [Senior DevOps Engineer](./irantalent-188560/r00003.md) | [ 3 ](./irantalent-188560/) |
 | 2026-12-02 | [Product Owner](./irantalent-188416/r00003.md) | [ 3 ](./irantalent-188416/) |
 | 2026-11-29 | [Senior .NET Back-End Developer](./irantalent-188147/r00002.md) | [ 2 ](./irantalent-188147/) |
 | 2026-11-29 | [Senior Nest.Js Backend Developer](./irantalent-188145/r00004.md) | [ 4 ](./irantalent-188145/) |
