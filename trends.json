@@ -5362,5 +5362,131 @@
    "product": 62,
    "qa": 40
   }
+ },
+ {
+  "now": "2026-12-29T09:31:28.013Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 3,
+    "count": 5,
+    "attempted": 12,
+    "lastHttp": 200,
+    "rawCards": 12,
+    "rejected": 7,
+    "planned": 31,
+    "outcomes": {
+     "ok": 3,
+     "notFound": 2,
+     "timeout": 6,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/product-manager",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/backend-developer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/devops",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.0967741935483871
+   },
+   "jobvision": {
+    "reason": "",
+    "pages": 34,
+    "count": 198,
+    "attempted": 34,
+    "lastHttp": 200,
+    "rawCards": 1015,
+    "rejected": 208,
+    "planned": 34,
+    "outcomes": {
+     "ok": 34,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 1
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   }
+  },
+  "active": 574,
+  "observed": 203,
+  "newJobs": 2,
+  "paid": 49,
+  "roles": {
+   "front": 2,
+   "back": 61,
+   "mobile": 0,
+   "lead": 9,
+   "data": 39,
+   "full": 40,
+   "ai": 20,
+   "devops": 26,
+   "product": 5,
+   "qa": 1
+  }
  }
 ]

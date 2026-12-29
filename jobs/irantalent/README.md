@@ -2,8 +2,8 @@
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
-| حدود 2026-12-29 | [Senior Product Designer](./irantalent-195675/r00001.md) | [ 1 ](./irantalent-195675/) |
-| حدود 2026-12-27 | [Product Owner](./irantalent-195142/r00001.md) | [ 1 ](./irantalent-195142/) |
+| 2026-12-28 | [Senior Product Designer](./irantalent-195675/r00002.md) | [ 2 ](./irantalent-195675/) |
+| 2026-12-26 | [Product Owner](./irantalent-195142/r00002.md) | [ 2 ](./irantalent-195142/) |
 | 2026-12-22 | [Artificial Intelligence Expert](./irantalent-193034/r00003.md) | [ 3 ](./irantalent-193034/) |
 | 2026-12-21 | [Big Data Analyst](./irantalent-191178/r00002.md) | [ 2 ](./irantalent-191178/) |
 | 2026-12-20 | [Product Owner](./irantalent-189682/r00002.md) | [ 2 ](./irantalent-189682/) |

@@ -1,7 +1,9 @@
-# jobvision · 601
+# jobvision · 603
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
+| 2026-12-29 | [Data Engineer](./jobvision-1680450/r00001.md) | [ 1 ](./jobvision-1680450/) |
+| 2026-12-29 | [برنامه نویس Full-Stack](./jobvision-1679718/r00001.md) | [ 1 ](./jobvision-1679718/) |
 | 2026-12-28 | [برنامه‌نویس فرانت‌اند ارشد (React.js)](./jobvision-1679537/r00001.md) | [ 1 ](./jobvision-1679537/) |
 | 2026-12-28 | [مهندس هوش مصنوعی پردازش گفتار AI Engineer (Speech)](./jobvision-1679392/r00001.md) | [ 1 ](./jobvision-1679392/) |
 | 2026-12-28 | [Frontend Developer Engineer](./jobvision-1679281/r00001.md) | [ 1 ](./jobvision-1679281/) |
@@ -86,7 +88,7 @@
 | 2026-12-25 | [Senior DevOps Engineer](./jobvision-1634975/r00004.md) | [ 4 ](./jobvision-1634975/) |
 | 2026-12-25 | [مهندس داده (Data Engineer)](./jobvision-1643958/r00004.md) | [ 4 ](./jobvision-1643958/) |
 | 2026-12-25 | [توسعه‌دهنده بک‌اند (Python)](./jobvision-1643672/r00003.md) | [ 3 ](./jobvision-1643672/) |
-| 2026-12-25 | [کارشناس ارشد DevOps](./jobvision-1661188/r00004.md) | [ 4 ](./jobvision-1661188/) |
+| 2026-12-25 | [کارشناس ارشد DevOps](./jobvision-1661188/r00005.md) | [ 5 ](./jobvision-1661188/) |
 | 2026-12-25 | [کارشناس مهندسی داده و هوش مصنوعی (Data & AI Engineer)](./jobvision-1660811/r00003.md) | [ 3 ](./jobvision-1660811/) |
 | 2026-12-25 | [مدیر محصول - آقا](./jobvision-1643512/r00004.md) | [ 4 ](./jobvision-1643512/) |
 | 2026-12-25 | [برنامه نویس Back-End (Node.js)](./jobvision-1672748/r00002.md) | [ 2 ](./jobvision-1672748/) |
