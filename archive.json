@@ -1,5 +1,5 @@
 {
- "now": "2026-12-29T09:31:28.013Z",
+ "now": "2026-12-29T17:58:59.646Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -23,17 +23,17 @@
   },
   "irantalent": {
    "reason": "partial",
-   "pages": 3,
-   "count": 5,
-   "attempted": 12,
-   "lastHttp": 200,
-   "rawCards": 12,
-   "rejected": 7,
+   "pages": 1,
+   "count": 2,
+   "attempted": 9,
+   "lastHttp": 404,
+   "rawCards": 2,
+   "rejected": 0,
    "planned": 31,
    "outcomes": {
-    "ok": 3,
+    "ok": 1,
     "notFound": 2,
-    "timeout": 6,
+    "timeout": 5,
     "network": 1,
     "http": 0,
     "empty": 0
@@ -44,53 +44,62 @@
      "reason": "404"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/android",
+     "url": "https://www.irantalent.com/en/jobs/full-stack",
      "reason": "404"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/product-manager",
+     "url": "https://www.irantalent.com/en/jobs/machine-learning",
      "reason": "timeout"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/full-stack",
+     "url": "https://www.irantalent.com/en/jobs/android",
      "reason": "timeout"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/backend-developer",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/devops",
+     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
      "reason": "network"
     }
    ],
-   "coverage": 0.0967741935483871
+   "coverage": 0.03225806451612903
   },
   "jobvision": {
-   "reason": "",
-   "pages": 34,
-   "count": 198,
-   "attempted": 34,
+   "reason": "partial",
+   "pages": 2,
+   "count": 13,
+   "attempted": 8,
    "lastHttp": 200,
-   "rawCards": 1015,
-   "rejected": 208,
+   "rawCards": 60,
+   "rejected": 34,
    "planned": 34,
    "outcomes": {
-    "ok": 34,
+    "ok": 2,
     "notFound": 0,
-    "timeout": 0,
+    "timeout": 6,
     "network": 0,
     "http": 0,
     "empty": 0
    },
-   "failures": [],
-   "coverage": 1
+   "failures": [
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Machine%20Learning",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Android",
+     "reason": "timeout"
+    }
+   ],
+   "coverage": 0.058823529411764705
   },
   "linkedin": {
    "reason": "429",
    "pages": 0,
    "count": 0,
-   "attempted": 1,
+   "attempted": 3,
    "lastHttp": 429,
    "rawCards": 0,
    "rejected": 0,
@@ -101,9 +110,18 @@
     "timeout": 0,
     "network": 0,
     "http": 0,
-    "empty": 0
+    "empty": 2
    },
-   "failures": [],
+   "failures": [
+    {
+     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+     "reason": "empty"
+    },
+    {
+     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+     "reason": "empty"
+    }
+   ],
    "coverage": 0
   }
  },
@@ -10093,7 +10111,7 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "50 روز پیش"
   },
@@ -11701,7 +11719,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -11750,9 +11768,9 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
-   "age": "Less than 2 weeks"
+   "age": "A few weeks ago"
   },
   {
    "salary": {
@@ -12131,7 +12149,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "3 روز پیش"
   },
@@ -12179,7 +12197,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "37 روز پیش"
   },
@@ -12235,7 +12253,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "8 روز پیش"
   },
@@ -12296,7 +12314,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "30 روز پیش"
   },
@@ -12350,7 +12368,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "16 روز پیش"
   },
@@ -12467,7 +12485,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "25 روز پیش"
   },
@@ -12521,7 +12539,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "44 روز پیش"
   },
@@ -12581,7 +12599,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "24 روز پیش"
   },
@@ -12638,7 +12656,7 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "16 روز پیش"
   },
@@ -12700,7 +12718,7 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "31 روز پیش"
   },
@@ -12750,7 +12768,7 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "30 روز پیش"
   },
@@ -30476,7 +30494,7 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2026-12-29T17:58:59.646Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
    "age": "2 روز پیش"
   },

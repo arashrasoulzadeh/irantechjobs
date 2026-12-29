@@ -5488,5 +5488,149 @@
    "product": 5,
    "qa": 1
   }
+ },
+ {
+  "now": "2026-12-29T17:58:59.646Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 1,
+    "count": 2,
+    "attempted": 9,
+    "lastHttp": 404,
+    "rawCards": 2,
+    "rejected": 0,
+    "planned": 31,
+    "outcomes": {
+     "ok": 1,
+     "notFound": 2,
+     "timeout": 5,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/machine-learning",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/frontend-developer",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.03225806451612903
+   },
+   "jobvision": {
+    "reason": "partial",
+    "pages": 2,
+    "count": 13,
+    "attempted": 8,
+    "lastHttp": 200,
+    "rawCards": 60,
+    "rejected": 34,
+    "planned": 34,
+    "outcomes": {
+     "ok": 2,
+     "notFound": 0,
+     "timeout": 6,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Machine%20Learning",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Android",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0.058823529411764705
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 3,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 2
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 572,
+  "observed": 15,
+  "newJobs": 0,
+  "paid": 5,
+  "roles": {
+   "front": 1,
+   "back": 3,
+   "mobile": 0,
+   "lead": 8,
+   "data": 2,
+   "full": 0,
+   "ai": 0,
+   "devops": 0,
+   "product": 0,
+   "qa": 1
+  }
  }
 ]
