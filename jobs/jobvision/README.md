@@ -2,22 +2,22 @@
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
+| 2026-12-29 | [کارشناس Site Reliability Engineer (SRE)](./jobvision-1574342/r00002.md) | [ 2 ](./jobvision-1574342/) |
 | 2026-12-29 | [Full-Stack Developer](./jobvision-1681238/r00001.md) | [ 1 ](./jobvision-1681238/) |
 | 2026-12-29 | [کارشناس ارشد BI (هوش تجاری)](./jobvision-1680733/r00001.md) | [ 1 ](./jobvision-1680733/) |
 | 2026-12-29 | [Data Engineer](./jobvision-1680450/r00001.md) | [ 1 ](./jobvision-1680450/) |
+| 2026-12-29 | [برنامه نویس فرانت اند (Front-end Developer)](./jobvision-1679831/r00002.md) | [ 2 ](./jobvision-1679831/) |
+| 2026-12-29 | [کارشناس تحلیل داده](./jobvision-1679822/r00002.md) | [ 2 ](./jobvision-1679822/) |
 | 2026-12-29 | [برنامه نویس Full-Stack](./jobvision-1679718/r00001.md) | [ 1 ](./jobvision-1679718/) |
 | حدود 2026-12-29 | [Senior Data Scientist](./jobvision-1681310/r00001.md) | [ 1 ](./jobvision-1681310/) |
 | حدود 2026-12-29 | [Senior AI Engineer](./jobvision-1681364/r00001.md) | [ 1 ](./jobvision-1681364/) |
 | حدود 2026-12-29 | [Embedded Android Engineer](./jobvision-1681204/r00001.md) | [ 1 ](./jobvision-1681204/) |
-| حدود 2026-12-29 | [برنامه نویس فرانت اند (Front-end Developer)](./jobvision-1679831/r00001.md) | [ 1 ](./jobvision-1679831/) |
 | حدود 2026-12-29 | [کارشناس دواپس (DevOps Engineer)](./jobvision-1681279/r00001.md) | [ 1 ](./jobvision-1681279/) |
 | حدود 2026-12-29 | [DevOps Engineer](./jobvision-1680742/r00001.md) | [ 1 ](./jobvision-1680742/) |
 | حدود 2026-12-29 | [Senior AI Engineer](./jobvision-1680289/r00001.md) | [ 1 ](./jobvision-1680289/) |
 | حدود 2026-12-29 | [تحلیلگر داده و کسب‌وکار](./jobvision-1680487/r00001.md) | [ 1 ](./jobvision-1680487/) |
-| حدود 2026-12-29 | [کارشناس تحلیل داده](./jobvision-1679822/r00001.md) | [ 1 ](./jobvision-1679822/) |
 | حدود 2026-12-29 | [کارشناس علم داده (Data Scientist)](./jobvision-1680770/r00001.md) | [ 1 ](./jobvision-1680770/) |
 | حدود 2026-12-29 | [کارشناس تست نرم افزار](./jobvision-1680206/r00001.md) | [ 1 ](./jobvision-1680206/) |
-| حدود 2026-12-29 | [کارشناس Site Reliability Engineer (SRE)](./jobvision-1574342/r00001.md) | [ 1 ](./jobvision-1574342/) |
 | حدود 2026-12-29 | [DevOps Engineer](./jobvision-1679992/r00001.md) | [ 1 ](./jobvision-1679992/) |
 | 2026-12-28 | [برنامه‌نویس فرانت‌اند ارشد (React.js)](./jobvision-1679537/r00001.md) | [ 1 ](./jobvision-1679537/) |
 | 2026-12-28 | [مهندس هوش مصنوعی پردازش گفتار AI Engineer (Speech)](./jobvision-1679392/r00001.md) | [ 1 ](./jobvision-1679392/) |

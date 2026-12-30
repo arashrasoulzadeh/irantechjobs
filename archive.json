@@ -1,5 +1,5 @@
 {
- "now": "2026-12-29T23:35:19.802Z",
+ "now": "2026-12-30T06:20:40.080Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -22,17 +22,17 @@
    "coverage": 0
   },
   "irantalent": {
-   "reason": "partial",
-   "pages": 9,
-   "count": 46,
-   "attempted": 27,
+   "reason": "404",
+   "pages": 0,
+   "count": 0,
+   "attempted": 7,
    "lastHttp": 404,
-   "rawCards": 79,
-   "rejected": 26,
+   "rawCards": 0,
+   "rejected": 0,
    "planned": 31,
    "outcomes": {
-    "ok": 9,
-    "notFound": 12,
+    "ok": 0,
+    "notFound": 1,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -44,89 +44,58 @@
      "reason": "404"
     },
     {
+     "url": "https://www.irantalent.com/en/jobs/data-engineer",
+     "reason": "timeout"
+    },
+    {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/android",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/ai-engineer",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/ios",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/technical-lead",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/flutter",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/react-native",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/mobile-developer",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/react",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/python",
      "reason": "timeout"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/java",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/c#",
+     "url": "https://www.irantalent.com/en/jobs/machine-learning",
      "reason": "network"
     }
    ],
-   "coverage": 0.2903225806451613
+   "coverage": 0
   },
   "jobvision": {
-   "reason": "",
-   "pages": 34,
-   "count": 483,
-   "attempted": 34,
-   "lastHttp": 200,
-   "rawCards": 1004,
-   "rejected": 348,
+   "reason": "timeout",
+   "pages": 0,
+   "count": 0,
+   "attempted": 6,
+   "lastHttp": null,
+   "rawCards": 0,
+   "rejected": 0,
    "planned": 34,
    "outcomes": {
-    "ok": 34,
+    "ok": 0,
     "notFound": 0,
-    "timeout": 0,
-    "network": 0,
+    "timeout": 4,
+    "network": 2,
     "http": 0,
     "empty": 0
    },
-   "failures": [],
-   "coverage": 1
+   "failures": [
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Tech%20Lead",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Data%20Engineer",
+     "reason": "network"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+     "reason": "network"
+    }
+   ],
+   "coverage": 0
   },
   "linkedin": {
    "reason": "429",
    "pages": 0,
    "count": 0,
-   "attempted": 8,
+   "attempted": 1,
    "lastHttp": 429,
    "rawCards": 0,
    "rejected": 0,
@@ -137,38 +106,9 @@
     "timeout": 0,
     "network": 0,
     "http": 0,
-    "empty": 7
+    "empty": 0
    },
-   "failures": [
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
-     "reason": "empty"
-    },
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Data%20Engineer",
-     "reason": "empty"
-    },
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Full%20Stack",
-     "reason": "empty"
-    },
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Machine%20Learning",
-     "reason": "empty"
-    },
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Android",
-     "reason": "empty"
-    },
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=frontend",
-     "reason": "empty"
-    },
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=backend",
-     "reason": "empty"
-    }
-   ],
+   "failures": [],
    "coverage": 0
   }
  },
@@ -33221,16 +33161,37 @@
    "type": "data",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "irantalent-195972",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T07:59:21.000000Z",
+   "skills": [
+    "SQL",
+    "Power BI",
+    "Python",
+    "Airflow"
+   ],
+   "primary": [
+    "SQL",
+    "Power BI"
+   ],
+   "postedField": "datePosted",
+   "summary": "We are seeking a skilled and detail-oriented Data Analyst to join our Data Analytics Department at Digiexpress. In this role, you will be responsible for analyzing operational data, developing insightful reports and dashboards, monitoring key performance indicators, and supporting data-driven decision-making across our operational functions, with a particular focus on Fulfillment Center (FC) and logistics operations. You will play a key role in transforming complex",
+   "employment": "Full Time",
+   "descriptionHash": "be8dc6e5fb91c4a38918bba55ee47961a41f6d86d8141aeae874bef000ed21e4",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2026-12-30T06:20:40.080Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "employment",
+    "descriptionHash",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T06:20:40.080Z",
    "age": "Today"
   },
   {
@@ -33422,16 +33383,39 @@
    "type": "front",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1679831",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T09:06:04Z",
+   "skills": [
+    "Angular",
+    "TypeScript"
+   ],
+   "primary": [
+    "Angular",
+    "TypeScript"
+   ],
+   "postedField": "datePosted",
+   "summary": "ما در داتین به‌دنبال همکاری با مهارت کار تیمی و مسئولیت‌پذیر هستیم تا در نقش برنامه نویس فرانت اند ما را همراهی کند. این موقعیت شغلی در داتین با پذیرفتن مسئولیت‌های زیر به پیش‌برد اهداف تیم کمک می‌کند:توسعه، نگه‌داری و بهینه‌سازی اپلیکیشن‌های وب مبتنی بر Angularپیاده‌سازی UI بر اساس Requirements محصول و Designتوسعه کامپوننت‌های Reusable و Scalableیکپارچه‌سازی Frontend با APIهای Backendشناسایی و رفع Issueها، بهبود",
+   "expires": "2027-02-27T09:06:04Z",
+   "employment": "full-time",
+   "descriptionHash": "478fb72b11acb0050528b71cf6e85e2b0115ee32fa56eb9d44e6b36880e79d3f",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2026-12-30T06:20:40.080Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T06:20:40.080Z",
    "age": "دیروز"
   },
   {
@@ -33557,16 +33541,35 @@
    "type": "data",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1679822",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
+   "posted": "2026-12-29T08:58:47Z",
    "skills": [],
    "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "postedField": "datePosted",
+   "summary": "توانایی شناسایی و قدرت حل مسئلهقابلیت تجزیه‌وتحلیل داده‌ها و استنتاج نتایج معنادارقدرت پیگیری بالاتوانایی برقراری ارتباط موثر با واحدهای سازمانپالایش و دسته‌بندی داده‌های مربوط به موجودی، فروش و انبارگردانیگزارش‌دهی منظم به مدیر مربوطه با نرم‌افزار Office* تجربه کار با نرم‌افزار SAP مزیت محسوب می‌شود.",
+   "expires": "2027-02-27T08:58:47Z",
+   "employment": "full-time",
+   "descriptionHash": "2e725ad52e599656f1fadabbb2c296a11ea858e9977285aee7e689a473524a07",
+   "industry": "کالاهای مصرفی و تند گردش",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش",
+    "ناهار"
+   ],
+   "revision": 2,
+   "revised": "2026-12-30T06:20:40.080Z",
    "changes": [
-    "initial"
+    "posted",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T06:20:40.080Z",
    "age": "دیروز"
   },
   {
@@ -33636,16 +33639,45 @@
    "type": "devops",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1574342",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T18:04:19Z",
+   "skills": [
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "Ansible",
+    "Python",
+    "Elasticsearch"
+   ],
+   "primary": [
+    "Linux",
+    "Docker"
+   ],
+   "postedField": "datePosted",
+   "summary": "گرین پلاس، ارائه‌دهنده راهکارهای زیرساخت ابری و CDN، برای توسعه و بهبود زیرساخت‌های خود به دنبال یک کارشناس SRE/DevOps با تجربه عملی در مدیریت زیرساخت‌های Linux، اتوماسیون و بهینه‌سازی عملکرد سرویس‌ها است.در این موقعیت، نقش موثری در افزایش پایداری، دسترس‌پذیری و عملکرد زیرساخت CDN و سرویس‌های حیاتی گرین پلاس خواهید داشت.مسئولیت‌های کلیدی:مدیریت، نگهداری و بهینه‌سازی زیرساخت‌های مبتنی بر Linuxپیکربندی و بهینه‌سازی Nginx، مدیریت ترافیک و",
+   "expires": "2027-02-27T18:04:19Z",
+   "employment": "full-time",
+   "descriptionHash": "7caf3ba999999d90bc48ad00b30eb0c5cbbeea543e2fc48e0cbea2fc5eb009e1",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی"
+   ],
+   "revision": 2,
+   "revised": "2026-12-30T06:20:40.080Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T06:20:40.080Z",
    "age": "دیروز"
   },
   {

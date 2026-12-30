@@ -2,7 +2,7 @@
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
-| حدود 2026-12-30 | [Senior Data Analyst](./irantalent-195972/r00001.md) | [ 1 ](./irantalent-195972/) |
+| 2026-12-29 | [Senior Data Analyst](./irantalent-195972/r00002.md) | [ 2 ](./irantalent-195972/) |
 | 2026-12-28 | [Senior Product Designer](./irantalent-195675/r00002.md) | [ 2 ](./irantalent-195675/) |
 | 2026-12-26 | [Product Owner](./irantalent-195142/r00002.md) | [ 2 ](./irantalent-195142/) |
 | 2026-12-22 | [Artificial Intelligence Expert](./irantalent-193034/r00003.md) | [ 3 ](./irantalent-193034/) |
