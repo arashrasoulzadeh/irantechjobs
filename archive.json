@@ -1,5 +1,5 @@
 {
- "now": "2026-12-30T15:06:29.303Z",
+ "now": "2026-12-30T21:21:30.271Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -22,17 +22,17 @@
    "coverage": 0
   },
   "irantalent": {
-   "reason": "partial",
-   "pages": 1,
-   "count": 2,
-   "attempted": 9,
-   "lastHttp": 404,
-   "rawCards": 2,
+   "reason": "timeout",
+   "pages": 0,
+   "count": 0,
+   "attempted": 6,
+   "lastHttp": null,
+   "rawCards": 0,
    "rejected": 0,
    "planned": 31,
    "outcomes": {
-    "ok": 1,
-    "notFound": 2,
+    "ok": 0,
+    "notFound": 0,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -41,26 +41,18 @@
    "failures": [
     {
      "url": "https://www.irantalent.com/en/jobs/tech-lead",
-     "reason": "404"
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/data-engineer",
+     "reason": "timeout"
     },
     {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/machine-learning",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/android",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
      "reason": "network"
     }
    ],
-   "coverage": 0.03225806451612903
+   "coverage": 0
   },
   "jobvision": {
    "reason": "timeout",
@@ -33459,16 +33451,47 @@
    "type": "devops",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1680742",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T14:00:07Z",
+   "skills": [
+    "Linux",
+    "Kubernetes",
+    "Terraform",
+    "Ansible",
+    "Docker",
+    "Kafka",
+    "Elasticsearch"
+   ],
+   "primary": [
+    "Linux",
+    "Kubernetes"
+   ],
+   "postedField": "datePosted",
+   "summary": "We are looking for an experienced Senior DevOps Engineer to design, implement, and maintain scalable, highly available infrastructure and cloud-native platforms supporting large-scale distributed systems and mission-critical workloads. The role requires strong expertise in Linux, Kubernetes, GitOps, Infrastructure as Code, and distributed storage, with a focus on infrastructure reliability, automation, security, and performance optimization.Key Responsibilities:Design, implement, and maintain scalable, highly available infrastructure architectures.Manage and optimize",
+   "expires": "2027-02-27T14:00:07Z",
+   "employment": "full-time",
+   "descriptionHash": "4f2c0945b5fb03f8e92e19105450cc18cc5c3b39f52a6bca1eb61e52bd1c438f",
+   "industry": "تلکام",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "سرویس رفت و برگشت"
+   ],
+   "revision": 2,
+   "revised": "2026-12-30T21:21:30.271Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T21:21:30.271Z",
    "age": "دیروز"
   },
   {
@@ -33550,16 +33573,44 @@
    "type": "data",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1680487",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T12:32:06",
+   "skills": [
+    "SQL",
+    "Power BI",
+    "Tableau"
+   ],
+   "primary": [
+    "SQL",
+    "Power BI"
+   ],
+   "postedField": "datePosted",
+   "summary": "ما در میرانا به شرکت‌های مختلف در حوزه استخدام کمک می‌کنیم. در حال حاضر یکی از مشتریان ما که در حوزه فناوری فعالیت می‌کند، به دنبال جذب تحلیلگر داده و کسب‌وکار با توانمندی تحلیل داده‌های حجیم، تهیه گزارش‌های تحلیلی و استخراج بینش‌های کسب‌وکاری است.شرح وظایفجمع‌آوری، پاک‌سازی، پردازش و یکپارچه‌سازی دیتاست‌های حجیم و پیچیدهطراحی، تهیه و توسعه گزارش‌های تحلیلی و مدیریتی در سطوح مختلف سازمانطراحی و",
+   "expires": "2027-02-27T12:32:06",
+   "employment": "full-time",
+   "descriptionHash": "3a12a5edbbe6ec4807504b5eca11702cfdcd31a6618aad0f817fdb2f4f0b58ac",
+   "industry": "خدمات سازمانی / مشاوره مدیریت",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش",
+    "ناهار"
+   ],
+   "revision": 2,
+   "revised": "2026-12-30T21:21:30.271Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T21:21:30.271Z",
    "age": "دیروز"
   },
   {
@@ -33648,16 +33699,43 @@
    "type": "qa",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1680206",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T12:02:55",
+   "skills": [
+    "SQL",
+    "Jira"
+   ],
+   "primary": [
+    "SQL"
+   ],
+   "postedField": "datePosted",
+   "summary": "شرح موقعیت شغلیمسئولیت‌ها:طراحی تست‌ها و آزمون نرم‌افزار جهت شناسایی مشکلات و ایرادات، ردیابی و ریشه‌یابی آن‌ها و ارائه راه‌حل مناسبتهیه و ثبت مستندات و نگهداری و به‌روزرسانی آن‌هاشناسایی ضعف‌ها و درزهای یک سیستم و ارائه راه‌حل به منظور برطرف کردن آن‌هاتهیه گزارش‌های منظم از نتایج تست‌هاکنترل تست‌های انجام‌شده و اطمینان از پاسخ‌گویی نرم‌افزار به نیازمندی‌هابه اشتراک‌گذاری دانش با سایر اعضای تیمشرایط و تخصص‌های موردنیاز• تجربه",
+   "expires": "2027-02-27T12:02:55",
+   "employment": "full-time",
+   "descriptionHash": "b87d7e65211396c7a290a08f0e4bb4bb52ebd07dbf0e1511e65b844b2da50bea",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش"
+   ],
+   "unrelated": false,
+   "revision": 2,
+   "revised": "2026-12-30T21:21:30.271Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "unrelated",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T21:21:30.271Z",
    "age": "دیروز"
   },
   {
