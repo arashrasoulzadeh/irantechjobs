@@ -1,5 +1,5 @@
 {
- "now": "2026-12-30T06:20:40.080Z",
+ "now": "2026-12-30T15:06:29.303Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -22,17 +22,17 @@
    "coverage": 0
   },
   "irantalent": {
-   "reason": "404",
-   "pages": 0,
-   "count": 0,
-   "attempted": 7,
+   "reason": "partial",
+   "pages": 1,
+   "count": 2,
+   "attempted": 9,
    "lastHttp": 404,
-   "rawCards": 0,
+   "rawCards": 2,
    "rejected": 0,
    "planned": 31,
    "outcomes": {
-    "ok": 0,
-    "notFound": 1,
+    "ok": 1,
+    "notFound": 2,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -44,19 +44,23 @@
      "reason": "404"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/data-engineer",
-     "reason": "timeout"
-    },
-    {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "timeout"
+     "reason": "404"
     },
     {
      "url": "https://www.irantalent.com/en/jobs/machine-learning",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/android",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
      "reason": "network"
     }
    ],
-   "coverage": 0
+   "coverage": 0.03225806451612903
   },
   "jobvision": {
    "reason": "timeout",
@@ -11706,7 +11710,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2026-12-30T15:06:29.303Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -11755,7 +11759,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2026-12-30T15:06:29.303Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -33482,16 +33486,47 @@
    "type": "ai",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1680289",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T11:36:46Z",
+   "skills": [
+    "LLM",
+    "Python",
+    "LangChain",
+    "NLP",
+    "Kubernetes",
+    "Docker",
+    "GitLab",
+    "MongoDB"
+   ],
+   "primary": [
+    "LLM",
+    "Python"
+   ],
+   "postedField": "datePosted",
+   "summary": "We are looking for a senior AI engineer to take it from idea to production and own its quality.What you needAI2–4 years building software with LLMs or ML, including at least one LLM system you built and ran for real users, not just a prototypeLLM APIs, prompt design, context management, RAG and tool callingAgent design and multi-step workflowsEvaluating LLM output and using the results to",
+   "expires": "2027-02-27T11:36:46Z",
+   "employment": "full-time",
+   "descriptionHash": "246f3a203270759bace10718d262f129f17fb53cc06d13102cacab0bc2bef0b4",
+   "industry": "سرمایه گذاری و مالی",
+   "benefits": [
+    "بیمه درمان تکمیلی"
+   ],
+   "revision": 2,
+   "revised": "2026-12-30T15:06:29.303Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-30T15:06:29.303Z",
    "age": "دیروز"
   },
   {
