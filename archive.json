@@ -1,5 +1,5 @@
 {
- "now": "2026-12-30T21:21:30.271Z",
+ "now": "2026-12-31T02:40:27.184Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -22,17 +22,17 @@
    "coverage": 0
   },
   "irantalent": {
-   "reason": "timeout",
-   "pages": 0,
-   "count": 0,
-   "attempted": 6,
-   "lastHttp": null,
-   "rawCards": 0,
+   "reason": "partial",
+   "pages": 1,
+   "count": 2,
+   "attempted": 9,
+   "lastHttp": 404,
+   "rawCards": 2,
    "rejected": 0,
    "planned": 31,
    "outcomes": {
-    "ok": 0,
-    "notFound": 0,
+    "ok": 1,
+    "notFound": 2,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -41,18 +41,26 @@
    "failures": [
     {
      "url": "https://www.irantalent.com/en/jobs/tech-lead",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/data-engineer",
-     "reason": "timeout"
+     "reason": "404"
     },
     {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/machine-learning",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/android",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
      "reason": "network"
     }
    ],
-   "coverage": 0
+   "coverage": 0.03225806451612903
   },
   "jobvision": {
    "reason": "timeout",
@@ -11702,7 +11710,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-30T15:06:29.303Z",
+   "seen": "2026-12-31T02:40:27.184Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -11751,7 +11759,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-30T15:06:29.303Z",
+   "seen": "2026-12-31T02:40:27.184Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -33336,10 +33344,15 @@
   },
   {
    "skills": [
-    "Android"
+    "Android",
+    "Kotlin",
+    "C++",
+    "Java",
+    "Rust"
    ],
    "primary": [
-    "Android"
+    "Android",
+    "Kotlin"
    ],
    "district": "طرشت",
    "tags": [
@@ -33354,14 +33367,31 @@
    "type": "mobile",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1681204",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T16:20:42Z",
+   "postedField": "datePosted",
+   "summary": "Netbox’s Embedded Android Software team develops the OS for Netbox streaming devices, which include OTT Android boxes and LED projectors. Our work spans the entire OS stack, from Android applications and services (Java, Kotlin, and Native C++) to the kernel, BSP, and drivers (C++, Rust), and further down to hardware-related modules like chipset firmware and U-Boot (C++). The hardware includes a mainboard with SoC (CPU+GPU",
+   "expires": "2027-02-27T16:20:42Z",
+   "employment": "full-time",
+   "descriptionHash": "c57b9fe7a83a62bf6e293b3a8d9eadd36652e36b85ed3e1273a6beb96bab3aae",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2026-12-31T02:40:27.184Z",
    "changes": [
-    "initial"
+    "skills",
+    "primary",
+    "posted",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-31T02:40:27.184Z",
    "age": "دیروز"
   },
   {
@@ -33428,16 +33458,48 @@
    "type": "devops",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1681279",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T16:46:59",
+   "skills": [
+    "Kubernetes",
+    "Docker",
+    "GitLab",
+    "Terraform",
+    "Ansible",
+    "Linux",
+    "Golang",
+    "Python"
+   ],
+   "primary": [
+    "Kubernetes",
+    "Docker"
+   ],
+   "postedField": "datePosted",
+   "summary": "ما در شرکت نواتل به دنبال یک کارشناس دواپس (DevOps Engineer) با استعداد هستیم تا به تیم ما بپیوندد. شما در این نقش به طراحی، پیاده‌سازی و نگهداری زیرساخت‌هایی کمک خواهید کرد که از فرآیندهای توسعه و استقرار نرم‌افزار ما پشتیبانی می‌کنند. تخصص شما در اتوماسیون، کانتینرسازی و پایپ‌لاین‌های CI/CD، سیستم‌هایی قابل‌اطمینان و مقیاس‌پذیر را تضمین خواهد کرد. همچنین همکاری نزدیکی با تیم‌های توسعه خواهید",
+   "expires": "2027-02-27T16:46:59",
+   "employment": "full-time",
+   "descriptionHash": "4ad970d02dcbd2255d53d3beb861f377960a75057ab0b4d799d625e5875557c2",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش"
+   ],
+   "revision": 2,
+   "revised": "2026-12-31T02:40:27.184Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-31T02:40:27.184Z",
    "age": "دیروز"
   },
   {
@@ -33672,16 +33734,40 @@
    "type": "data",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1680770",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T14:12:08Z",
+   "skills": [
+    "SQL",
+    "Python",
+    "Power BI"
+   ],
+   "primary": [
+    "SQL",
+    "Python"
+   ],
+   "postedField": "datePosted",
+   "summary": "در فناپ زیرساخت همراه با هم در مسیر هوشمندسازی صنایع گام برمی‌داریم و با نوآوری، کار تیمی، تعامل اثربخش، مسئولیت‌پذیری، چابکی و مشتری‌مداری، مهیای تحول دیجیتال و ورود به عصر هوشمندسازی صنعت می‌شویم.برای نقش‌آفرینی در این سفر، به عنوان کارشناس علم داده (Data Scientist) هم‌مسیر ما باشید.شرح وظایف و مسئولیت‌ها:تعامل با واحدهای کسب‌وکار برای شناسایی و صورت‌بندی مسائل تحلیلی و تعیین اهداف، محدودیت‌ها و معیارهای",
+   "expires": "2027-02-27T14:12:08Z",
+   "employment": "full-time",
+   "descriptionHash": "74cb2fd4e12f4a4056dac34394b9f42ff12e553894241721abed8edf4d91f0fa",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2026-12-31T02:40:27.184Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-29T23:35:19.802Z",
+   "detailsAt": "2026-12-31T02:40:27.184Z",
    "age": "دیروز"
   },
   {
