@@ -34,6 +34,7 @@
 | 2026-12-28 | [مهندس هوش مصنوعی پردازش گفتار AI Engineer (Speech)](./jobvision-1679392/r00001.md) | [ 1 ](./jobvision-1679392/) |
 | 2026-12-28 | [Frontend Developer Engineer](./jobvision-1679281/r00001.md) | [ 1 ](./jobvision-1679281/) |
 | 2026-12-28 | [برنامه‌نویس Full-Stack (Node.js / Next.js)](./jobvision-1679043/r00001.md) | [ 1 ](./jobvision-1679043/) |
+| 2026-12-28 | [کارشناس برنامه‌نویسی فرانت‌اند - آقا](./jobvision-1673225/r00002.md) | [ 2 ](./jobvision-1673225/) |
 | 2026-12-28 | [توسعه‌دهنده ارشد بک‌اند (Node.js / NestJS)](./jobvision-1678525/r00001.md) | [ 1 ](./jobvision-1678525/) |
 | 2026-12-28 | [تیم لید فرانت‌اند](./jobvision-1678598/r00001.md) | [ 1 ](./jobvision-1678598/) |
 | 2026-12-28 | [Technical Lead](./jobvision-1678744/r00001.md) | [ 1 ](./jobvision-1678744/) |
@@ -48,7 +49,6 @@
 | 2026-12-28 | [AI Engineer — Agentic AI & LLM Systems](./jobvision-1677754/r00001.md) | [ 1 ](./jobvision-1677754/) |
 | 2026-12-28 | [کارشناس نرم‌افزار (Embedded Linux/Android) - آقا](./jobvision-1677713/r00002.md) | [ 2 ](./jobvision-1677713/) |
 | 2026-12-28 | [Senior Full Stack Engineer (AI)](./jobvision-1648687/r00002.md) | [ 2 ](./jobvision-1648687/) |
-| حدود 2026-12-28 | [کارشناس برنامه‌نویسی فرانت‌اند - آقا](./jobvision-1673225/r00001.md) | [ 1 ](./jobvision-1673225/) |
 | حدود 2026-12-28 | [Senior Backend Developer (Django)](./jobvision-1677529/r00001.md) | [ 1 ](./jobvision-1677529/) |
 | 2026-12-27 | [برنامه نویس اندروید](./jobvision-1677400/r00001.md) | [ 1 ](./jobvision-1677400/) |
 | 2026-12-27 | [Software Engineer (Back-End)](./jobvision-1592486/r00004.md) | [ 4 ](./jobvision-1592486/) |

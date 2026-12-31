@@ -1,5 +1,5 @@
 {
- "now": "2026-12-31T10:50:35.301Z",
+ "now": "2026-12-31T18:44:01.919Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -23,16 +23,16 @@
   },
   "irantalent": {
    "reason": "partial",
-   "pages": 9,
-   "count": 44,
-   "attempted": 31,
-   "lastHttp": 404,
-   "rawCards": 80,
-   "rejected": 29,
+   "pages": 1,
+   "count": 2,
+   "attempted": 8,
+   "lastHttp": 200,
+   "rawCards": 2,
+   "rejected": 0,
    "planned": 31,
    "outcomes": {
-    "ok": 9,
-    "notFound": 16,
+    "ok": 1,
+    "notFound": 1,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -45,98 +45,51 @@
     },
     {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "404"
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/machine-learning",
+     "reason": "timeout"
     },
     {
      "url": "https://www.irantalent.com/en/jobs/android",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/ai-engineer",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/ios",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/technical-lead",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/flutter",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/react-native",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/mobile-developer",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/react",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/python",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/java",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/c#",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/node.js",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/php",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/go",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/security-engineer",
      "reason": "network"
     }
    ],
-   "coverage": 0.2903225806451613
+   "coverage": 0.03225806451612903
   },
   "jobvision": {
-   "reason": "",
-   "pages": 34,
-   "count": 457,
-   "attempted": 34,
-   "lastHttp": 200,
-   "rawCards": 1012,
-   "rejected": 355,
+   "reason": "timeout",
+   "pages": 0,
+   "count": 0,
+   "attempted": 6,
+   "lastHttp": null,
+   "rawCards": 0,
+   "rejected": 0,
    "planned": 34,
    "outcomes": {
-    "ok": 34,
+    "ok": 0,
     "notFound": 0,
-    "timeout": 0,
-    "network": 0,
+    "timeout": 4,
+    "network": 2,
     "http": 0,
     "empty": 0
    },
-   "failures": [],
-   "coverage": 1
+   "failures": [
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Tech%20Lead",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Data%20Engineer",
+     "reason": "network"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+     "reason": "network"
+    }
+   ],
+   "coverage": 0
   },
   "linkedin": {
    "reason": "429",
@@ -11739,7 +11692,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2026-12-31T18:44:01.919Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -11788,7 +11741,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2026-12-31T18:44:01.919Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -34251,16 +34204,44 @@
    "type": "front",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1673225",
-   "posted": null,
-   "estimatedPosted": "2026-12-28",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-28T15:21:54Z",
+   "skills": [
+    "React",
+    "TypeScript",
+    "JavaScript"
+   ],
+   "primary": [
+    "React",
+    "TypeScript"
+   ],
+   "postedField": "datePosted",
+   "summary": "شرح شغل و وظایفدورت برای توسعه بخش‌های سوشیال، مارکت‌پلیس و خرید اعتباری خود به‌دنبال جذب برنامه‌نویس فرانت‌اند (React و TypeScript) است. در این موقعیت، هم روی تجربه کاربران در بخش سوشیال، از انتشار و مرور محتوا تا پیام‌رسانی، کار می‌کنید و هم در توسعه مسیر خرید و ابزارهای مدیریت فروشگاه نقش دارید.وظایف و مسئولیت‌هاتوسعه و بهبود بخش سوشیال دورت، شامل فید محتوا، ساخت و انتشار",
+   "expires": "2027-02-26T15:21:54Z",
+   "employment": "full-time",
+   "descriptionHash": "548e95da0933870ce005afa64addf1cd4da68ff48d919f76f1245047015a21b2",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش",
+    "ناهار"
+   ],
+   "revision": 2,
+   "revised": "2026-12-31T18:44:01.919Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2026-12-31T18:44:01.919Z",
    "age": "3 روز پیش"
   },
   {
