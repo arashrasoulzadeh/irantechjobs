@@ -9,7 +9,7 @@
 | 2026-12-21 | [Big Data Analyst](./irantalent-191178/r00002.md) | [ 2 ](./irantalent-191178/) |
 | 2026-12-20 | [Product Owner](./irantalent-189682/r00002.md) | [ 2 ](./irantalent-189682/) |
 | 2026-12-19 | [Product Manager](./irantalent-189647/r00002.md) | [ 2 ](./irantalent-189647/) |
-| 2026-12-19 | [Product Manager](./irantalent-189637/r00002.md) | [ 2 ](./irantalent-189637/) |
+| 2026-12-19 | [Product Manager](./irantalent-189637/r00003.md) | [ 3 ](./irantalent-189637/) |
 | 2026-12-17 | [Supply chain Data Analyst](./irantalent-189565/r00002.md) | [ 2 ](./irantalent-189565/) |
 | 2026-12-16 | [Technical Product Manager](./irantalent-189480/r00003.md) | [ 3 ](./irantalent-189480/) |
 | 2026-12-16 | [Quality Assurance Professional](./irantalent-189475/r00003.md) | [ 3 ](./irantalent-189475/) |
