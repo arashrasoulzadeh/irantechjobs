@@ -15,7 +15,7 @@
 | 2026-12-16 | [Quality Assurance Professional](./irantalent-189475/r00003.md) | [ 3 ](./irantalent-189475/) |
 | 2026-12-16 | [Senior Front-End Developer (Angular)](./irantalent-189466/r00002.md) | [ 2 ](./irantalent-189466/) |
 | 2026-12-15 | [Product Management Intern](./irantalent-189432/r00004.md) | [ 4 ](./irantalent-189432/) |
-| 2026-12-15 | [Product Manager](./irantalent-189427/r00003.md) | [ 3 ](./irantalent-189427/) |
+| 2026-12-15 | [Product Manager](./irantalent-189427/r00004.md) | [ 4 ](./irantalent-189427/) |
 | 2026-12-15 | [Product Manager](./irantalent-189393/r00002.md) | [ 2 ](./irantalent-189393/) |
 | 2026-12-14 | [Data Engineer](./irantalent-189350/r00002.md) | [ 2 ](./irantalent-189350/) |
 | 2026-12-13 | [Data Analyst](./irantalent-189110/r00003.md) | [ 3 ](./irantalent-189110/) |
@@ -23,7 +23,7 @@
 | 2026-12-05 | [Senior DevOps Engineer](./irantalent-188560/r00003.md) | [ 3 ](./irantalent-188560/) |
 | 2026-12-02 | [Product Owner](./irantalent-188416/r00003.md) | [ 3 ](./irantalent-188416/) |
 | 2026-11-29 | [Senior .NET Back-End Developer](./irantalent-188147/r00002.md) | [ 2 ](./irantalent-188147/) |
-| 2026-11-29 | [Senior Nest.Js Backend Developer](./irantalent-188145/r00004.md) | [ 4 ](./irantalent-188145/) |
+| 2026-11-29 | [Senior Nest.Js Backend Developer](./irantalent-188145/r00005.md) | [ 5 ](./irantalent-188145/) |
 | 2026-11-24 | [Senior Product Manager](./irantalent-187813/r00002.md) | [ 2 ](./irantalent-187813/) |
 | 2026-11-24 | [Software Quality Assurance Expert](./irantalent-187807/r00003.md) | [ 3 ](./irantalent-187807/) |
 | 2026-11-22 | [.Net Developer](./irantalent-187629/r00002.md) | [ 2 ](./irantalent-187629/) |

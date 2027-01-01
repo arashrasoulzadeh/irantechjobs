@@ -1,5 +1,5 @@
 {
- "now": "2027-01-01T16:44:55.396Z",
+ "now": "2027-01-01T22:44:56.257Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -23,18 +23,18 @@
   },
   "irantalent": {
    "reason": "partial",
-   "pages": 2,
-   "count": 4,
-   "attempted": 10,
-   "lastHttp": 200,
-   "rawCards": 10,
-   "rejected": 6,
+   "pages": 9,
+   "count": 44,
+   "attempted": 31,
+   "lastHttp": 404,
+   "rawCards": 80,
+   "rejected": 29,
    "planned": 31,
    "outcomes": {
-    "ok": 2,
-    "notFound": 2,
-    "timeout": 5,
-    "network": 1,
+    "ok": 9,
+    "notFound": 22,
+    "timeout": 0,
+    "network": 0,
     "http": 0,
     "empty": 0
    },
@@ -49,57 +49,117 @@
     },
     {
      "url": "https://www.irantalent.com/en/jobs/android",
-     "reason": "timeout"
+     "reason": "404"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
-     "reason": "timeout"
+     "url": "https://www.irantalent.com/en/jobs/ai-engineer",
+     "reason": "404"
     },
     {
-     "url": "https://www.irantalent.com/en/jobs/backend-developer",
-     "reason": "network"
+     "url": "https://www.irantalent.com/en/jobs/ios",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/technical-lead",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/flutter",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/react-native",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/mobile-developer",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/react",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/تست-نرم-افزار",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/مدیر-محصول",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/python",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/java",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/c#",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/node.js",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/php",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/go",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/security-engineer",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/sre",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/cloud-engineer",
+     "reason": "404"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/database-administrator",
+     "reason": "404"
     }
    ],
-   "coverage": 0.06451612903225806
+   "coverage": 0.2903225806451613
   },
   "jobvision": {
-   "reason": "timeout",
-   "pages": 0,
-   "count": 0,
-   "attempted": 6,
-   "lastHttp": null,
-   "rawCards": 0,
-   "rejected": 0,
+   "reason": "partial",
+   "pages": 33,
+   "count": 471,
+   "attempted": 34,
+   "lastHttp": 200,
+   "rawCards": 981,
+   "rejected": 301,
    "planned": 34,
    "outcomes": {
-    "ok": 0,
+    "ok": 33,
     "notFound": 0,
-    "timeout": 4,
-    "network": 2,
+    "timeout": 0,
+    "network": 0,
     "http": 0,
-    "empty": 0
+    "empty": 1
    },
    "failures": [
     {
      "url": "https://jobvision.ir/jobs/keyword/Tech%20Lead",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://jobvision.ir/jobs/keyword/Data%20Engineer",
-     "reason": "network"
-    },
-    {
-     "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
-     "reason": "network"
+     "reason": "empty"
     }
    ],
-   "coverage": 0
+   "coverage": 0.9705882352941176
   },
   "linkedin": {
    "reason": "429",
    "pages": 0,
    "count": 0,
-   "attempted": 2,
+   "attempted": 1,
    "lastHttp": 429,
    "rawCards": 0,
    "rejected": 0,
@@ -110,14 +170,9 @@
     "timeout": 0,
     "network": 0,
     "http": 0,
-    "empty": 1
+    "empty": 0
    },
-   "failures": [
-    {
-     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
-     "reason": "empty"
-    }
-   ],
+   "failures": [],
    "coverage": 0
   }
  },
@@ -162,8 +217,8 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "A few weeks ago"
   },
   {
@@ -206,8 +261,8 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "About a month ago"
   },
   {
@@ -226,9 +281,9 @@
     "NestJS",
     "Node.js",
     "TypeScript",
+    "SQL",
     "JavaScript",
     "Flutter",
-    "SQL",
     "Kafka",
     "Docker",
     "Redis"
@@ -246,13 +301,13 @@
    "postedField": "datePosted",
    "summary": "خلاصه شرایط و مهارت‌های موردنیاز (TL;DR) سابقه کار: حداقل 5 سال تجربه حرفه‌ای در توسعه Backend وضعیت نظام وظیفه: انجام خدمت سربازی یا معافیت دائم",
    "descriptionHash": "8dd03b9fd2b94162c47fa9d197661af5a645fb58753b4b40faa65a0a75161250",
-   "revision": 4,
-   "revised": "2026-12-23T17:15:52.445Z",
+   "revision": 5,
+   "revised": "2027-01-01T22:44:56.257Z",
    "changes": [
     "skills"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "About a month ago"
   },
   {
@@ -296,7 +351,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T17:15:52.445Z",
    "age": "About a month ago"
   },
@@ -344,8 +399,8 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "About a month ago"
   },
   {
@@ -390,8 +445,8 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "Over a month ago"
   },
   {
@@ -440,8 +495,8 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "Over a month ago"
   },
   {
@@ -520,8 +575,8 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "A few weeks ago"
   },
   {
@@ -556,8 +611,8 @@
     "descriptionHash",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "Less than 2 weeks"
   },
   {
@@ -591,8 +646,8 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "Less than 2 weeks"
   },
   {
@@ -618,17 +673,17 @@
    "id": "irantalent-189427",
    "primary": [],
    "postedField": "datePosted",
-   "descriptionHash": "fa3ffbe5daf74bdc298ebaa95388ca19530ddb88cab1f461deeced8a0f3a5cb4",
+   "descriptionHash": "71c7d3a389b2c0f6427ab5740c1b004d11217a05bea683d5264c06ef926bcd5d",
    "unrelated": false,
-   "revision": 3,
-   "revised": "2026-12-23T09:56:40.171Z",
+   "summary": "ما در تحلیلگران عصر دیجیتال به دنبال فردی توانمند، خلاق، تحلیل‌گر و دارای نگرش محصول‌محور هستیم که مسئولیت تعیین مسیر توسعه، مدیریت چرخه عمر و ارتقای مستمر محصولات دیجیتال مجموعه را در حوزه پایش و تحلیل تبلیغات بر عهده گیرد. توانایی شناخت نیازهای بازار و مشتریان، تبدیل مسائل کسب‌وکار به راهکارهای محصولی، تدوین نقشه راه محصول، اولویت‌بندی قابلیت‌ها و راهبری فرایند توسعه محصول در تعامل",
+   "revision": 4,
+   "revised": "2027-01-01T22:44:56.257Z",
    "changes": [
-    "postedField",
     "descriptionHash",
-    "unrelated"
+    "summary"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "A few weeks ago"
   },
   {
@@ -665,7 +720,7 @@
     "descriptionHash",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -705,7 +760,7 @@
     "descriptionHash",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "About a month ago"
   },
@@ -752,7 +807,7 @@
     "descriptionHash",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -794,7 +849,7 @@
     "descriptionHash",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -830,7 +885,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -866,7 +921,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -902,7 +957,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -976,7 +1031,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -1023,7 +1078,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1061,7 +1116,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -1139,7 +1194,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "About a month ago"
   },
@@ -1221,7 +1276,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -1257,7 +1312,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -1295,7 +1350,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1331,7 +1386,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -1369,7 +1424,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1410,7 +1465,7 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1490,7 +1545,7 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "About a month ago"
   },
@@ -1525,7 +1580,7 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1565,7 +1620,7 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1602,7 +1657,7 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1639,7 +1694,7 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -1692,9 +1747,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "source": "jobvision",
@@ -1743,9 +1798,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "source": "jobvision",
@@ -1890,9 +1945,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "57 روز پیش"
+   "age": "59 روز پیش"
   },
   {
    "source": "jobvision",
@@ -1937,9 +1992,9 @@
     "descriptionHash",
     "industry"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "source": "jobvision",
@@ -1988,9 +2043,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2044,9 +2099,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "34 روز پیش"
+   "age": "36 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2091,9 +2146,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "36 روز پیش"
+   "age": "38 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2144,9 +2199,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "34 روز پیش"
+   "age": "36 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2193,9 +2248,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2240,9 +2295,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2289,9 +2344,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "52 روز پیش"
+   "age": "54 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2321,8 +2376,7 @@
    "district": "یوسف اباد",
    "contract": null,
    "tags": [
-    "فوری",
-    "کارفرمای پاسخگو"
+    "فوری"
    ],
    "posted": "2026-12-08T10:31:38Z",
    "expires": "2027-01-17T10:31:38Z",
@@ -2339,14 +2393,14 @@
    "benefits": [
     "ناهار"
    ],
-   "revision": 4,
-   "revised": "2026-12-28T11:34:06.357Z",
+   "revision": 5,
+   "revised": "2027-01-01T22:44:56.257Z",
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "23 روز پیش"
+   "age": "25 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2391,9 +2445,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2452,9 +2506,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "source": "jobvision",
@@ -2507,9 +2561,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "54 روز پیش"
+   "age": "56 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2617,9 +2671,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2664,9 +2718,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "37 روز پیش"
+   "age": "39 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2720,9 +2774,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2771,9 +2825,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "54 روز پیش"
+   "age": "56 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2877,9 +2931,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "41 روز پیش"
+   "age": "43 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2930,9 +2984,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "source": "jobvision",
@@ -2979,9 +3033,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3130,9 +3184,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3218,9 +3272,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "23 روز پیش"
+   "age": "25 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3275,9 +3329,9 @@
     "summary",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "51 روز پیش"
+   "age": "53 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3325,9 +3379,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3427,9 +3481,9 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3532,9 +3586,9 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "31 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3587,9 +3641,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3680,9 +3734,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3730,9 +3784,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3837,9 +3891,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "source": "jobvision",
@@ -3890,9 +3944,9 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "source": "jobvision",
@@ -3947,9 +4001,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "34 روز پیش"
+   "age": "36 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4000,9 +4054,9 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4052,9 +4106,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "33 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4109,9 +4163,9 @@
     "postedField",
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4401,9 +4455,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "58 روز پیش"
+   "age": "60 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4506,9 +4560,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4556,9 +4610,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4614,9 +4668,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4719,9 +4773,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4767,9 +4821,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "27 روز پیش"
+   "age": "29 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4824,9 +4878,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4876,9 +4930,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "source": "jobvision",
@@ -4979,9 +5033,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "46 روز پیش"
+   "age": "48 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5029,9 +5083,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "37 روز پیش"
+   "age": "39 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5081,9 +5135,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5186,9 +5240,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5297,9 +5351,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "46 روز پیش"
+   "age": "48 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5407,9 +5461,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "45 روز پیش"
+   "age": "47 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5460,9 +5514,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "31 روز پیش"
+   "age": "33 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5518,9 +5572,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5573,9 +5627,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "31 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5625,9 +5679,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "10 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5688,9 +5742,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "43 روز پیش"
+   "age": "45 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5788,9 +5842,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "31 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5901,9 +5955,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "source": "jobvision",
@@ -5954,9 +6008,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6007,9 +6061,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "37 روز پیش"
+   "age": "39 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6059,9 +6113,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6175,9 +6229,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6273,9 +6327,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "10 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6326,9 +6380,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6419,9 +6473,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6507,9 +6561,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6557,9 +6611,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "39 روز پیش"
+   "age": "41 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6598,9 +6652,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "23 روز پیش"
+   "age": "25 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6642,9 +6696,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "36 روز پیش"
+   "age": "38 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6688,9 +6742,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "40 روز پیش"
+   "age": "42 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6732,9 +6786,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6931,9 +6985,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "46 روز پیش"
+   "age": "48 روز پیش"
   },
   {
    "source": "jobvision",
@@ -6988,9 +7042,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "13 روز پیش"
+   "age": "15 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7035,9 +7089,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7084,9 +7138,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7142,9 +7196,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7184,9 +7238,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7232,9 +7286,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7281,9 +7335,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7322,9 +7376,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7379,9 +7433,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7420,9 +7474,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7473,9 +7527,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7522,9 +7576,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7571,9 +7625,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
-   "age": "57 روز پیش"
+   "age": "59 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7625,9 +7679,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "50 روز پیش"
+   "age": "52 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7681,9 +7735,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7730,9 +7784,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "source": "jobvision",
@@ -7785,9 +7839,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7836,9 +7890,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7879,9 +7933,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "source": "jobvision",
@@ -7989,9 +8043,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "33 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8038,9 +8092,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8188,9 +8242,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8243,9 +8297,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8299,9 +8353,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8495,9 +8549,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "53 روز پیش"
+   "age": "55 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8552,9 +8606,9 @@
    "changes": [
     "remote"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8611,9 +8665,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "40 روز پیش"
+   "age": "42 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8662,9 +8716,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8713,9 +8767,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8828,9 +8882,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "source": "jobvision",
@@ -8993,9 +9047,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9047,9 +9101,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9156,9 +9210,9 @@
     "tags",
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9206,9 +9260,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9260,9 +9314,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9314,9 +9368,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9370,9 +9424,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9474,9 +9528,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "36 روز پیش"
+   "age": "38 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9517,9 +9571,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9563,9 +9617,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "46 روز پیش"
+   "age": "48 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9723,9 +9777,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9773,9 +9827,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9831,9 +9885,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9891,9 +9945,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "37 روز پیش"
+   "age": "39 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9938,9 +9992,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "source": "jobvision",
@@ -9985,9 +10039,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "10 روز پیش"
   },
   {
    "source": "jobvision",
@@ -10034,9 +10088,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "source": "jobvision",
@@ -10093,9 +10147,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "52 روز پیش"
+   "age": "54 روز پیش"
   },
   {
    "source": "jobvision",
@@ -10136,9 +10190,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "source": "jobvision",
@@ -10180,9 +10234,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "source": "jobvision",
@@ -10229,9 +10283,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "39 روز پیش"
+   "age": "41 روز پیش"
   },
   {
    "source": "jobvision",
@@ -10277,9 +10331,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "source": "jobvision",
@@ -10328,9 +10382,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-26T02:58:51.239Z",
-   "age": "5 روز پیش"
+   "age": "دیروز"
   },
   {
    "source": "jobvision",
@@ -10365,9 +10419,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "36 روز پیش"
+   "age": "38 روز پیش"
   },
   {
    "title": "Senior Front-End Developer (Vue.js)",
@@ -10633,9 +10687,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "23 روز پیش"
+   "age": "25 روز پیش"
   },
   {
    "salary": null,
@@ -10734,9 +10788,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "20 روز پیش"
+   "age": "22 روز پیش"
   },
   {
    "salary": null,
@@ -10785,9 +10839,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "salary": null,
@@ -10832,9 +10886,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "52 روز پیش"
+   "age": "54 روز پیش"
   },
   {
    "salary": null,
@@ -10876,9 +10930,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "salary": null,
@@ -10925,9 +10979,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "salary": {
@@ -10982,9 +11036,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": null,
@@ -11027,9 +11081,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": null,
@@ -11072,9 +11126,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "salary": null,
@@ -11120,9 +11174,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "58 روز پیش"
+   "age": "60 روز پیش"
   },
   {
    "salary": null,
@@ -11231,9 +11285,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": null,
@@ -11276,9 +11330,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "salary": null,
@@ -11325,9 +11379,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "57 روز پیش"
+   "age": "59 روز پیش"
   },
   {
    "salary": {
@@ -11378,9 +11432,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "salary": {
@@ -11429,9 +11483,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "49 روز پیش"
+   "age": "51 روز پیش"
   },
   {
    "salary": {
@@ -11597,9 +11651,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "salary": null,
@@ -11650,9 +11704,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "salary": {
@@ -11701,8 +11755,8 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2027-01-01T16:44:55.396Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "Over a month ago"
   },
   {
@@ -11750,8 +11804,8 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2027-01-01T16:44:55.396Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "A few weeks ago"
   },
   {
@@ -11803,8 +11857,8 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2027-01-01T16:44:55.396Z",
-   "detailsAt": "2026-12-23T09:56:40.171Z",
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
    "age": "Over a month ago"
   },
   {
@@ -11879,7 +11933,7 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -11935,7 +11989,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "About a month ago"
   },
@@ -12031,9 +12085,9 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
-   "age": "Less than 2 weeks"
+   "age": "A few weeks ago"
   },
   {
    "salary": null,
@@ -12131,9 +12185,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -12179,9 +12233,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "39 روز پیش"
+   "age": "41 روز پیش"
   },
   {
    "salary": null,
@@ -12235,9 +12289,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "10 روز پیش"
+   "age": "12 روز پیش"
   },
   {
    "salary": {
@@ -12296,9 +12350,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "salary": null,
@@ -12350,9 +12404,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": {
@@ -12581,9 +12635,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "salary": null,
@@ -12638,9 +12692,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": {
@@ -12700,9 +12754,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "33 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "salary": null,
@@ -12971,9 +13025,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "45 روز پیش"
+   "age": "47 روز پیش"
   },
   {
    "salary": null,
@@ -13078,9 +13132,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "51 روز پیش"
+   "age": "53 روز پیش"
   },
   {
    "salary": null,
@@ -13123,9 +13177,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": null,
@@ -13170,9 +13224,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "salary": {
@@ -13295,9 +13349,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "salary": null,
@@ -13347,9 +13401,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "45 روز پیش"
+   "age": "47 روز پیش"
   },
   {
    "salary": {
@@ -13405,9 +13459,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "salary": null,
@@ -13461,9 +13515,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "salary": null,
@@ -13511,9 +13565,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "salary": null,
@@ -13625,9 +13679,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "salary": null,
@@ -13673,9 +13727,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "10 روز پیش"
+   "age": "12 روز پیش"
   },
   {
    "salary": null,
@@ -13713,9 +13767,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "salary": {
@@ -13762,9 +13816,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": null,
@@ -13880,9 +13934,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "10 روز پیش"
+   "age": "12 روز پیش"
   },
   {
    "salary": null,
@@ -13936,9 +13990,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -13983,9 +14037,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "salary": null,
@@ -14031,9 +14085,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "salary": null,
@@ -14085,9 +14139,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "salary": null,
@@ -14286,9 +14340,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "31 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "salary": {
@@ -14340,9 +14394,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "salary": {
@@ -14383,9 +14437,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "salary": null,
@@ -14435,9 +14489,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "28 روز پیش"
+   "age": "31 روز پیش"
   },
   {
    "salary": null,
@@ -14543,9 +14597,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "36 روز پیش"
+   "age": "39 روز پیش"
   },
   {
    "salary": null,
@@ -14592,9 +14646,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": {
@@ -14647,9 +14701,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "salary": null,
@@ -14760,9 +14814,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "salary": {
@@ -14830,9 +14884,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "salary": null,
@@ -14925,9 +14979,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "salary": null,
@@ -14985,9 +15039,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "41 روز پیش"
   },
   {
    "salary": {
@@ -15039,9 +15093,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "دیروز"
   },
   {
    "salary": null,
@@ -15089,9 +15143,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "salary": null,
@@ -15189,9 +15243,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": null,
@@ -15245,9 +15299,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "15 روز پیش"
   },
   {
    "salary": null,
@@ -15351,9 +15405,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "دیروز"
   },
   {
    "salary": null,
@@ -15400,9 +15454,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "salary": null,
@@ -15445,9 +15499,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": {
@@ -15624,9 +15678,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T09:31:28.013Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "31 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "salary": {
@@ -15670,9 +15724,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T01:52:19.846Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "36 روز پیش"
   },
   {
    "salary": null,
@@ -15790,9 +15844,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": null,
@@ -15841,9 +15895,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "salary": null,
@@ -15896,9 +15950,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -15947,9 +16001,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": null,
@@ -15991,9 +16045,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "salary": null,
@@ -16036,9 +16090,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "50 روز پیش"
+   "age": "52 روز پیش"
   },
   {
    "salary": null,
@@ -16086,9 +16140,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "salary": {
@@ -16140,9 +16194,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": null,
@@ -16187,9 +16241,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "57 روز پیش"
+   "age": "59 روز پیش"
   },
   {
    "salary": null,
@@ -16238,9 +16292,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": null,
@@ -16289,9 +16343,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "46 روز پیش"
+   "age": "48 روز پیش"
   },
   {
    "salary": null,
@@ -16331,9 +16385,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "53 روز پیش"
+   "age": "55 روز پیش"
   },
   {
    "salary": {
@@ -16387,9 +16441,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -16435,9 +16489,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "10 روز پیش"
+   "age": "12 روز پیش"
   },
   {
    "salary": {
@@ -16492,9 +16546,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "salary": null,
@@ -16541,9 +16595,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -16678,9 +16732,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "salary": {
@@ -16728,9 +16782,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "salary": null,
@@ -16777,9 +16831,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "44 روز پیش"
+   "age": "46 روز پیش"
   },
   {
    "salary": null,
@@ -16832,9 +16886,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "salary": null,
@@ -17045,9 +17099,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "salary": null,
@@ -17091,9 +17145,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "salary": null,
@@ -17137,9 +17191,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "salary": null,
@@ -17292,9 +17346,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "salary": null,
@@ -17338,9 +17392,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -17389,9 +17443,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "10 روز پیش"
   },
   {
    "salary": null,
@@ -17433,9 +17487,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "31 روز پیش"
+   "age": "33 روز پیش"
   },
   {
    "salary": {
@@ -17536,9 +17590,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "14 روز پیش"
+   "age": "16 روز پیش"
   },
   {
    "salary": null,
@@ -17587,9 +17641,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "23 روز پیش"
+   "age": "25 روز پیش"
   },
   {
    "salary": null,
@@ -17632,9 +17686,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": {
@@ -17695,9 +17749,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "salary": {
@@ -17962,9 +18016,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "salary": null,
@@ -18113,9 +18167,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": null,
@@ -18159,9 +18213,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": null,
@@ -18207,9 +18261,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": null,
@@ -18353,9 +18407,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "58 روز پیش"
+   "age": "60 روز پیش"
   },
   {
    "salary": {
@@ -18451,9 +18505,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": null,
@@ -18543,9 +18597,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "salary": null,
@@ -18596,9 +18650,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "20 روز پیش"
+   "age": "22 روز پیش"
   },
   {
    "salary": null,
@@ -18704,9 +18758,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "52 روز پیش"
+   "age": "54 روز پیش"
   },
   {
    "salary": null,
@@ -18750,9 +18804,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "salary": null,
@@ -18912,9 +18966,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "salary": {
@@ -18974,9 +19028,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "salary": null,
@@ -19075,9 +19129,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "salary": null,
@@ -19123,9 +19177,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "56 روز پیش"
+   "age": "58 روز پیش"
   },
   {
    "salary": null,
@@ -19174,9 +19228,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "28 روز پیش"
+   "age": "30 روز پیش"
   },
   {
    "salary": null,
@@ -19279,9 +19333,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "24 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "salary": null,
@@ -19327,9 +19381,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "31 روز پیش"
   },
   {
    "salary": null,
@@ -19384,9 +19438,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "7 روز پیش"
+   "age": "9 روز پیش"
   },
   {
    "salary": null,
@@ -19434,9 +19488,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "43 روز پیش"
+   "age": "45 روز پیش"
   },
   {
    "salary": null,
@@ -19483,9 +19537,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "salary": null,
@@ -19527,9 +19581,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": null,
@@ -19577,9 +19631,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": null,
@@ -19625,9 +19679,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": {
@@ -19679,9 +19733,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "10 روز پیش"
   },
   {
    "salary": {
@@ -19743,9 +19797,9 @@
     "industry",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "salary": null,
@@ -19847,9 +19901,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": null,
@@ -19958,9 +20012,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -20012,9 +20066,9 @@
     "benefits",
     "unrelated"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "salary": null,
@@ -20057,9 +20111,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "salary": null,
@@ -20105,9 +20159,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "salary": null,
@@ -20149,9 +20203,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "salary": null,
@@ -20257,9 +20311,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "salary": null,
@@ -20301,9 +20355,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": null,
@@ -20395,9 +20449,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "salary": null,
@@ -20439,9 +20493,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "salary": {
@@ -20488,9 +20542,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "salary": {
@@ -20543,9 +20597,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "salary": {
@@ -20598,9 +20652,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "salary": null,
@@ -20645,9 +20699,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "salary": null,
@@ -20747,9 +20801,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "49 روز پیش"
+   "age": "51 روز پیش"
   },
   {
    "salary": null,
@@ -20795,9 +20849,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "45 روز پیش"
+   "age": "47 روز پیش"
   },
   {
    "salary": null,
@@ -20852,9 +20906,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": {
@@ -20952,9 +21006,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "27 روز پیش"
+   "age": "29 روز پیش"
   },
   {
    "salary": null,
@@ -21009,9 +21063,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "salary": null,
@@ -21063,9 +21117,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "salary": null,
@@ -21223,9 +21277,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "salary": null,
@@ -21271,9 +21325,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "33 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "salary": null,
@@ -21323,9 +21377,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "salary": null,
@@ -21367,9 +21421,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": {
@@ -21565,9 +21619,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "salary": null,
@@ -21671,9 +21725,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "salary": null,
@@ -21724,9 +21778,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": {
@@ -21870,9 +21924,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "salary": null,
@@ -21977,9 +22031,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "salary": null,
@@ -22027,9 +22081,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-24T02:36:52.337Z",
-   "age": "13 روز پیش"
+   "age": "15 روز پیش"
   },
   {
    "salary": null,
@@ -22216,9 +22270,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": {
@@ -22274,9 +22328,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "51 روز پیش"
+   "age": "53 روز پیش"
   },
   {
    "skills": [
@@ -22325,9 +22379,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "skills": [
@@ -22477,9 +22531,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "skills": [
@@ -22628,9 +22682,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "50 روز پیش"
+   "age": "52 روز پیش"
   },
   {
    "level": "ارشد",
@@ -22671,9 +22725,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "level": "ارشد",
@@ -22770,9 +22824,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "level": "ارشد",
@@ -22820,9 +22874,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "level": "ارشد",
@@ -22868,9 +22922,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "20 روز پیش"
+   "age": "22 روز پیش"
   },
   {
    "skills": [
@@ -22979,9 +23033,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "36 روز پیش"
+   "age": "38 روز پیش"
   },
   {
    "level": "ارشد",
@@ -23024,9 +23078,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "salary": {
@@ -23079,9 +23133,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "skills": [
@@ -23188,9 +23242,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "20 روز پیش"
+   "age": "22 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -23236,9 +23290,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "level": "جونیور",
@@ -23279,9 +23333,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "31 روز پیش"
   },
   {
    "district": "میدان ولیعصر",
@@ -23326,9 +23380,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "skills": [
@@ -23374,9 +23428,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "34 روز پیش"
+   "age": "36 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -23423,9 +23477,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": {
@@ -23471,9 +23525,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": {
@@ -23568,9 +23622,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": {
@@ -23627,9 +23681,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "skills": [
@@ -23678,9 +23732,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "18 روز پیش"
+   "age": "20 روز پیش"
   },
   {
    "salary": {
@@ -23725,9 +23779,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "50 روز پیش"
+   "age": "52 روز پیش"
   },
   {
    "salary": {
@@ -23780,9 +23834,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "37 روز پیش"
+   "age": "39 روز پیش"
   },
   {
    "level": "ارشد",
@@ -23885,9 +23939,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "33 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "salary": {
@@ -23937,9 +23991,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "salary": {
@@ -23977,9 +24031,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "level": "ارشد",
@@ -24033,9 +24087,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "salary": {
@@ -24082,9 +24136,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -24128,9 +24182,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -24177,9 +24231,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "44 روز پیش"
+   "age": "46 روز پیش"
   },
   {
    "salary": {
@@ -24401,9 +24455,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "46 روز پیش"
+   "age": "48 روز پیش"
   },
   {
    "level": "ارشد",
@@ -24451,9 +24505,9 @@
    "changes": [
     "skills"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "19 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "salary": {
@@ -24560,9 +24614,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "10 روز پیش"
   },
   {
    "level": "میانی",
@@ -24606,9 +24660,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": {
@@ -24660,9 +24714,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "44 روز پیش"
+   "age": "46 روز پیش"
   },
   {
    "skills": [
@@ -24710,9 +24764,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "salary": {
@@ -24765,9 +24819,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "8 روز پیش"
+   "age": "10 روز پیش"
   },
   {
    "skills": [
@@ -24869,9 +24923,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "level": "ارشد",
@@ -24916,9 +24970,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "skills": [
@@ -24965,9 +25019,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "salary": {
@@ -25032,9 +25086,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "51 روز پیش"
+   "age": "53 روز پیش"
   },
   {
    "salary": {
@@ -25093,9 +25147,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -25147,9 +25201,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "25 روز پیش"
+   "age": "27 روز پیش"
   },
   {
    "skills": [
@@ -25203,9 +25257,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "28 روز پیش"
+   "age": "30 روز پیش"
   },
   {
    "salary": {
@@ -25260,9 +25314,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "22 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": {
@@ -25366,9 +25420,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "14 روز پیش"
+   "age": "16 روز پیش"
   },
   {
    "salary": {
@@ -25429,9 +25483,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "level": "ارشد",
@@ -25524,9 +25578,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "13 روز پیش"
+   "age": "15 روز پیش"
   },
   {
    "salary": {
@@ -25635,9 +25689,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "33 روز پیش"
+   "age": "35 روز پیش"
   },
   {
    "level": "ارشد",
@@ -25691,9 +25745,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "level": "ارشد",
@@ -25741,9 +25795,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "20 روز پیش"
+   "age": "22 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -25781,9 +25835,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "46 روز پیش"
+   "age": "48 روز پیش"
   },
   {
    "salary": {
@@ -25835,9 +25889,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "7 روز پیش"
+   "age": "9 روز پیش"
   },
   {
    "level": "ارشد",
@@ -25928,9 +25982,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "29 روز پیش"
+   "age": "31 روز پیش"
   },
   {
    "skills": [
@@ -25988,9 +26042,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "skills": [
@@ -26094,9 +26148,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "31 روز پیش"
+   "age": "33 روز پیش"
   },
   {
    "level": "ارشد",
@@ -26192,9 +26246,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "skills": [
@@ -26231,9 +26285,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "salary": {
@@ -26292,9 +26346,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "38 روز پیش"
+   "age": "40 روز پیش"
   },
   {
    "skills": [
@@ -26405,9 +26459,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "26 روز پیش"
+   "age": "28 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -26554,9 +26608,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-26T02:58:51.239Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-24T17:43:15.230Z",
-   "age": "26 روز پیش"
+   "age": "33 روز پیش"
   },
   {
    "level": "ارشد",
@@ -26660,9 +26714,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "30 روز پیش"
+   "age": "32 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -26705,9 +26759,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "13 روز پیش"
+   "age": "15 روز پیش"
   },
   {
    "district": "ونک",
@@ -26757,9 +26811,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "50 روز پیش"
+   "age": "52 روز پیش"
   },
   {
    "level": "ارشد",
@@ -26799,9 +26853,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "20 روز پیش"
+   "age": "22 روز پیش"
   },
   {
    "level": "ارشد",
@@ -27043,9 +27097,9 @@
    "changes": [
     "company"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "level": "ارشد",
@@ -27092,9 +27146,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "10 روز پیش"
+   "age": "12 روز پیش"
   },
   {
    "salary": {
@@ -27240,9 +27294,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "level": "ارشد",
@@ -27338,9 +27392,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "45 روز پیش"
+   "age": "47 روز پیش"
   },
   {
    "tags": [
@@ -27495,9 +27549,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "level": "راهبر",
@@ -27530,9 +27584,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "10 روز پیش"
+   "age": "12 روز پیش"
   },
   {
    "level": "ارشد",
@@ -27574,9 +27628,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "17 روز پیش"
+   "age": "19 روز پیش"
   },
   {
    "salary": {
@@ -27613,9 +27667,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "امروز"
+   "age": "2 روز پیش"
   },
   {
    "skills": [
@@ -27662,9 +27716,9 @@
   },
   {
    "salary": {
-    "raw": "90 - 100 میلیون تومان",
-    "minToman": 90000000,
-    "maxToman": 100000000,
+    "raw": "100 - 120 میلیون تومان",
+    "minToman": 100000000,
+    "maxToman": 120000000,
     "period": null
    },
    "level": "ارشد",
@@ -27707,15 +27761,14 @@
     "ناهار"
    ],
    "id": "jobvision-1569057",
-   "revision": 3,
-   "revised": "2026-12-28T11:34:06.357Z",
+   "revision": 4,
+   "revised": "2027-01-01T22:44:56.257Z",
    "changes": [
-    "posted",
-    "expires"
+    "salary"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "salary": {
@@ -27760,9 +27813,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "skills": [
@@ -27802,9 +27855,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "16 روز پیش"
+   "age": "18 روز پیش"
   },
   {
    "salary": {
@@ -27843,9 +27896,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "40 روز پیش"
+   "age": "42 روز پیش"
   },
   {
    "salary": {
@@ -27890,9 +27943,9 @@
    "changes": [
     "posted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "ارشد",
@@ -28083,7 +28136,7 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-24T17:43:15.230Z",
    "age": "Less than 2 weeks"
   },
@@ -28184,9 +28237,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "امروز"
+   "age": "2 روز پیش"
   },
   {
    "district": "طرشت",
@@ -28399,9 +28452,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "12 روز پیش"
   },
   {
    "level": "ارشد",
@@ -28482,7 +28535,7 @@
    "changes": [
     "descriptionHash"
    ],
-   "seen": "2027-01-01T16:44:55.396Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
    "age": "Less than 2 weeks"
   },
@@ -28535,9 +28588,9 @@
     "industry",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "district": "آرژانتین",
@@ -28584,9 +28637,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "level": "ارشد",
@@ -28632,9 +28685,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "district": "جردن",
@@ -28677,9 +28730,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "district": "ونک",
@@ -28722,9 +28775,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "district": "آرژانتین",
@@ -28780,9 +28833,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "23 روز پیش"
+   "age": "25 روز پیش"
   },
   {
    "level": "میانی",
@@ -28825,9 +28878,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "32 روز پیش"
+   "age": "34 روز پیش"
   },
   {
    "district": "دولت (شهید کلاهدوز)",
@@ -28880,9 +28933,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "district": "ساعی - توانیر",
@@ -28976,9 +29029,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "salary": {
@@ -29033,9 +29086,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "salary": {
@@ -29070,15 +29123,17 @@
    "employment": "full-time",
    "descriptionHash": "58b6335124f4c93eaa25e162cf889d8b49236f58f4f50f7f30892539383a06ac",
    "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
-   "revision": 3,
-   "revised": "2026-12-25T22:52:21.245Z",
-   "changes": [
-    "posted",
-    "expires"
+   "tags": [
+    "کارفرمای پاسخگو"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "revision": 4,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "tags"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "salary": {
@@ -29135,9 +29190,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "4 روز پیش"
+   "age": "دیروز"
   },
   {
    "level": "کارآموز",
@@ -29190,9 +29245,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-26T02:58:51.239Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "4 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "district": "سعادت آباد",
@@ -29245,9 +29300,9 @@
     "unrelated",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "skills": [
@@ -29289,9 +29344,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "21 روز پیش"
+   "age": "24 روز پیش"
   },
   {
    "salary": {
@@ -29340,9 +29395,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "salary": {
@@ -29463,9 +29518,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "skills": [
@@ -29503,9 +29558,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-28T11:34:06.357Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "16 روز پیش"
+   "age": "21 روز پیش"
   },
   {
    "skills": [
@@ -29545,9 +29600,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "9 روز پیش"
+   "age": "11 روز پیش"
   },
   {
    "skills": [
@@ -29592,9 +29647,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "امروز"
+   "age": "2 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -29646,9 +29701,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-25T17:43:47.111Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-24T02:36:52.337Z",
-   "age": "51 روز پیش"
+   "age": "59 روز پیش"
   },
   {
    "salary": {
@@ -29805,9 +29860,9 @@
     "title",
     "url"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "7 روز پیش"
+   "age": "9 روز پیش"
   },
   {
    "salary": {
@@ -29915,9 +29970,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "7 روز پیش"
+   "age": "9 روز پیش"
   },
   {
    "skills": [
@@ -30002,9 +30057,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "43 روز پیش"
+   "age": "45 روز پیش"
   },
   {
    "level": "ارشد",
@@ -30093,9 +30148,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "53 روز پیش"
+   "age": "55 روز پیش"
   },
   {
    "level": "ارشد",
@@ -30141,9 +30196,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "9 روز پیش"
+   "age": "دیروز"
   },
   {
    "salary": {
@@ -30193,9 +30248,9 @@
     "posted",
     "expires"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "6 روز پیش"
+   "age": "8 روز پیش"
   },
   {
    "level": "ارشد",
@@ -30282,9 +30337,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
-   "age": "12 روز پیش"
+   "age": "14 روز پیش"
   },
   {
    "salary": {
@@ -30464,9 +30519,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "راهبر",
@@ -30516,9 +30571,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "جونیور",
@@ -30570,9 +30625,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "2 روز پیش"
   },
   {
    "skills": [
@@ -30614,9 +30669,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -30658,9 +30713,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": {
@@ -30705,9 +30760,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "دیروز"
   },
   {
    "salary": {
@@ -30756,9 +30811,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -30800,9 +30855,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": {
@@ -30845,9 +30900,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": {
@@ -30894,9 +30949,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": {
@@ -30945,9 +31000,9 @@
    "changes": [
     "salary"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "skills": [
@@ -30987,9 +31042,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": {
@@ -31038,9 +31093,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -31124,9 +31179,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "skills": [
@@ -31168,9 +31223,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -31213,9 +31268,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -31264,9 +31319,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -31308,9 +31363,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "skills": [
@@ -31351,9 +31406,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -31389,9 +31444,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": {
@@ -31429,9 +31484,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -31477,9 +31532,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "11 روز پیش"
+   "age": "13 روز پیش"
   },
   {
    "skills": [
@@ -31517,9 +31572,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": {
@@ -31565,9 +31620,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "salary": {
@@ -31667,9 +31722,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "راهبر",
@@ -31704,9 +31759,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "salary": {
@@ -31749,9 +31804,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "salary": {
@@ -31835,9 +31890,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "salary": {
@@ -31918,9 +31973,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "15 روز پیش"
+   "age": "17 روز پیش"
   },
   {
    "skills": [
@@ -31960,9 +32015,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -32005,9 +32060,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "skills": [
@@ -32053,9 +32108,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32100,9 +32155,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32147,9 +32202,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "salary": {
@@ -32200,9 +32255,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "دیروز"
   },
   {
    "mode": "امکان دورکاری",
@@ -32250,9 +32305,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32299,9 +32354,9 @@
    "changes": [
     "tags"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32348,9 +32403,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "5 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32399,9 +32454,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32442,9 +32497,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -32486,9 +32541,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -32528,9 +32583,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T11:34:06.357Z",
-   "age": "4 روز پیش"
+   "age": "7 روز پیش"
   },
   {
    "skills": [
@@ -32576,9 +32631,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -32618,9 +32673,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -32663,9 +32718,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32708,9 +32763,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "skills": [
@@ -32754,9 +32809,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-29T01:52:19.846Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "22 روز پیش"
+   "age": "26 روز پیش"
   },
   {
    "skills": [
@@ -32805,9 +32860,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "level": "ارشد",
@@ -32856,9 +32911,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-28T17:46:23.711Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "mode": "حضوری",
@@ -32901,7 +32956,7 @@
     "unrelated",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-29T09:31:28.013Z",
    "age": "3 days ago"
   },
@@ -32947,7 +33002,7 @@
     "unrelated",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-29T09:31:28.013Z",
    "age": "3 days ago"
   },
@@ -33087,9 +33142,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-29T09:31:28.013Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "salary": {
@@ -33126,9 +33181,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-29T09:31:28.013Z",
-   "age": "دیروز"
+   "age": "4 روز پیش"
   },
   {
    "mode": "حضوری",
@@ -33174,9 +33229,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-30T06:20:40.080Z",
-   "age": "2 days ago"
+   "age": "3 days ago"
   },
   {
    "level": "ارشد",
@@ -33213,9 +33268,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-29T23:35:19.802Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -33243,7 +33298,7 @@
    "title": "Full-Stack Developer",
    "company": "مکتب‌خونه",
    "location": "تهران",
-   "remote": true,
+   "remote": false,
    "url": "https://jobvision.ir/jobs/1681238/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-full-stack-developer",
    "type": "full",
    "first": "2026-12-29T23:35:19.802Z",
@@ -33259,14 +33314,14 @@
     "بیمه درمان تکمیلی"
    ],
    "id": "jobvision-1681238",
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "revision": 2,
+   "revised": "2027-01-01T22:44:56.257Z",
    "changes": [
-    "initial"
+    "remote"
    ],
-   "seen": "2026-12-29T23:35:19.802Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-29T23:35:19.802Z",
-   "age": "دیروز"
+   "age": "4 روز پیش"
   },
   {
    "level": "ارشد",
@@ -33314,9 +33369,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T08:15:59.259Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "level": "ارشد",
@@ -33368,9 +33423,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-31T10:50:35.301Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "skills": [
@@ -33420,9 +33475,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-31T02:40:27.184Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "جردن",
@@ -33470,9 +33525,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-30T06:20:40.080Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "طالقانی",
@@ -33528,9 +33583,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-31T02:40:27.184Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "پاسداران",
@@ -33582,9 +33637,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-30T21:21:30.271Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "level": "ارشد",
@@ -33701,9 +33756,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-30T21:21:30.271Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "پونک",
@@ -33746,9 +33801,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-30T06:20:40.080Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "ونک",
@@ -33796,9 +33851,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-31T02:40:27.184Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "نیلوفر - شهید قندی",
@@ -33850,9 +33905,9 @@
     "unrelated",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-30T21:21:30.271Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "دانشگاه فردوسی",
@@ -33905,9 +33960,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-30T06:20:40.080Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "district": "سهروردی",
@@ -33966,9 +34021,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T00:32:20.745Z",
-   "age": "2 روز پیش"
+   "age": "4 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -34021,9 +34076,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "salary": {
@@ -34081,9 +34136,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "level": "میانی",
@@ -34130,9 +34185,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-31T10:50:35.301Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "skills": [
@@ -34178,9 +34233,9 @@
    "changes": [
     "initial"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-31T10:50:35.301Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "level": "میانی",
@@ -34239,17 +34294,22 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
    "skills": [
-    "JavaScript"
+    "JavaScript",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "PostgreSQL"
    ],
    "primary": [
-    "JavaScript"
+    "JavaScript",
+    "Next.js"
    ],
    "district": "شهرآرا",
    "tags": [
@@ -34264,15 +34324,30 @@
    "type": "full",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1683319",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-30T18:25:17Z",
+   "postedField": "datePosted",
+   "summary": "درباره هایلایتهایلایت یک استارتاپ در حوزه Agent جذب و استخدامه که از سال 1404 فعالیت خودش رو شروع کرده و در حال حاضر با بیش از 40 شرکت، از جمله دیجی‌کالا، اسنپ، دیوار و بلوبانک همکاری می‌کنه.محصول هایلایت شامل مصاحبه‌های تلفنی و آنلاین با هوش مصنوعی، بررسی خودکار رزومه‌ها و پیدا کردن افراد مناسب به‌صورت Agentic هست و به تیم‌های منابع انسانی کمک می‌کنه فرایند",
+   "expires": "2027-02-28T18:25:17Z",
+   "employment": "full-time",
+   "descriptionHash": "b3862466b102c2fa65ef4fd632b149ce409d18c32c2af6b83f8e8829817c13e7",
+   "industry": "تلکام",
+   "revision": 2,
+   "revised": "2027-01-01T22:44:56.257Z",
    "changes": [
-    "initial"
+    "skills",
+    "primary",
+    "posted",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
-   "age": "دیروز"
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "3 روز پیش"
   },
   {
    "district": "فرشته - الهیه",
@@ -34322,9 +34397,9 @@
     "unrelated",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "امروز"
+   "age": "2 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -34372,9 +34447,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "district": "مرزداران",
@@ -34426,9 +34501,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2026-12-31T18:44:01.919Z",
-   "age": "3 روز پیش"
+   "age": "5 روز پیش"
   },
   {
    "salary": {
@@ -34552,9 +34627,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T08:15:59.259Z",
-   "age": "4 روز پیش"
+   "age": "6 روز پیش"
   },
   {
    "skills": [
@@ -34611,9 +34686,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
   },
   {
    "mode": "امکان دورکاری",
@@ -34670,9 +34745,9 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "امروز"
+   "age": "2 روز پیش"
   },
   {
    "district": "طرشت",
@@ -34722,9 +34797,406 @@
     "benefits",
     "estimatedPosted"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T22:44:56.257Z",
    "detailsAt": "2027-01-01T16:44:55.396Z",
-   "age": "دیروز"
+   "age": "3 روز پیش"
+  },
+  {
+   "district": "آرژانتین",
+   "tags": [
+    "کارفرمای پاسخگو"
+   ],
+   "source": "jobvision",
+   "title": "(SBU Baam) Data Engineer",
+   "company": "داده ورزی سداد",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1612649/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-sbu-baam-data-engineer",
+   "type": "data",
+   "first": "2027-01-01T22:44:56.257Z",
+   "id": "jobvision-1612649",
+   "posted": null,
+   "estimatedPosted": "2026-11-15",
+   "skills": [],
+   "primary": [],
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "age": "48 روز پیش"
+  },
+  {
+   "salary": {
+    "raw": "60 - 75 میلیون تومان",
+    "minToman": 60000000,
+    "maxToman": 75000000,
+    "period": null
+   },
+   "mode": "امکان دورکاری",
+   "level": "راهبر",
+   "skills": [
+    "PostgreSQL"
+   ],
+   "primary": [
+    "PostgreSQL"
+   ],
+   "district": "اندرزگو",
+   "tags": [
+    "فوری"
+   ],
+   "source": "jobvision",
+   "title": "سرپرست فنی فول‌استک",
+   "company": "سازمانی فعال در حوزه تجارت / بازرگانی",
+   "location": "تهران",
+   "remote": true,
+   "url": "https://jobvision.ir/jobs/1677899/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%B3%D8%B1%D9%BE%D8%B1%D8%B3%D8%AA-%D9%81%D9%86%DB%8C-%D9%81%D9%88%D9%84%E2%80%8C%D8%A7%D8%B3%D8%AA%DA%A9",
+   "type": "lead",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "سرپرست فنی‌ای که خودش کدنویسی کند و مسئولیت فنی وب‌سایت، اتصال اپ، پایگاه داده، سرویس‌های ابری و انتشار نسخه‌ها را بر عهده بگیرد.محصول را توسعه دهد و نگهداری کند.API، PostgreSQL، Supabase و توابع سمت سرور را مدیریت کند.عیب‌یابی OTP، انتشار نسخه، کنترل دسترسی، پایش سرویس، پشتیبان‌گیری و بازیابی داده یا نسخه را بر عهده بگیرد.6 تا 10 سال سابقه نرم‌افزار و تجربه مسئولیت مستقیم یک",
+   "posted": "2026-12-28T10:03:52Z",
+   "expires": "2027-02-26T10:03:52Z",
+   "employment": "full-time",
+   "descriptionHash": "09390964a74f16b41f7d446e63450f419dcfbed71603a24f4bf4cf6714cabdaf",
+   "industry": "تجارت / بازرگانی",
+   "id": "jobvision-1677899",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "5 روز پیش"
+  },
+  {
+   "skills": [
+    ".NET",
+    "C#",
+    "SQL",
+    "Docker",
+    "Redis"
+   ],
+   "primary": [
+    ".NET",
+    "C#"
+   ],
+   "district": "امیرآباد",
+   "source": "jobvision",
+   "title": "Back-End Developer",
+   "company": "بازرسی کیفیت و استاندارد ایران",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1640219/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-back-end-developer",
+   "type": "back",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "شرکت بازرسی کیفیت و استاندارد ایران به دنبال جذب یک Senior Backend Developer توانمند، خلاق و به‌روز است که علاوه بر تسلط به توسعه Backend با تکنولوژی .NET، از ابزارها و رویکردهای نوین توسعه نرم‌افزار مبتنی بر هوش مصنوعی (AI-Assisted Development و Vibe Coding) برای طراحی، توسعه و بهبود محصولات نرم‌افزاری استفاده کند.مسئولیت‌هاطراحی، توسعه و نگهداری سرویس‌ها و APIهای Backend با استفاده از .NET و",
+   "posted": "2026-12-02T14:03:55Z",
+   "expires": "2027-01-31T14:03:55Z",
+   "employment": "full-time",
+   "descriptionHash": "2d8161aa8e8c1c1c25e46e6b481618dac4975afcc70e178f33211ced4e533301",
+   "industry": "خدمات مهندسی و تخصصی",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "ناهار"
+   ],
+   "id": "jobvision-1640219",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "31 روز پیش"
+  },
+  {
+   "salary": {
+    "raw": "70 - 80 میلیون تومان",
+    "minToman": 70000000,
+    "maxToman": 80000000,
+    "period": null
+   },
+   "level": "ارشد",
+   "skills": [
+    "LLM",
+    "PyTorch",
+    "OpenCV",
+    "Docker"
+   ],
+   "primary": [
+    "LLM",
+    "PyTorch"
+   ],
+   "district": "مطهری",
+   "source": "jobvision",
+   "title": "متخصص ارشد بینایی ماشین (Senior Computer Vision Engineer)",
+   "company": "فرادید ارتباط فاوا",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1682203/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D8%A7%D8%B1%D8%B4%D8%AF-%D8%A8%DB%8C%D9%86%D8%A7%DB%8C%DB%8C-%D9%85%D8%A7%D8%B4%DB%8C%D9%86-senior-computer-vision-engineer",
+   "type": "ai",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "ما در فرادید، به عنوان یک شرکت دانش‌بنیان فعال در حوزه بینایی ماشین (Machine Vision)، در حال توسعه راهکارهای پیشرفته برای مشتریان بزرگ صنعتی هستیم. فضای کاری ما ترکیبی از تحقیق و توسعه (R&D) پویا، چالش‌های مهندسی پیچیده و همکاری در محیطی دوستانه است. اگر در حل مسائل دشوار بینایی ماشین تجربه دارید و از ایده‌پردازی و تبدیل ایده‌های پژوهشی به محصولات کاربردی لذت می‌برید،",
+   "posted": "2026-12-30T12:05:55",
+   "expires": "2027-02-28T12:05:55",
+   "employment": "full-time",
+   "descriptionHash": "1762d01595a8a9b86f0b4cc3ab099fbc494e8cfea9ff87141962ea20e8ad1d4c",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش"
+   ],
+   "id": "jobvision-1682203",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "3 روز پیش"
+  },
+  {
+   "level": "ارشد",
+   "skills": [
+    "Python",
+    "SQL",
+    "Power BI"
+   ],
+   "primary": [
+    "Python",
+    "SQL"
+   ],
+   "district": "آرژانتین",
+   "tags": [
+    "فوری"
+   ],
+   "source": "jobvision",
+   "title": "Senior Marketing Data Analyst",
+   "company": "اُکالا",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1612971/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-marketing-data-analyst",
+   "type": "data",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "The Journey Becomes Meaningful With You on BoardAt Okala, we’re looking for a Senior Marketing Data Analyst to join our Marketing team and help us make better decisions through data.You’ll work closely with the Marketing Manager and different marketing teams to understand what’s happening, find growth opportunities, and turn data into insights that help the business move forward. What You'll Be Doing:Analyze customer behavior, campaign",
+   "posted": "2026-11-15T15:31:51",
+   "expires": "2027-01-14T15:31:51",
+   "employment": "full-time",
+   "descriptionHash": "7eab2bc34468eb2bd1fd010e76d2dfd45c6cd519e6911fe17cc22481442f8382",
+   "industry": "اینترنت / تجارت الکترونیک / خدمات آنلاین",
+   "id": "jobvision-1612971",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "48 روز پیش"
+  },
+  {
+   "level": "ارشد",
+   "skills": [
+    "Python",
+    "FastAPI",
+    "SQL",
+    "Kafka",
+    "Docker",
+    "Linux",
+    "Redis",
+    "PostgreSQL"
+   ],
+   "primary": [
+    "Python",
+    "FastAPI"
+   ],
+   "district": "آرژانتین",
+   "tags": [
+    "فوری"
+   ],
+   "source": "jobvision",
+   "title": "Senior Back-End Developer (Python)",
+   "company": "نوفیتک",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1627123/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-back-end-developer-python",
+   "type": "back",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "در نوفیتک به دنبال یک توسعه‌دهنده ارشد Backend هستیم که تجربه و دانش فنی کافی برای طراحی و توسعه سرویس‌های نرم‌افزاری مقیاس‌پذیر و پایدار را داشته باشد و بتواند در کنار تیم توسعه، در ارتقای کیفیت معماری و محصولات نرم‌افزاری شرکت نقش موثری ایفا کند.اگر به حل مسائل پیچیده فنی، توسعه نرم‌افزار باکیفیت و بهبود مستمر سیستم‌ها علاقه‌مند هستید، خوشحال می‌شویم شما را در تیم",
+   "posted": "2026-12-14T13:44:00Z",
+   "expires": "2027-01-23T13:43:59Z",
+   "employment": "full-time",
+   "descriptionHash": "debe8b6163fc4638476dbac27ee6c364dba320c7975e06d1594afababc2aabfc",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش",
+    "ناهار"
+   ],
+   "id": "jobvision-1627123",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "19 روز پیش"
+  },
+  {
+   "salary": {
+    "raw": "70 - 120 میلیون تومان",
+    "minToman": 70000000,
+    "maxToman": 120000000,
+    "period": null
+   },
+   "skills": [
+    "Django",
+    "Python",
+    "Docker",
+    "SQL",
+    "Linux",
+    "Redis",
+    "PostgreSQL"
+   ],
+   "primary": [
+    "Django",
+    "Python"
+   ],
+   "district": "اکباتان",
+   "source": "jobvision",
+   "title": "توسعه‌دهنده Backend (Django/Python)",
+   "company": "کوانتیکس‌لبز",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1633050/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%AA%D9%88%D8%B3%D8%B9%D9%87%E2%80%8C%D8%AF%D9%87%D9%86%D8%AF%D9%87-backend-django-python",
+   "type": "back",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "درباره موقعیت شغلیدر QuantixLabs به دنبال یک توسعه‌دهنده Backend در سطح Mid-Level یا Senior هستیم که علاوه بر تسلط فنی، از ذهنیت مهندسی، توانایی حل مسئله و نگاه اصولی به طراحی و توسعه نرم‌افزار برخوردار باشد.اگر به توسعه سیستم‌های مقیاس‌پذیر، طراحی معماری نرم‌افزار، حل چالش‌های فنی و تولید کد باکیفیت علاقه‌مند هستید، مشتاق همکاری با شما هستیم.شرح وظایف و مسئولیت‌ها (Responsibilities)طراحی، توسعه و نگهداری سرویس‌های",
+   "posted": "2026-11-29T10:50:42",
+   "expires": "2027-01-28T10:50:42",
+   "employment": "full-time",
+   "descriptionHash": "0a2b4e285df78ee9a3ea1642f10a4c28c0bc23312c5e56c35a60bc2bdf96ee9b",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش"
+   ],
+   "id": "jobvision-1633050",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "34 روز پیش"
+  },
+  {
+   "salary": {
+    "raw": "40 - 45 میلیون تومان",
+    "minToman": 40000000,
+    "maxToman": 45000000,
+    "period": null
+   },
+   "skills": [
+    "Python",
+    "Node.js"
+   ],
+   "primary": [
+    "Python",
+    "Node.js"
+   ],
+   "district": "هلال احمر - فدک",
+   "tags": [
+    "فوری",
+    "کارفرمای پاسخگو"
+   ],
+   "source": "jobvision",
+   "title": "برنامه نویس Back-End (Python) - خانم",
+   "company": "امداد خودرو ایران دفتر دانشوری کد10010",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1202448/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D9%86%D9%88%DB%8C%D8%B3-back-end-python---%D8%AE%D8%A7%D9%86%D9%85",
+   "type": "back",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "نیازمند برنامه‌نویس خانم برای پیاده‌سازی و مدیریت ارسال تبلیغات انبوه واتساپ.الزامات: Python/Node.js + تجربه با WhatsApp Business API و Automatic Mouse and Keyboard",
+   "posted": "2026-12-10T08:33:59",
+   "expires": "2027-01-19T08:33:57",
+   "employment": "full-time",
+   "descriptionHash": "eff6c25530e642569d7a8cd6db80341e31cbdee56f8e3b58a5414df5d20790b8",
+   "industry": "بازاریابی و تبلیغات",
+   "id": "jobvision-1202448",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "23 روز پیش"
+  },
+  {
+   "skills": [
+    "Python",
+    "Kafka",
+    "ClickHouse",
+    "SQL",
+    "Spark",
+    "Airflow",
+    "Docker",
+    "Django",
+    "FastAPI",
+    "Linux",
+    "PostgreSQL"
+   ],
+   "primary": [
+    "Python",
+    "Kafka"
+   ],
+   "district": "هفت تیر",
+   "tags": [
+    "فوری",
+    "کارفرمای پاسخگو"
+   ],
+   "source": "jobvision",
+   "title": "مهندس داده و پایتون (Data & Backend Engineer)",
+   "company": "توسعه پیشگامان امن",
+   "location": "تهران",
+   "remote": false,
+   "url": "https://jobvision.ir/jobs/1603458/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D9%87%D9%86%D8%AF%D8%B3-%D8%AF%D8%A7%D8%AF%D9%87-%D9%88-%D9%BE%D8%A7%DB%8C%D8%AA%D9%88%D9%86-data--backend-engineer",
+   "type": "data",
+   "first": "2027-01-01T22:44:56.257Z",
+   "postedField": "datePosted",
+   "summary": "درباره موقعیت شغلی:ما در شرکت «پیشگامان امن» با هدف توسعه سامانه‌های پیشرفته برای جمع‌آوری، پردازش و تحلیل لاگ‌ها و کلان‌داده‌ها، به دنبال جذب همکار در تیم سکوی داده (Data Platform) هستیم.فضای کاری ما ترکیبی از مهندسی داده (به‌ویژه داده‌های جریانی و Real-time)، توسعه سرویس‌های بک‌اند با پایتون و مدیریت زیرساخت‌های داده‌ای است. ما به دنبال همکارانی هستیم که علاوه بر تسلط بر ابزارهای کلان‌داده و",
+   "posted": "2026-11-29T10:53:08",
+   "expires": "2027-01-08T10:53:05",
+   "employment": "full-time",
+   "descriptionHash": "fce9017f7de7708ce64aa7cb57b19f9cc44fb1a9d0347cf1a4d99db2d01eea4d",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "پاداش"
+   ],
+   "id": "jobvision-1603458",
+   "revision": 1,
+   "revised": "2027-01-01T22:44:56.257Z",
+   "changes": [
+    "initial"
+   ],
+   "seen": "2027-01-01T22:44:56.257Z",
+   "detailsAt": "2027-01-01T22:44:56.257Z",
+   "age": "34 روز پیش"
   }
  ]
 }
