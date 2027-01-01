@@ -1,5 +1,5 @@
 {
- "now": "2027-01-01T08:15:59.259Z",
+ "now": "2027-01-01T16:44:55.396Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -23,16 +23,16 @@
   },
   "irantalent": {
    "reason": "partial",
-   "pages": 1,
-   "count": 2,
-   "attempted": 8,
+   "pages": 2,
+   "count": 4,
+   "attempted": 10,
    "lastHttp": 200,
-   "rawCards": 2,
-   "rejected": 0,
+   "rawCards": 10,
+   "rejected": 6,
    "planned": 31,
    "outcomes": {
-    "ok": 1,
-    "notFound": 1,
+    "ok": 2,
+    "notFound": 2,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -45,18 +45,22 @@
     },
     {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/machine-learning",
-     "reason": "timeout"
+     "reason": "404"
     },
     {
      "url": "https://www.irantalent.com/en/jobs/android",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/backend-developer",
      "reason": "network"
     }
    ],
-   "coverage": 0.03225806451612903
+   "coverage": 0.06451612903225806
   },
   "jobvision": {
    "reason": "timeout",
@@ -95,7 +99,7 @@
    "reason": "429",
    "pages": 0,
    "count": 0,
-   "attempted": 1,
+   "attempted": 2,
    "lastHttp": 429,
    "rawCards": 0,
    "rejected": 0,
@@ -106,9 +110,14 @@
     "timeout": 0,
     "network": 0,
     "http": 0,
-    "empty": 0
+    "empty": 1
    },
-   "failures": [],
+   "failures": [
+    {
+     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+     "reason": "empty"
+    }
+   ],
    "coverage": 0
   }
  },
@@ -11692,7 +11701,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2027-01-01T08:15:59.259Z",
+   "seen": "2027-01-01T16:44:55.396Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -11741,7 +11750,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2027-01-01T08:15:59.259Z",
+   "seen": "2027-01-01T16:44:55.396Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -11794,7 +11803,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T16:44:55.396Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -28473,7 +28482,7 @@
    "changes": [
     "descriptionHash"
    ],
-   "seen": "2026-12-31T10:50:35.301Z",
+   "seen": "2027-01-01T16:44:55.396Z",
    "detailsAt": "2026-12-25T22:52:21.245Z",
    "age": "Less than 2 weeks"
   },
@@ -33977,16 +33986,43 @@
    "type": "lead",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1681410",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-30T09:09:03Z",
+   "skills": [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "SQL",
+    "Docker",
+    "PostgreSQL"
+   ],
+   "primary": [
+    "React",
+    "Next.js"
+   ],
+   "postedField": "datePosted",
+   "summary": "Bazr is looking for a senior full-stack engineer who can lead a team while writing production code every week. You’ll build features for our web app and admin panel, guide technical decisions, and help other engineers deliver reliable software.Key responsibilitiesDesign, implement, test, and deploy features across the UI, APIs, and database.Guide architecture decisions and explain the trade-offs to the team. Plan incremental improvements to address",
+   "expires": "2027-02-28T09:09:03Z",
+   "employment": "full-time",
+   "descriptionHash": "a422f3e92f478cfe017048890e5dea677e76a53799c586f9400731b0fffc3350",
+   "industry": "خدمات درمانی و سلامتی",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "دیروز"
   },
   {
@@ -34001,7 +34037,9 @@
    "skills": [
     "React",
     "React Native",
-    ".NET"
+    ".NET",
+    "Android",
+    "iOS"
    ],
    "primary": [
     "React",
@@ -34021,14 +34059,30 @@
    "type": "full",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1681839",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-30T09:44:22Z",
+   "postedField": "datePosted",
+   "summary": "About the RoleSportify Academy builds web and mobile platforms for athlete assessments, registration, bookings, and coach management. We are looking for a mid-level full-stack developer to expand our existing web platform and build our new mobile app from the ground up.Team and Reporting• You will join our core Development Team and work closely with frontend, backend, and mobile teammates.• You will report directly to the",
+   "expires": "2027-02-28T09:44:22Z",
+   "employment": "full-time",
+   "descriptionHash": "4503626c323fdc33bc3c19fc8bf7d83941c00e2582d54dd8508706d7748bb826",
+   "industry": "ورزشی / تفریح و سرگرمی",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "skills",
+    "posted",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "دیروز"
   },
   {
@@ -34132,7 +34186,15 @@
    "level": "میانی",
    "skills": [
     "NestJS",
-    "TypeScript"
+    "TypeScript",
+    "Node.js",
+    "Docker",
+    "Kafka",
+    "GitLab",
+    "Redis",
+    "PostgreSQL",
+    "MongoDB",
+    "Elasticsearch"
    ],
    "primary": [
     "NestJS",
@@ -34152,14 +34214,33 @@
    "type": "back",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1681392",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-30T09:50:33",
+   "postedField": "datePosted",
+   "summary": "مسئولیت‌های شغلی:• طراحی، توسعه و نگهداری سرویس‌های بک‌اند مقیاس‌پذیر با TypeScript و NestJS• طراحی و پیاده‌سازی APIهای امن و مستند• طراحی دیتابیس، مدل‌سازی داده و بهینه‌سازی Queryها• مشارکت در تصمیم‌های فنی و بهبود معماری سرویس‌ها• نوشتن تست‌های خودکار و مشارکت در Code Review• همکاری با اعضای تیم محصول، فرانت‌اند و زیرساخت• همکاری در بهبود فرایندهای استقرار، مانیتورینگ و پایداری سرویس‌هاشرایط احراز:• تسلط بر TypeScript، Node.js",
+   "expires": "2027-02-28T09:50:33",
+   "employment": "full-time",
+   "descriptionHash": "367e68104072806d516cf1567f28bd86e0aefa13017b635bd0519b091928ae82",
+   "industry": "تکنولوژی و نوآوری / سرمایه گذاری خطرپذیر / شتاب دهنده",
+   "benefits": [
+    "پاداش",
+    "ناهار"
+   ],
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "skills",
+    "posted",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "دیروز"
   },
   {
@@ -34208,16 +34289,41 @@
    "type": "product",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1568229",
-   "posted": null,
-   "estimatedPosted": "2026-12-31",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-31T11:30:26Z",
+   "skills": [
+    "Figma"
+   ],
+   "primary": [
+    "Figma"
+   ],
+   "postedField": "datePosted",
+   "summary": "مسئولیت‌ها:تبدیل نیازمندی‌های محصول و مسائل کاربران به راهکارهای طراحی کاربردی، ساده و قابل اجراطراحی User Flow، Wireframe، رابط کاربری نهایی و Prototype تعاملی برای وب‌اپلیکیشن، پنل‌های کاربری و صفحات محصولتحلیل نیازمندی‌ها و شفاف‌سازی سناریوها، محدودیت‌ها و Edge Caseها با همکاری Product Manager و تیم توسعهطراحی جریان‌های کلیدی مانند ثبت‌نام، ورود، Onboarding، احراز هویت، Dashboard، فرم‌ها و عملیات مالیطراحی کامل حالت‌های مختلف رابط کاربری شامل Loading،",
+   "expires": "2027-03-01T11:30:26Z",
+   "employment": "full-time",
+   "descriptionHash": "06065d87e3beac5a0b95c747cb811f911e2d60a81477fc26003278c79247f6b5",
+   "industry": "سرمایه گذاری و مالی",
+   "benefits": [
+    "پاداش"
+   ],
+   "unrelated": false,
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "unrelated",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "امروز"
   },
   {
@@ -34235,16 +34341,39 @@
    "type": "front",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1682692",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-30T15:59:09Z",
+   "skills": [
+    "React",
+    "Next.js"
+   ],
+   "primary": [
+    "React",
+    "Next.js"
+   ],
+   "postedField": "datePosted",
+   "summary": "جذب همکار فرانت‌اندتکمیل MVP یک پلتفرم مالی که در حال حاضر کد آن موجود است؛ تمرکز روی اتصال بک‌اند به فرانت، تست و رفع باگ بوده و طراحی UI آن از صفر نیست.تیم ما تشکیل شده است از آقای ساسان جهانبین (متخصص داده‌های مالی و مدیر پروژه) و همچنین جناب آقای جواد زالی (برنامه‌نویس بک‌اند). شرایط کارساکن اصفهان به صورت حضوری و دورکاری2 تا 3",
+   "expires": "2027-02-28T15:59:09Z",
+   "employment": "contract",
+   "descriptionHash": "203b1692c9a33b6ba8d8f3a6f03cc25696faedc269e55ac4091470628cd0b528",
+   "industry": "سرمایه گذاری و مالی",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "دیروز"
   },
   {
@@ -34429,10 +34558,18 @@
   },
   {
    "skills": [
-    "Laravel"
+    "Laravel",
+    "PHP",
+    "Node.js",
+    "Vue",
+    "Docker",
+    "GitLab",
+    "Redis",
+    "PostgreSQL"
    ],
    "primary": [
-    "Laravel"
+    "Laravel",
+    "PHP"
    ],
    "district": "هفت تیر",
    "tags": [
@@ -34448,14 +34585,34 @@
    "type": "back",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1681836",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-30T09:46:19Z",
+   "postedField": "datePosted",
+   "summary": "ما به دنبال جذب یک همکار در موقعیت شغلی Back-End هستیم تا در توسعه و بهبود عملکرد زیرساخت نرم‌افزاری مجموعه ما نقش موثری ایفا کند.اگر نیازمندی‌های زیر با مهارت‌ها و تجربیات شما هم‌خوانی دارد، خوشحال می‌شویم شما را در تیم خود داشته باشیم.شرح موقعیت شغلی:توسعه و نگهداری بخش Back-End پروژه‌های مبتنی بر Laravel و PHP و Livewire و Filamentهمکاری با تیم فنی در جهت بهبود",
+   "expires": "2027-02-28T09:46:19Z",
+   "employment": "full-time",
+   "descriptionHash": "f716a967ed472bd402e9a72987297f67d60e56236e53607fcf9dbb8a57b5ce27",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "ناهار"
+   ],
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "skills",
+    "primary",
+    "posted",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "دیروز"
   },
   {
@@ -34474,16 +34631,47 @@
    "type": "back",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1681648",
-   "posted": null,
-   "estimatedPosted": "2026-12-31",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-31T11:02:05Z",
+   "skills": [
+    "Golang",
+    "Java",
+    "Python",
+    "C#",
+    "Rust",
+    "Kotlin",
+    "PostgreSQL",
+    "C++"
+   ],
+   "primary": [
+    "Golang",
+    "Java"
+   ],
+   "postedField": "datePosted",
+   "summary": "How We Think About EngineeringLanguages and frameworks are just tools—picking them up is rarely the hardest part of software engineering. We look for engineers who reason from first principles: data models, explicit invariants, what the database does on disk and in memory, and how systems fail under real load.We calibrate by the depth of problems you've owned and solved—not job titles or years on a",
+   "expires": "2027-03-01T11:02:05Z",
+   "employment": "full-time",
+   "descriptionHash": "89e2522de5be14c7b3ebc7220e3c18d14c75d0859cfc1d9cf2172d82ad718f25",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "پاداش"
+   ],
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "امروز"
   },
   {
@@ -34500,16 +34688,42 @@
    "type": "back",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1682632",
-   "posted": null,
-   "estimatedPosted": "2026-12-30",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-30T14:17:49Z",
+   "skills": [
+    "FastAPI",
+    "Python",
+    "Docker"
+   ],
+   "primary": [
+    "FastAPI",
+    "Python"
+   ],
+   "postedField": "datePosted",
+   "summary": "ما در شرکت امنافزار جهت تکمیل تیم Waf خود، مشتاق همکاری با یک متخصص در موقعیت Backend Engineer Expert هستیم.شرح شغل:طراحی، توسعه و نگهداری سرویسهای Backend با تمرکز بر مقیاسپذیری، کارایی و امنیت.طراحی و پیادهسازی معماری Backend و توسعه APIهای استاندارد و امن.توسعه و یکپارچهسازی راهکارهای مبتنی بر AI Agents در محصولات و سرویسهای نرمافزاری.توسعه سرویسهای مرتبط با امنیت شبکه و پردازش دادههای مرتبط با",
+   "expires": "2027-02-28T14:17:49Z",
+   "employment": "full-time",
+   "descriptionHash": "a2677df7c74e2d5a4822400dae0b91cbbaff4a44c91711b890982006d767e9cd",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه تکمیلی"
+   ],
+   "revision": 2,
+   "revised": "2027-01-01T16:44:55.396Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T16:44:55.396Z",
    "age": "دیروز"
   }
  ]

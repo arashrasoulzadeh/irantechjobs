@@ -2,17 +2,17 @@
 
 | انتشار | آگهی | نسخه |
 |---|---|---|
-| حدود 2026-12-31 | [پروداکت دیزاینر   Product Designer](./jobvision-1568229/r00001.md) | [ 1 ](./jobvision-1568229/) |
-| حدود 2026-12-31 | [Backend Engineer (Systems, Data Integrity & Concurrency)](./jobvision-1681648/r00001.md) | [ 1 ](./jobvision-1681648/) |
+| 2026-12-31 | [پروداکت دیزاینر   Product Designer](./jobvision-1568229/r00002.md) | [ 2 ](./jobvision-1568229/) |
+| 2026-12-31 | [Backend Engineer (Systems, Data Integrity & Concurrency)](./jobvision-1681648/r00002.md) | [ 2 ](./jobvision-1681648/) |
+| 2026-12-30 | [برنامه نویس فرانت اند](./jobvision-1682692/r00002.md) | [ 2 ](./jobvision-1682692/) |
 | 2026-12-30 | [Backend Developer](./jobvision-1682671/r00001.md) | [ 1 ](./jobvision-1682671/) |
+| 2026-12-30 | [Backend Engineer Expert](./jobvision-1682632/r00002.md) | [ 2 ](./jobvision-1682632/) |
+| 2026-12-30 | [کارشناس بک‌اند (Mid-Level Backend Developer — NestJS / TypeScript)](./jobvision-1681392/r00002.md) | [ 2 ](./jobvision-1681392/) |
 | 2026-12-30 | [کارشناس فرانت‌اند (Mid-Level Frontend Developer — React / Next.js)](./jobvision-1681778/r00001.md) | [ 1 ](./jobvision-1681778/) |
-| حدود 2026-12-30 | [Software Engineering Tech Lead](./jobvision-1681410/r00001.md) | [ 1 ](./jobvision-1681410/) |
-| حدود 2026-12-30 | [Mid-Level Full-Stack Developer (React / React Native / .NET)](./jobvision-1681839/r00001.md) | [ 1 ](./jobvision-1681839/) |
-| حدود 2026-12-30 | [کارشناس بک‌اند (Mid-Level Backend Developer — NestJS / TypeScript)](./jobvision-1681392/r00001.md) | [ 1 ](./jobvision-1681392/) |
+| 2026-12-30 | [توسعه‌دهنده Laravel](./jobvision-1681836/r00002.md) | [ 2 ](./jobvision-1681836/) |
+| 2026-12-30 | [Mid-Level Full-Stack Developer (React / React Native / .NET)](./jobvision-1681839/r00002.md) | [ 2 ](./jobvision-1681839/) |
+| 2026-12-30 | [Software Engineering Tech Lead](./jobvision-1681410/r00002.md) | [ 2 ](./jobvision-1681410/) |
 | حدود 2026-12-30 | [Full-Stack JavaScript Developer (AI-Native)](./jobvision-1683319/r00001.md) | [ 1 ](./jobvision-1683319/) |
-| حدود 2026-12-30 | [برنامه نویس فرانت اند](./jobvision-1682692/r00001.md) | [ 1 ](./jobvision-1682692/) |
-| حدود 2026-12-30 | [توسعه‌دهنده Laravel](./jobvision-1681836/r00001.md) | [ 1 ](./jobvision-1681836/) |
-| حدود 2026-12-30 | [Backend Engineer Expert](./jobvision-1682632/r00001.md) | [ 1 ](./jobvision-1682632/) |
 | 2026-12-29 | [کارشناس Site Reliability Engineer (SRE)](./jobvision-1574342/r00002.md) | [ 2 ](./jobvision-1574342/) |
 | 2026-12-29 | [Senior AI Engineer](./jobvision-1681364/r00002.md) | [ 2 ](./jobvision-1681364/) |
 | 2026-12-29 | [Senior Data Scientist](./jobvision-1681310/r00002.md) | [ 2 ](./jobvision-1681310/) |
