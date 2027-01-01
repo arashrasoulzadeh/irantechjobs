@@ -1,5 +1,5 @@
 {
- "now": "2027-01-01T00:32:20.745Z",
+ "now": "2027-01-01T08:15:59.259Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -25,14 +25,14 @@
    "reason": "partial",
    "pages": 1,
    "count": 2,
-   "attempted": 9,
-   "lastHttp": 404,
+   "attempted": 8,
+   "lastHttp": 200,
    "rawCards": 2,
    "rejected": 0,
    "planned": 31,
    "outcomes": {
     "ok": 1,
-    "notFound": 2,
+    "notFound": 1,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -45,7 +45,7 @@
     },
     {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "404"
+     "reason": "timeout"
     },
     {
      "url": "https://www.irantalent.com/en/jobs/machine-learning",
@@ -53,10 +53,6 @@
     },
     {
      "url": "https://www.irantalent.com/en/jobs/android",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
      "reason": "network"
     }
    ],
@@ -11696,7 +11692,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2027-01-01T00:32:20.745Z",
+   "seen": "2027-01-01T08:15:59.259Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -11745,7 +11741,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2027-01-01T00:32:20.745Z",
+   "seen": "2027-01-01T08:15:59.259Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -33278,16 +33274,39 @@
    "type": "data",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1681310",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T16:56:47Z",
+   "skills": [
+    "Python",
+    "SQL"
+   ],
+   "primary": [
+    "Python",
+    "SQL"
+   ],
+   "postedField": "datePosted",
+   "summary": "We are a used-car trading business. You will build production models for ranking, scoring, branch utilization and margin that shape daily operational decisions. You own the path from problem definition through deployment and monitoring, and you show impact with sound measurement, not only offline metrics.What you'll doOwnership: Own a problem area end to end, set its direction with stakeholders, and mentor others through design and",
+   "expires": "2027-02-27T16:56:47Z",
+   "employment": "full-time",
+   "descriptionHash": "72c74adb9a7b752f3a8bf20ec4fd473962d8779d403d291956d05a19c0684622",
+   "industry": "اینترنت / تجارت الکترونیک / خدمات آنلاین",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2027-01-01T08:15:59.259Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T08:15:59.259Z",
    "age": "2 روز پیش"
   },
   {
@@ -34363,16 +34382,49 @@
    "type": "back",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1677494",
-   "posted": null,
-   "estimatedPosted": "2026-12-27",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-27T20:56:45",
+   "skills": [
+    "Node.js",
+    "NestJS",
+    "TypeScript",
+    "Redis",
+    "Next.js",
+    "JavaScript",
+    "SQL",
+    "Kafka",
+    "Docker",
+    "Linux",
+    "PostgreSQL",
+    "GraphQL"
+   ],
+   "primary": [
+    "Node.js",
+    "NestJS"
+   ],
+   "postedField": "datePosted",
+   "summary": "About the RoleWe are looking for an experienced Backend Developer to design, build, and maintain scalable, secure, high-performance backend services. You will work closely with frontend and product teams to deliver reliable APIs and features, and take ownership of the systems you build.Responsibilities- Design, develop, and maintain RESTful APIs using Node.js and TypeScript- Design and optimize database schemas, queries, and migrations- Build queue-based background processing",
+   "expires": "2027-02-25T20:56:45",
+   "employment": "full-time",
+   "descriptionHash": "4a73dc6f22909e09c97349201ba7fb782d6321137c65ca46553b5f55690f5ef8",
+   "industry": "آموزش / پژوهش",
+   "benefits": [],
+   "revision": 2,
+   "revised": "2027-01-01T08:15:59.259Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T08:15:59.259Z",
    "age": "4 روز پیش"
   },
   {
