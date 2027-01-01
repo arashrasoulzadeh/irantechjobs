@@ -6660,5 +6660,140 @@
    "product": 0,
    "qa": 0
   }
+ },
+ {
+  "now": "2027-01-01T00:32:20.745Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "partial",
+    "pages": 1,
+    "count": 2,
+    "attempted": 9,
+    "lastHttp": 404,
+    "rawCards": 2,
+    "rejected": 0,
+    "planned": 31,
+    "outcomes": {
+     "ok": 1,
+     "notFound": 2,
+     "timeout": 5,
+     "network": 1,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "404"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/machine-learning",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/android",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/frontend-developer",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0.03225806451612903
+   },
+   "jobvision": {
+    "reason": "timeout",
+    "pages": 0,
+    "count": 0,
+    "attempted": 6,
+    "lastHttp": null,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 34,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 4,
+     "network": 2,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Tech%20Lead",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Data%20Engineer",
+      "reason": "network"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+      "reason": "network"
+     }
+    ],
+    "coverage": 0
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   }
+  },
+  "active": 579,
+  "observed": 2,
+  "newJobs": 0,
+  "paid": 1,
+  "roles": {
+   "front": 0,
+   "back": 0,
+   "mobile": 0,
+   "lead": 0,
+   "data": 2,
+   "full": 0,
+   "ai": 0,
+   "devops": 0,
+   "product": 0,
+   "qa": 0
+  }
  }
 ]

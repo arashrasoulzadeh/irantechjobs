@@ -1,5 +1,5 @@
 {
- "now": "2026-12-31T18:44:01.919Z",
+ "now": "2027-01-01T00:32:20.745Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -25,14 +25,14 @@
    "reason": "partial",
    "pages": 1,
    "count": 2,
-   "attempted": 8,
-   "lastHttp": 200,
+   "attempted": 9,
+   "lastHttp": 404,
    "rawCards": 2,
    "rejected": 0,
    "planned": 31,
    "outcomes": {
     "ok": 1,
-    "notFound": 1,
+    "notFound": 2,
     "timeout": 5,
     "network": 1,
     "http": 0,
@@ -45,7 +45,7 @@
     },
     {
      "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "timeout"
+     "reason": "404"
     },
     {
      "url": "https://www.irantalent.com/en/jobs/machine-learning",
@@ -53,6 +53,10 @@
     },
     {
      "url": "https://www.irantalent.com/en/jobs/android",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://www.irantalent.com/en/jobs/frontend-developer",
      "reason": "network"
     }
    ],
@@ -11692,7 +11696,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-31T18:44:01.919Z",
+   "seen": "2027-01-01T00:32:20.745Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "Over a month ago"
   },
@@ -11741,7 +11745,7 @@
     "descriptionHash",
     "benefits"
    ],
-   "seen": "2026-12-31T18:44:01.919Z",
+   "seen": "2027-01-01T00:32:20.745Z",
    "detailsAt": "2026-12-23T09:56:40.171Z",
    "age": "A few weeks ago"
   },
@@ -33892,16 +33896,50 @@
    "type": "devops",
    "first": "2026-12-29T23:35:19.802Z",
    "id": "jobvision-1679992",
-   "posted": null,
-   "estimatedPosted": "2026-12-29",
-   "skills": [],
-   "primary": [],
-   "revision": 1,
-   "revised": "2026-12-29T23:35:19.802Z",
+   "posted": "2026-12-29T12:51:53",
+   "skills": [
+    "Docker",
+    "AWS",
+    "Kubernetes",
+    "Terraform",
+    "Ansible",
+    "Linux",
+    "Jenkins",
+    "GitLab",
+    "Azure",
+    "LLM"
+   ],
+   "primary": [
+    "Docker",
+    "AWS"
+   ],
+   "postedField": "datePosted",
+   "summary": "About Zharfa TechZharfa Tech is a technology company specializing in High-Performance Computing (HPC) solutions and Large Language Model (LLM) workloads. We design, build, and operate infrastructure that powers advanced AI and computational services.Job DescriptionWe are looking for an experienced DevOps Engineer to build, operate, and continuously improve our infrastructure, CI/CD pipelines, and automation systems. You will play a critical role in ensuring the scalability, reliability,",
+   "expires": "2027-02-27T12:51:53",
+   "employment": "full-time",
+   "descriptionHash": "1fb4f3c7e8ce289c0e236738ab83e26d7c89c6f042e70636abefa2e8f18d77a8",
+   "industry": "فناوری اطلاعات / نرم افزار و سخت افزار",
+   "benefits": [
+    "بیمه درمان تکمیلی",
+    "ناهار"
+   ],
+   "revision": 2,
+   "revised": "2027-01-01T00:32:20.745Z",
    "changes": [
-    "initial"
+    "posted",
+    "skills",
+    "primary",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T00:32:20.745Z",
    "age": "2 روز پیش"
   },
   {
@@ -34253,10 +34291,14 @@
    },
    "level": "ارشد",
    "skills": [
-    "Django"
+    "Django",
+    "Python",
+    "PostgreSQL",
+    "Docker"
    ],
    "primary": [
-    "Django"
+    "Django",
+    "Python"
    ],
    "district": "صادقیه",
    "tags": [
@@ -34271,14 +34313,33 @@
    "type": "back",
    "first": "2026-12-31T10:50:35.301Z",
    "id": "jobvision-1677529",
-   "posted": null,
-   "estimatedPosted": "2026-12-28",
-   "revision": 1,
-   "revised": "2026-12-31T10:50:35.301Z",
+   "posted": "2026-12-28T09:34:57",
+   "postedField": "datePosted",
+   "summary": "ما به‌دنبال یک بک‌اند دولوپر مسلط به Django هستیم که فقط توسعه‌دهنده CRUD نباشد؛ بلکه بتواند روی یک سیستم واقعی، حساس و پرترافیک با فلوهای پیچیده، پردازش‌های real-time، تسک‌های async، منطق مالی/تراکنشی و بهینه‌سازی performance و consistency کار کند.پروژه ما یک بک‌اند ساده محتوایی نیست. با سیستمی طرف هستیم که در آن صف‌های Celery، WebSocket، لاک‌های دیتابیسی، اتمیک بودن عملیات و پایداری در بار بالا",
+   "expires": "2027-02-26T09:34:57",
+   "employment": "full-time",
+   "descriptionHash": "ca9d5565520858a7cda714f1fc20ee93c535bd64509160e22e5ee349940167d3",
+   "industry": "املاک و مستغلات",
+   "benefits": [
+    "پاداش"
+   ],
+   "revision": 2,
+   "revised": "2027-01-01T00:32:20.745Z",
    "changes": [
-    "initial"
+    "skills",
+    "primary",
+    "posted",
+    "postedField",
+    "summary",
+    "expires",
+    "employment",
+    "descriptionHash",
+    "industry",
+    "benefits",
+    "estimatedPosted"
    ],
    "seen": "2026-12-31T10:50:35.301Z",
+   "detailsAt": "2027-01-01T00:32:20.745Z",
    "age": "3 روز پیش"
   },
   {

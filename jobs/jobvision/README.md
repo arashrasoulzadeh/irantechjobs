@@ -21,6 +21,7 @@
 | 2026-12-29 | [کارشناس علم داده (Data Scientist)](./jobvision-1680770/r00002.md) | [ 2 ](./jobvision-1680770/) |
 | 2026-12-29 | [DevOps Engineer](./jobvision-1680742/r00002.md) | [ 2 ](./jobvision-1680742/) |
 | 2026-12-29 | [کارشناس ارشد BI (هوش تجاری)](./jobvision-1680733/r00001.md) | [ 1 ](./jobvision-1680733/) |
+| 2026-12-29 | [DevOps Engineer](./jobvision-1679992/r00002.md) | [ 2 ](./jobvision-1679992/) |
 | 2026-12-29 | [تحلیلگر داده و کسب‌وکار](./jobvision-1680487/r00002.md) | [ 2 ](./jobvision-1680487/) |
 | 2026-12-29 | [Data Engineer](./jobvision-1680450/r00001.md) | [ 1 ](./jobvision-1680450/) |
 | 2026-12-29 | [کارشناس تست نرم افزار](./jobvision-1680206/r00002.md) | [ 2 ](./jobvision-1680206/) |
@@ -29,7 +30,6 @@
 | 2026-12-29 | [کارشناس تحلیل داده](./jobvision-1679822/r00002.md) | [ 2 ](./jobvision-1679822/) |
 | 2026-12-29 | [برنامه نویس Full-Stack](./jobvision-1679718/r00001.md) | [ 1 ](./jobvision-1679718/) |
 | حدود 2026-12-29 | [Senior Data Scientist](./jobvision-1681310/r00001.md) | [ 1 ](./jobvision-1681310/) |
-| حدود 2026-12-29 | [DevOps Engineer](./jobvision-1679992/r00001.md) | [ 1 ](./jobvision-1679992/) |
 | 2026-12-28 | [برنامه‌نویس فرانت‌اند ارشد (React.js)](./jobvision-1679537/r00001.md) | [ 1 ](./jobvision-1679537/) |
 | 2026-12-28 | [مهندس هوش مصنوعی پردازش گفتار AI Engineer (Speech)](./jobvision-1679392/r00001.md) | [ 1 ](./jobvision-1679392/) |
 | 2026-12-28 | [Frontend Developer Engineer](./jobvision-1679281/r00001.md) | [ 1 ](./jobvision-1679281/) |
@@ -46,10 +46,10 @@
 | 2026-12-28 | [AI Engineer](./jobvision-1677505/r00001.md) | [ 1 ](./jobvision-1677505/) |
 | 2026-12-28 | [برنامه نویس Back-End (Python)](./jobvision-1604329/r00001.md) | [ 1 ](./jobvision-1604329/) |
 | 2026-12-28 | [مدیر محصول](./jobvision-1677805/r00001.md) | [ 1 ](./jobvision-1677805/) |
+| 2026-12-28 | [Senior Backend Developer (Django)](./jobvision-1677529/r00002.md) | [ 2 ](./jobvision-1677529/) |
 | 2026-12-28 | [AI Engineer — Agentic AI & LLM Systems](./jobvision-1677754/r00001.md) | [ 1 ](./jobvision-1677754/) |
 | 2026-12-28 | [کارشناس نرم‌افزار (Embedded Linux/Android) - آقا](./jobvision-1677713/r00002.md) | [ 2 ](./jobvision-1677713/) |
 | 2026-12-28 | [Senior Full Stack Engineer (AI)](./jobvision-1648687/r00002.md) | [ 2 ](./jobvision-1648687/) |
-| حدود 2026-12-28 | [Senior Backend Developer (Django)](./jobvision-1677529/r00001.md) | [ 1 ](./jobvision-1677529/) |
 | 2026-12-27 | [برنامه نویس اندروید](./jobvision-1677400/r00001.md) | [ 1 ](./jobvision-1677400/) |
 | 2026-12-27 | [Software Engineer (Back-End)](./jobvision-1592486/r00004.md) | [ 4 ](./jobvision-1592486/) |
 | 2026-12-27 | [DevOps Team Lead](./jobvision-1648457/r00004.md) | [ 4 ](./jobvision-1648457/) |
