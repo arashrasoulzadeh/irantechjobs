@@ -1,5 +1,5 @@
 {
- "now": "2027-01-02T03:28:20.500Z",
+ "now": "2027-01-02T11:28:11.955Z",
  "status": {
   "jobinja": {
    "reason": "challenge",
@@ -22,61 +22,16 @@
    "coverage": 0
   },
   "irantalent": {
-   "reason": "partial",
-   "pages": 7,
-   "count": 33,
-   "attempted": 16,
-   "lastHttp": 200,
-   "rawCards": 58,
-   "rejected": 25,
+   "reason": "timeout",
+   "pages": 0,
+   "count": 0,
+   "attempted": 6,
+   "lastHttp": null,
+   "rawCards": 0,
+   "rejected": 0,
    "planned": 31,
    "outcomes": {
-    "ok": 7,
-    "notFound": 3,
-    "timeout": 5,
-    "network": 1,
-    "http": 0,
-    "empty": 0
-   },
-   "failures": [
-    {
-     "url": "https://www.irantalent.com/en/jobs/tech-lead",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/full-stack",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/android",
-     "reason": "404"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/ai-engineer",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/data-analyst",
-     "reason": "timeout"
-    },
-    {
-     "url": "https://www.irantalent.com/en/jobs/ios",
-     "reason": "network"
-    }
-   ],
-   "coverage": 0.22580645161290322
-  },
-  "jobvision": {
-   "reason": "partial",
-   "pages": 31,
-   "count": 473,
-   "attempted": 37,
-   "lastHttp": 200,
-   "rawCards": 921,
-   "rejected": 271,
-   "planned": 34,
-   "outcomes": {
-    "ok": 31,
+    "ok": 0,
     "notFound": 0,
     "timeout": 6,
     "network": 0,
@@ -85,25 +40,62 @@
    },
    "failures": [
     {
-     "url": "https://jobvision.ir/jobs/keyword/Business%20Analyst",
+     "url": "https://www.irantalent.com/en/jobs/tech-lead",
      "reason": "timeout"
     },
     {
-     "url": "https://jobvision.ir/jobs/keyword/UI%20UX",
+     "url": "https://www.irantalent.com/en/jobs/data-engineer",
      "reason": "timeout"
     },
     {
-     "url": "https://jobvision.ir/jobs/keyword/Software%20Engineer",
+     "url": "https://www.irantalent.com/en/jobs/full-stack",
      "reason": "timeout"
     }
    ],
-   "coverage": 0.9117647058823529
+   "coverage": 0
+  },
+  "jobvision": {
+   "reason": "empty",
+   "pages": 0,
+   "count": 0,
+   "attempted": 7,
+   "lastHttp": 200,
+   "rawCards": 0,
+   "rejected": 0,
+   "planned": 34,
+   "outcomes": {
+    "ok": 0,
+    "notFound": 0,
+    "timeout": 5,
+    "network": 0,
+    "http": 0,
+    "empty": 2
+   },
+   "failures": [
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Tech%20Lead",
+     "reason": "empty"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Data%20Engineer",
+     "reason": "timeout"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+     "reason": "empty"
+    },
+    {
+     "url": "https://jobvision.ir/jobs/keyword/Machine%20Learning",
+     "reason": "timeout"
+    }
+   ],
+   "coverage": 0
   },
   "linkedin": {
    "reason": "429",
    "pages": 0,
    "count": 0,
-   "attempted": 1,
+   "attempted": 2,
    "lastHttp": 429,
    "rawCards": 0,
    "rejected": 0,
@@ -114,9 +106,14 @@
     "timeout": 0,
     "network": 0,
     "http": 0,
-    "empty": 0
+    "empty": 1
    },
-   "failures": [],
+   "failures": [
+    {
+     "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+     "reason": "empty"
+    }
+   ],
    "coverage": 0
   }
  },

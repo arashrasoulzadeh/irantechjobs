@@ -7400,5 +7400,141 @@
    "product": 51,
    "qa": 35
   }
+ },
+ {
+  "now": "2027-01-02T11:28:11.955Z",
+  "status": {
+   "jobinja": {
+    "reason": "challenge",
+    "pages": 0,
+    "count": 0,
+    "attempted": 1,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 36,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [],
+    "coverage": 0
+   },
+   "irantalent": {
+    "reason": "timeout",
+    "pages": 0,
+    "count": 0,
+    "attempted": 6,
+    "lastHttp": null,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 31,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 6,
+     "network": 0,
+     "http": 0,
+     "empty": 0
+    },
+    "failures": [
+     {
+      "url": "https://www.irantalent.com/en/jobs/tech-lead",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/data-engineer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://www.irantalent.com/en/jobs/full-stack",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0
+   },
+   "jobvision": {
+    "reason": "empty",
+    "pages": 0,
+    "count": 0,
+    "attempted": 7,
+    "lastHttp": 200,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 34,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 5,
+     "network": 0,
+     "http": 0,
+     "empty": 2
+    },
+    "failures": [
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Tech%20Lead",
+      "reason": "empty"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Data%20Engineer",
+      "reason": "timeout"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Full%20Stack",
+      "reason": "empty"
+     },
+     {
+      "url": "https://jobvision.ir/jobs/keyword/Machine%20Learning",
+      "reason": "timeout"
+     }
+    ],
+    "coverage": 0
+   },
+   "linkedin": {
+    "reason": "429",
+    "pages": 0,
+    "count": 0,
+    "attempted": 2,
+    "lastHttp": 429,
+    "rawCards": 0,
+    "rejected": 0,
+    "planned": 22,
+    "outcomes": {
+     "ok": 0,
+     "notFound": 0,
+     "timeout": 0,
+     "network": 0,
+     "http": 0,
+     "empty": 1
+    },
+    "failures": [
+     {
+      "url": "https://www.linkedin.com/jobs/search/?location=Iran&keywords=Tech%20Lead",
+      "reason": "empty"
+     }
+    ],
+    "coverage": 0
+   }
+  },
+  "active": 547,
+  "observed": 0,
+  "newJobs": 0,
+  "paid": 0,
+  "roles": {
+   "front": 0,
+   "back": 0,
+   "mobile": 0,
+   "lead": 0,
+   "data": 0,
+   "full": 0,
+   "ai": 0,
+   "devops": 0,
+   "product": 0,
+   "qa": 0
+  }
  }
 ]
