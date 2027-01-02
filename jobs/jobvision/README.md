@@ -538,6 +538,7 @@
 | 2026-11-15 | [کارشناس تحلیل داده (BI)](./jobvision-1583900/r00003.md) | [ 3 ](./jobvision-1583900/) |
 | 2026-11-15 | [Senior Computer Vision & Video Analytics Engineer](./jobvision-1612852/r00003.md) | [ 3 ](./jobvision-1612852/) |
 | 2026-11-15 | [دستیار مدیر محصول](./jobvision-1528298/r00002.md) | [ 2 ](./jobvision-1528298/) |
+| 2026-11-15 | [(SBU Baam) Data Engineer](./jobvision-1612649/r00002.md) | [ 2 ](./jobvision-1612649/) |
 | 2026-11-15 | [DevOps Engineer](./jobvision-1583529/r00002.md) | [ 2 ](./jobvision-1583529/) |
 | 2026-11-15 | [برنامه‌نویس فرانت‌اند (React / Next.js)](./jobvision-1583530/r00003.md) | [ 3 ](./jobvision-1583530/) |
 | 2026-11-15 | [Product Manager](./jobvision-1612450/r00002.md) | [ 2 ](./jobvision-1612450/) |
@@ -546,7 +547,6 @@
 | 2026-11-15 | [Senior Backend Engineer (Golang)](./jobvision-1612201/r00003.md) | [ 3 ](./jobvision-1612201/) |
 | 2026-11-15 | [DevOps Engineer](./jobvision-1612009/r00003.md) | [ 3 ](./jobvision-1612009/) |
 | 2026-11-15 | [برنامه‌نویس ارشد Full-Stack (PHP)](./jobvision-1582773/r00003.md) | [ 3 ](./jobvision-1582773/) |
-| حدود 2026-11-15 | [(SBU Baam) Data Engineer](./jobvision-1612649/r00001.md) | [ 1 ](./jobvision-1612649/) |
 | 2026-11-14 | [کارشناس تست و تضمین کیفیت نرم‌افزار (Technical QA Engineer)](./jobvision-1582567/r00002.md) | [ 2 ](./jobvision-1582567/) |
 | 2026-11-14 | [برنامه‌نویس بک‌اند csharp   net](./jobvision-1582365/r00003.md) | [ 3 ](./jobvision-1582365/) |
 | 2026-11-14 | [کارشناس برنامه‌نویس فرانت‌اند](./jobvision-1610789/r00002.md) | [ 2 ](./jobvision-1610789/) |
